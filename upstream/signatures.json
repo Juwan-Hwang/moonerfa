@@ -1,0 +1,9080 @@
+{
+ "cal2jd": {
+  "c_name": "eraCal2jd",
+  "ret": "int",
+  "params": [
+   {
+    "name": "iy",
+    "ctype": "int",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "im",
+    "ctype": "int",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "id",
+    "ctype": "int",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "djm0",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "djm",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "epb": {
+  "c_name": "eraEpb",
+  "ret": "double",
+  "params": [
+   {
+    "name": "dj1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dj2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "epb2jd": {
+  "c_name": "eraEpb2jd",
+  "ret": "void",
+  "params": [
+   {
+    "name": "epb",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "djm0",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "djm",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "epj": {
+  "c_name": "eraEpj",
+  "ret": "double",
+  "params": [
+   {
+    "name": "dj1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dj2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "epj2jd": {
+  "c_name": "eraEpj2jd",
+  "ret": "void",
+  "params": [
+   {
+    "name": "epj",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "djm0",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "djm",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "jd2cal": {
+  "c_name": "eraJd2cal",
+  "ret": "int",
+  "params": [
+   {
+    "name": "dj1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dj2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "iy",
+    "ctype": "int",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "im",
+    "ctype": "int",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "id",
+    "ctype": "int",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "fd",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "jdcalf": {
+  "c_name": "eraJdcalf",
+  "ret": "int",
+  "params": [
+   {
+    "name": "ndp",
+    "ctype": "int",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dj1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dj2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "iymdf",
+    "ctype": "int",
+    "kind": "array",
+    "dims": [
+     "4"
+    ]
+   }
+  ]
+ },
+ "ab": {
+  "c_name": "eraAb",
+  "ret": "void",
+  "params": [
+   {
+    "name": "pnat",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "v",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "s",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "bm1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ppr",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "apcg": {
+  "c_name": "eraApcg",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ebpv",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   },
+   {
+    "name": "ehp",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "astrom",
+    "ctype": "eraASTROM",
+    "kind": "struct",
+    "dims": []
+   }
+  ]
+ },
+ "apcg13": {
+  "c_name": "eraApcg13",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "astrom",
+    "ctype": "eraASTROM",
+    "kind": "struct",
+    "dims": []
+   }
+  ]
+ },
+ "apci": {
+  "c_name": "eraApci",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ebpv",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   },
+   {
+    "name": "ehp",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "x",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "y",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "s",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "astrom",
+    "ctype": "eraASTROM",
+    "kind": "struct",
+    "dims": []
+   }
+  ]
+ },
+ "apci13": {
+  "c_name": "eraApci13",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "astrom",
+    "ctype": "eraASTROM",
+    "kind": "struct",
+    "dims": []
+   },
+   {
+    "name": "eo",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "apco": {
+  "c_name": "eraApco",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ebpv",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   },
+   {
+    "name": "ehp",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "x",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "y",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "s",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "theta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "elong",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "phi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "hm",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "xp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "yp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "sp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "refa",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "refb",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "astrom",
+    "ctype": "eraASTROM",
+    "kind": "struct",
+    "dims": []
+   }
+  ]
+ },
+ "apco13": {
+  "c_name": "eraApco13",
+  "ret": "int",
+  "params": [
+   {
+    "name": "utc1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "utc2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dut1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "elong",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "phi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "hm",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "xp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "yp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "phpa",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tc",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rh",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "wl",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "astrom",
+    "ctype": "eraASTROM",
+    "kind": "struct",
+    "dims": []
+   },
+   {
+    "name": "eo",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "apcs": {
+  "c_name": "eraApcs",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pv",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   },
+   {
+    "name": "ebpv",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   },
+   {
+    "name": "ehp",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "astrom",
+    "ctype": "eraASTROM",
+    "kind": "struct",
+    "dims": []
+   }
+  ]
+ },
+ "apcs13": {
+  "c_name": "eraApcs13",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pv",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   },
+   {
+    "name": "astrom",
+    "ctype": "eraASTROM",
+    "kind": "struct",
+    "dims": []
+   }
+  ]
+ },
+ "aper": {
+  "c_name": "eraAper",
+  "ret": "void",
+  "params": [
+   {
+    "name": "theta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "astrom",
+    "ctype": "eraASTROM",
+    "kind": "struct",
+    "dims": []
+   }
+  ]
+ },
+ "aper13": {
+  "c_name": "eraAper13",
+  "ret": "void",
+  "params": [
+   {
+    "name": "ut11",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ut12",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "astrom",
+    "ctype": "eraASTROM",
+    "kind": "struct",
+    "dims": []
+   }
+  ]
+ },
+ "apio": {
+  "c_name": "eraApio",
+  "ret": "void",
+  "params": [
+   {
+    "name": "sp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "theta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "elong",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "phi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "hm",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "xp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "yp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "refa",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "refb",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "astrom",
+    "ctype": "eraASTROM",
+    "kind": "struct",
+    "dims": []
+   }
+  ]
+ },
+ "apio13": {
+  "c_name": "eraApio13",
+  "ret": "int",
+  "params": [
+   {
+    "name": "utc1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "utc2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dut1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "elong",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "phi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "hm",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "xp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "yp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "phpa",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tc",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rh",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "wl",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "astrom",
+    "ctype": "eraASTROM",
+    "kind": "struct",
+    "dims": []
+   }
+  ]
+ },
+ "atcc13": {
+  "c_name": "eraAtcc13",
+  "ret": "void",
+  "params": [
+   {
+    "name": "rc",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dc",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pr",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pd",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "px",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rv",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ra",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "da",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "atccq": {
+  "c_name": "eraAtccq",
+  "ret": "void",
+  "params": [
+   {
+    "name": "rc",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dc",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pr",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pd",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "px",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rv",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "astrom",
+    "ctype": "eraASTROM",
+    "kind": "struct",
+    "dims": []
+   },
+   {
+    "name": "ra",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "da",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "atci13": {
+  "c_name": "eraAtci13",
+  "ret": "void",
+  "params": [
+   {
+    "name": "rc",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dc",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pr",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pd",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "px",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rv",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ri",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "di",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "eo",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "atciq": {
+  "c_name": "eraAtciq",
+  "ret": "void",
+  "params": [
+   {
+    "name": "rc",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dc",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pr",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pd",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "px",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rv",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "astrom",
+    "ctype": "eraASTROM",
+    "kind": "struct",
+    "dims": []
+   },
+   {
+    "name": "ri",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "di",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "atciqn": {
+  "c_name": "eraAtciqn",
+  "ret": "void",
+  "params": [
+   {
+    "name": "rc",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dc",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pr",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pd",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "px",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rv",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "astrom",
+    "ctype": "eraASTROM",
+    "kind": "struct",
+    "dims": []
+   },
+   {
+    "name": "n",
+    "ctype": "int",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "b",
+    "ctype": "eraLDBODY",
+    "kind": "struct",
+    "dims": [
+     ""
+    ]
+   },
+   {
+    "name": "ri",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "di",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "atciqz": {
+  "c_name": "eraAtciqz",
+  "ret": "void",
+  "params": [
+   {
+    "name": "rc",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dc",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "astrom",
+    "ctype": "eraASTROM",
+    "kind": "struct",
+    "dims": []
+   },
+   {
+    "name": "ri",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "di",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "atco13": {
+  "c_name": "eraAtco13",
+  "ret": "int",
+  "params": [
+   {
+    "name": "rc",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dc",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pr",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pd",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "px",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rv",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "utc1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "utc2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dut1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "elong",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "phi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "hm",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "xp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "yp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "phpa",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tc",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rh",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "wl",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "aob",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "zob",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "hob",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "dob",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "rob",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "eo",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "atic13": {
+  "c_name": "eraAtic13",
+  "ret": "void",
+  "params": [
+   {
+    "name": "ri",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "di",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rc",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "dc",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "eo",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "aticq": {
+  "c_name": "eraAticq",
+  "ret": "void",
+  "params": [
+   {
+    "name": "ri",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "di",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "astrom",
+    "ctype": "eraASTROM",
+    "kind": "struct",
+    "dims": []
+   },
+   {
+    "name": "rc",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "dc",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "aticqn": {
+  "c_name": "eraAticqn",
+  "ret": "void",
+  "params": [
+   {
+    "name": "ri",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "di",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "astrom",
+    "ctype": "eraASTROM",
+    "kind": "struct",
+    "dims": []
+   },
+   {
+    "name": "n",
+    "ctype": "int",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "b",
+    "ctype": "eraLDBODY",
+    "kind": "struct",
+    "dims": [
+     ""
+    ]
+   },
+   {
+    "name": "rc",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "dc",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "atio13": {
+  "c_name": "eraAtio13",
+  "ret": "int",
+  "params": [
+   {
+    "name": "ri",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "di",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "utc1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "utc2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dut1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "elong",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "phi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "hm",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "xp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "yp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "phpa",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tc",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rh",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "wl",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "aob",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "zob",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "hob",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "dob",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "rob",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "atioq": {
+  "c_name": "eraAtioq",
+  "ret": "void",
+  "params": [
+   {
+    "name": "ri",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "di",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "astrom",
+    "ctype": "eraASTROM",
+    "kind": "struct",
+    "dims": []
+   },
+   {
+    "name": "aob",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "zob",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "hob",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "dob",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "rob",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "atoc13": {
+  "c_name": "eraAtoc13",
+  "ret": "int",
+  "params": [
+   {
+    "name": "type",
+    "ctype": "char",
+    "kind": "string",
+    "dims": []
+   },
+   {
+    "name": "ob1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ob2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "utc1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "utc2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dut1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "elong",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "phi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "hm",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "xp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "yp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "phpa",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tc",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rh",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "wl",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rc",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "dc",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "atoi13": {
+  "c_name": "eraAtoi13",
+  "ret": "int",
+  "params": [
+   {
+    "name": "type",
+    "ctype": "char",
+    "kind": "string",
+    "dims": []
+   },
+   {
+    "name": "ob1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ob2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "utc1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "utc2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dut1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "elong",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "phi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "hm",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "xp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "yp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "phpa",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tc",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rh",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "wl",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ri",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "di",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "atoiq": {
+  "c_name": "eraAtoiq",
+  "ret": "void",
+  "params": [
+   {
+    "name": "type",
+    "ctype": "char",
+    "kind": "string",
+    "dims": []
+   },
+   {
+    "name": "ob1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ob2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "astrom",
+    "ctype": "eraASTROM",
+    "kind": "struct",
+    "dims": []
+   },
+   {
+    "name": "ri",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "di",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "ld": {
+  "c_name": "eraLd",
+  "ret": "void",
+  "params": [
+   {
+    "name": "bm",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "p",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "q",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "e",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "em",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dlim",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "p1",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "ldn": {
+  "c_name": "eraLdn",
+  "ret": "void",
+  "params": [
+   {
+    "name": "n",
+    "ctype": "int",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "b",
+    "ctype": "eraLDBODY",
+    "kind": "struct",
+    "dims": [
+     ""
+    ]
+   },
+   {
+    "name": "ob",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "sc",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "sn",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "ldsun": {
+  "c_name": "eraLdsun",
+  "ret": "void",
+  "params": [
+   {
+    "name": "p",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "e",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "em",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "p1",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "pmpx": {
+  "c_name": "eraPmpx",
+  "ret": "void",
+  "params": [
+   {
+    "name": "rc",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dc",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pr",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pd",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "px",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rv",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pmt",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pob",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "pco",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "pmsafe": {
+  "c_name": "eraPmsafe",
+  "ret": "int",
+  "params": [
+   {
+    "name": "ra1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dec1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pmr1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pmd1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "px1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rv1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ep1a",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ep1b",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ep2a",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ep2b",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ra2",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "dec2",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "pmr2",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "pmd2",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "px2",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "rv2",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "pvtob": {
+  "c_name": "eraPvtob",
+  "ret": "void",
+  "params": [
+   {
+    "name": "elong",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "phi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "height",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "xp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "yp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "sp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "theta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pv",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   }
+  ]
+ },
+ "refco": {
+  "c_name": "eraRefco",
+  "ret": "void",
+  "params": [
+   {
+    "name": "phpa",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tc",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rh",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "wl",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "refa",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "refb",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "epv00": {
+  "c_name": "eraEpv00",
+  "ret": "int",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pvh",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   },
+   {
+    "name": "pvb",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   }
+  ]
+ },
+ "moon98": {
+  "c_name": "eraMoon98",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pv",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   }
+  ]
+ },
+ "plan94": {
+  "c_name": "eraPlan94",
+  "ret": "int",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "np",
+    "ctype": "int",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pv",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   }
+  ]
+ },
+ "fad03": {
+  "c_name": "eraFad03",
+  "ret": "double",
+  "params": [
+   {
+    "name": "t",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "fae03": {
+  "c_name": "eraFae03",
+  "ret": "double",
+  "params": [
+   {
+    "name": "t",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "faf03": {
+  "c_name": "eraFaf03",
+  "ret": "double",
+  "params": [
+   {
+    "name": "t",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "faju03": {
+  "c_name": "eraFaju03",
+  "ret": "double",
+  "params": [
+   {
+    "name": "t",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "fal03": {
+  "c_name": "eraFal03",
+  "ret": "double",
+  "params": [
+   {
+    "name": "t",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "falp03": {
+  "c_name": "eraFalp03",
+  "ret": "double",
+  "params": [
+   {
+    "name": "t",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "fama03": {
+  "c_name": "eraFama03",
+  "ret": "double",
+  "params": [
+   {
+    "name": "t",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "fame03": {
+  "c_name": "eraFame03",
+  "ret": "double",
+  "params": [
+   {
+    "name": "t",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "fane03": {
+  "c_name": "eraFane03",
+  "ret": "double",
+  "params": [
+   {
+    "name": "t",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "faom03": {
+  "c_name": "eraFaom03",
+  "ret": "double",
+  "params": [
+   {
+    "name": "t",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "fapa03": {
+  "c_name": "eraFapa03",
+  "ret": "double",
+  "params": [
+   {
+    "name": "t",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "fasa03": {
+  "c_name": "eraFasa03",
+  "ret": "double",
+  "params": [
+   {
+    "name": "t",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "faur03": {
+  "c_name": "eraFaur03",
+  "ret": "double",
+  "params": [
+   {
+    "name": "t",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "fave03": {
+  "c_name": "eraFave03",
+  "ret": "double",
+  "params": [
+   {
+    "name": "t",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "bi00": {
+  "c_name": "eraBi00",
+  "ret": "void",
+  "params": [
+   {
+    "name": "dpsibi",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "depsbi",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "dra",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "bp00": {
+  "c_name": "eraBp00",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rb",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "rp",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "rbp",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "bp06": {
+  "c_name": "eraBp06",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rb",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "rp",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "rbp",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "bpn2xy": {
+  "c_name": "eraBpn2xy",
+  "ret": "void",
+  "params": [
+   {
+    "name": "rbpn",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "x",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "y",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "c2i00a": {
+  "c_name": "eraC2i00a",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rc2i",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "c2i00b": {
+  "c_name": "eraC2i00b",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rc2i",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "c2i06a": {
+  "c_name": "eraC2i06a",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rc2i",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "c2ibpn": {
+  "c_name": "eraC2ibpn",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rbpn",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "rc2i",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "c2ixy": {
+  "c_name": "eraC2ixy",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "x",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "y",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rc2i",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "c2ixys": {
+  "c_name": "eraC2ixys",
+  "ret": "void",
+  "params": [
+   {
+    "name": "x",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "y",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "s",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rc2i",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "c2t00a": {
+  "c_name": "eraC2t00a",
+  "ret": "void",
+  "params": [
+   {
+    "name": "tta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ttb",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "uta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "utb",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "xp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "yp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rc2t",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "c2t00b": {
+  "c_name": "eraC2t00b",
+  "ret": "void",
+  "params": [
+   {
+    "name": "tta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ttb",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "uta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "utb",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "xp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "yp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rc2t",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "c2t06a": {
+  "c_name": "eraC2t06a",
+  "ret": "void",
+  "params": [
+   {
+    "name": "tta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ttb",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "uta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "utb",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "xp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "yp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rc2t",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "c2tcio": {
+  "c_name": "eraC2tcio",
+  "ret": "void",
+  "params": [
+   {
+    "name": "rc2i",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "era",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rpom",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "rc2t",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "c2teqx": {
+  "c_name": "eraC2teqx",
+  "ret": "void",
+  "params": [
+   {
+    "name": "rbpn",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "gst",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rpom",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "rc2t",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "c2tpe": {
+  "c_name": "eraC2tpe",
+  "ret": "void",
+  "params": [
+   {
+    "name": "tta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ttb",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "uta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "utb",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dpsi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "deps",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "xp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "yp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rc2t",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "c2txy": {
+  "c_name": "eraC2txy",
+  "ret": "void",
+  "params": [
+   {
+    "name": "tta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ttb",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "uta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "utb",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "x",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "y",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "xp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "yp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rc2t",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "eo06a": {
+  "c_name": "eraEo06a",
+  "ret": "double",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "eors": {
+  "c_name": "eraEors",
+  "ret": "double",
+  "params": [
+   {
+    "name": "rnpb",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "s",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "fw2m": {
+  "c_name": "eraFw2m",
+  "ret": "void",
+  "params": [
+   {
+    "name": "gamb",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "phib",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "psi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "eps",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "r",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "fw2xy": {
+  "c_name": "eraFw2xy",
+  "ret": "void",
+  "params": [
+   {
+    "name": "gamb",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "phib",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "psi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "eps",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "x",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "y",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "ltp": {
+  "c_name": "eraLtp",
+  "ret": "void",
+  "params": [
+   {
+    "name": "epj",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rp",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "ltpb": {
+  "c_name": "eraLtpb",
+  "ret": "void",
+  "params": [
+   {
+    "name": "epj",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rpb",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "ltpecl": {
+  "c_name": "eraLtpecl",
+  "ret": "void",
+  "params": [
+   {
+    "name": "epj",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "vec",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "ltpequ": {
+  "c_name": "eraLtpequ",
+  "ret": "void",
+  "params": [
+   {
+    "name": "epj",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "veq",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "num00a": {
+  "c_name": "eraNum00a",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rmatn",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "num00b": {
+  "c_name": "eraNum00b",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rmatn",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "num06a": {
+  "c_name": "eraNum06a",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rmatn",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "numat": {
+  "c_name": "eraNumat",
+  "ret": "void",
+  "params": [
+   {
+    "name": "epsa",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dpsi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "deps",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rmatn",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "nut00a": {
+  "c_name": "eraNut00a",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dpsi",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "deps",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "nut00b": {
+  "c_name": "eraNut00b",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dpsi",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "deps",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "nut06a": {
+  "c_name": "eraNut06a",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dpsi",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "deps",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "nut80": {
+  "c_name": "eraNut80",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dpsi",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "deps",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "nutm80": {
+  "c_name": "eraNutm80",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rmatn",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "obl06": {
+  "c_name": "eraObl06",
+  "ret": "double",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "obl80": {
+  "c_name": "eraObl80",
+  "ret": "double",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "p06e": {
+  "c_name": "eraP06e",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "eps0",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "psia",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "oma",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "bpa",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "bqa",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "pia",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "bpia",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "epsa",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "chia",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "za",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "zetaa",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "thetaa",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "pa",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "gam",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "phi",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "psi",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "pb06": {
+  "c_name": "eraPb06",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "bzeta",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "bz",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "btheta",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "pfw06": {
+  "c_name": "eraPfw06",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "gamb",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "phib",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "psib",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "epsa",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "pmat00": {
+  "c_name": "eraPmat00",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rbp",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "pmat06": {
+  "c_name": "eraPmat06",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rbp",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "pmat76": {
+  "c_name": "eraPmat76",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rmatp",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "pn00": {
+  "c_name": "eraPn00",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dpsi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "deps",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "epsa",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "rb",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "rp",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "rbp",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "rn",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "rbpn",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "pn00a": {
+  "c_name": "eraPn00a",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dpsi",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "deps",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "epsa",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "rb",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "rp",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "rbp",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "rn",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "rbpn",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "pn00b": {
+  "c_name": "eraPn00b",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dpsi",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "deps",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "epsa",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "rb",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "rp",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "rbp",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "rn",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "rbpn",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "pn06": {
+  "c_name": "eraPn06",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dpsi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "deps",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "epsa",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "rb",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "rp",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "rbp",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "rn",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "rbpn",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "pn06a": {
+  "c_name": "eraPn06a",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dpsi",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "deps",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "epsa",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "rb",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "rp",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "rbp",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "rn",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "rbpn",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "pnm00a": {
+  "c_name": "eraPnm00a",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rbpn",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "pnm00b": {
+  "c_name": "eraPnm00b",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rbpn",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "pnm06a": {
+  "c_name": "eraPnm06a",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rnpb",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "pnm80": {
+  "c_name": "eraPnm80",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rmatpn",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "pom00": {
+  "c_name": "eraPom00",
+  "ret": "void",
+  "params": [
+   {
+    "name": "xp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "yp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "sp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rpom",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "pr00": {
+  "c_name": "eraPr00",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dpsipr",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "depspr",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "prec76": {
+  "c_name": "eraPrec76",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date01",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date02",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date11",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date12",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "zeta",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "z",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "theta",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "s00": {
+  "c_name": "eraS00",
+  "ret": "double",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "x",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "y",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "s00a": {
+  "c_name": "eraS00a",
+  "ret": "double",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "s00b": {
+  "c_name": "eraS00b",
+  "ret": "double",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "s06": {
+  "c_name": "eraS06",
+  "ret": "double",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "x",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "y",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "s06a": {
+  "c_name": "eraS06a",
+  "ret": "double",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "sp00": {
+  "c_name": "eraSp00",
+  "ret": "double",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "xy06": {
+  "c_name": "eraXy06",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "x",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "y",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "xys00a": {
+  "c_name": "eraXys00a",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "x",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "y",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "s",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "xys00b": {
+  "c_name": "eraXys00b",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "x",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "y",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "s",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "xys06a": {
+  "c_name": "eraXys06a",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "x",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "y",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "s",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "ee00": {
+  "c_name": "eraEe00",
+  "ret": "double",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "epsa",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dpsi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "ee00a": {
+  "c_name": "eraEe00a",
+  "ret": "double",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "ee00b": {
+  "c_name": "eraEe00b",
+  "ret": "double",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "ee06a": {
+  "c_name": "eraEe06a",
+  "ret": "double",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "eect00": {
+  "c_name": "eraEect00",
+  "ret": "double",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "eqeq94": {
+  "c_name": "eraEqeq94",
+  "ret": "double",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "era00": {
+  "c_name": "eraEra00",
+  "ret": "double",
+  "params": [
+   {
+    "name": "dj1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dj2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "gmst00": {
+  "c_name": "eraGmst00",
+  "ret": "double",
+  "params": [
+   {
+    "name": "uta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "utb",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ttb",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "gmst06": {
+  "c_name": "eraGmst06",
+  "ret": "double",
+  "params": [
+   {
+    "name": "uta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "utb",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ttb",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "gmst82": {
+  "c_name": "eraGmst82",
+  "ret": "double",
+  "params": [
+   {
+    "name": "dj1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dj2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "gst00a": {
+  "c_name": "eraGst00a",
+  "ret": "double",
+  "params": [
+   {
+    "name": "uta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "utb",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ttb",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "gst00b": {
+  "c_name": "eraGst00b",
+  "ret": "double",
+  "params": [
+   {
+    "name": "uta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "utb",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "gst06": {
+  "c_name": "eraGst06",
+  "ret": "double",
+  "params": [
+   {
+    "name": "uta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "utb",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ttb",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rnpb",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "gst06a": {
+  "c_name": "eraGst06a",
+  "ret": "double",
+  "params": [
+   {
+    "name": "uta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "utb",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ttb",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "gst94": {
+  "c_name": "eraGst94",
+  "ret": "double",
+  "params": [
+   {
+    "name": "uta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "utb",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "pvstar": {
+  "c_name": "eraPvstar",
+  "ret": "int",
+  "params": [
+   {
+    "name": "pv",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   },
+   {
+    "name": "ra",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "dec",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "pmr",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "pmd",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "px",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "rv",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "starpv": {
+  "c_name": "eraStarpv",
+  "ret": "int",
+  "params": [
+   {
+    "name": "ra",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dec",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pmr",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pmd",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "px",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rv",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pv",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   }
+  ]
+ },
+ "fk425": {
+  "c_name": "eraFk425",
+  "ret": "void",
+  "params": [
+   {
+    "name": "r1950",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "d1950",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dr1950",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dd1950",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "p1950",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "v1950",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "r2000",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "d2000",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "dr2000",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "dd2000",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "p2000",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "v2000",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "fk45z": {
+  "c_name": "eraFk45z",
+  "ret": "void",
+  "params": [
+   {
+    "name": "r1950",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "d1950",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "bepoch",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "r2000",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "d2000",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "fk524": {
+  "c_name": "eraFk524",
+  "ret": "void",
+  "params": [
+   {
+    "name": "r2000",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "d2000",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dr2000",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dd2000",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "p2000",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "v2000",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "r1950",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "d1950",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "dr1950",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "dd1950",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "p1950",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "v1950",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "fk52h": {
+  "c_name": "eraFk52h",
+  "ret": "void",
+  "params": [
+   {
+    "name": "r5",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "d5",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dr5",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dd5",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "px5",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rv5",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rh",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "dh",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "drh",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "ddh",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "pxh",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "rvh",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "fk54z": {
+  "c_name": "eraFk54z",
+  "ret": "void",
+  "params": [
+   {
+    "name": "r2000",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "d2000",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "bepoch",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "r1950",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "d1950",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "dr1950",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "dd1950",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "fk5hip": {
+  "c_name": "eraFk5hip",
+  "ret": "void",
+  "params": [
+   {
+    "name": "r5h",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "s5h",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "fk5hz": {
+  "c_name": "eraFk5hz",
+  "ret": "void",
+  "params": [
+   {
+    "name": "r5",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "d5",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rh",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "dh",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "h2fk5": {
+  "c_name": "eraH2fk5",
+  "ret": "void",
+  "params": [
+   {
+    "name": "rh",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dh",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "drh",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ddh",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pxh",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rvh",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "r5",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "d5",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "dr5",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "dd5",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "px5",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "rv5",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "hfk5z": {
+  "c_name": "eraHfk5z",
+  "ret": "void",
+  "params": [
+   {
+    "name": "rh",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dh",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "r5",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "d5",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "dr5",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "dd5",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "starpm": {
+  "c_name": "eraStarpm",
+  "ret": "int",
+  "params": [
+   {
+    "name": "ra1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dec1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pmr1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pmd1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "px1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rv1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ep1a",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ep1b",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ep2a",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ep2b",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ra2",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "dec2",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "pmr2",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "pmd2",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "px2",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "rv2",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "eceq06": {
+  "c_name": "eraEceq06",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dl",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "db",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dr",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "dd",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "ecm06": {
+  "c_name": "eraEcm06",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rm",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "eqec06": {
+  "c_name": "eraEqec06",
+  "ret": "void",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dr",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dd",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dl",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "db",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "lteceq": {
+  "c_name": "eraLteceq",
+  "ret": "void",
+  "params": [
+   {
+    "name": "epj",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dl",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "db",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dr",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "dd",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "ltecm": {
+  "c_name": "eraLtecm",
+  "ret": "void",
+  "params": [
+   {
+    "name": "epj",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rm",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "lteqec": {
+  "c_name": "eraLteqec",
+  "ret": "void",
+  "params": [
+   {
+    "name": "epj",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dr",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dd",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dl",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "db",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "g2icrs": {
+  "c_name": "eraG2icrs",
+  "ret": "void",
+  "params": [
+   {
+    "name": "dl",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "db",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dr",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "dd",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "icrs2g": {
+  "c_name": "eraIcrs2g",
+  "ret": "void",
+  "params": [
+   {
+    "name": "dr",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dd",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dl",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "db",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "eform": {
+  "c_name": "eraEform",
+  "ret": "int",
+  "params": [
+   {
+    "name": "n",
+    "ctype": "int",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "a",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "f",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "gc2gd": {
+  "c_name": "eraGc2gd",
+  "ret": "int",
+  "params": [
+   {
+    "name": "n",
+    "ctype": "int",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "xyz",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "elong",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "phi",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "height",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "gc2gde": {
+  "c_name": "eraGc2gde",
+  "ret": "int",
+  "params": [
+   {
+    "name": "a",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "f",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "xyz",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "elong",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "phi",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "height",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "gd2gc": {
+  "c_name": "eraGd2gc",
+  "ret": "int",
+  "params": [
+   {
+    "name": "n",
+    "ctype": "int",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "elong",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "phi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "height",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "xyz",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "gd2gce": {
+  "c_name": "eraGd2gce",
+  "ret": "int",
+  "params": [
+   {
+    "name": "a",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "f",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "elong",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "phi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "height",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "xyz",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "d2dtf": {
+  "c_name": "eraD2dtf",
+  "ret": "int",
+  "params": [
+   {
+    "name": "scale",
+    "ctype": "char",
+    "kind": "string",
+    "dims": []
+   },
+   {
+    "name": "ndp",
+    "ctype": "int",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "d1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "d2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "iy",
+    "ctype": "int",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "im",
+    "ctype": "int",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "id",
+    "ctype": "int",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "ihmsf",
+    "ctype": "int",
+    "kind": "array",
+    "dims": [
+     "4"
+    ]
+   }
+  ]
+ },
+ "dat": {
+  "c_name": "eraDat",
+  "ret": "int",
+  "params": [
+   {
+    "name": "iy",
+    "ctype": "int",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "im",
+    "ctype": "int",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "id",
+    "ctype": "int",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "fd",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "deltat",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "dtdb": {
+  "c_name": "eraDtdb",
+  "ret": "double",
+  "params": [
+   {
+    "name": "date1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "date2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ut",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "elong",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "u",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "v",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "dtf2d": {
+  "c_name": "eraDtf2d",
+  "ret": "int",
+  "params": [
+   {
+    "name": "scale",
+    "ctype": "char",
+    "kind": "string",
+    "dims": []
+   },
+   {
+    "name": "iy",
+    "ctype": "int",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "im",
+    "ctype": "int",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "id",
+    "ctype": "int",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ihr",
+    "ctype": "int",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "imn",
+    "ctype": "int",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "sec",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "d1",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "d2",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "taitt": {
+  "c_name": "eraTaitt",
+  "ret": "int",
+  "params": [
+   {
+    "name": "tai1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tai2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tt1",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "tt2",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "taiut1": {
+  "c_name": "eraTaiut1",
+  "ret": "int",
+  "params": [
+   {
+    "name": "tai1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tai2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ut11",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "ut12",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "taiutc": {
+  "c_name": "eraTaiutc",
+  "ret": "int",
+  "params": [
+   {
+    "name": "tai1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tai2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "utc1",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "utc2",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "tcbtdb": {
+  "c_name": "eraTcbtdb",
+  "ret": "int",
+  "params": [
+   {
+    "name": "tcb1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tcb2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tdb1",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "tdb2",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "tcgtt": {
+  "c_name": "eraTcgtt",
+  "ret": "int",
+  "params": [
+   {
+    "name": "tcg1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tcg2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tt1",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "tt2",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "tdbtcb": {
+  "c_name": "eraTdbtcb",
+  "ret": "int",
+  "params": [
+   {
+    "name": "tdb1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tdb2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tcb1",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "tcb2",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "tdbtt": {
+  "c_name": "eraTdbtt",
+  "ret": "int",
+  "params": [
+   {
+    "name": "tdb1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tdb2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dtr",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tt1",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "tt2",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "tttai": {
+  "c_name": "eraTttai",
+  "ret": "int",
+  "params": [
+   {
+    "name": "tt1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tt2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tai1",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "tai2",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "tttcg": {
+  "c_name": "eraTttcg",
+  "ret": "int",
+  "params": [
+   {
+    "name": "tt1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tt2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tcg1",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "tcg2",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "tttdb": {
+  "c_name": "eraTttdb",
+  "ret": "int",
+  "params": [
+   {
+    "name": "tt1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tt2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dtr",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tdb1",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "tdb2",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "ttut1": {
+  "c_name": "eraTtut1",
+  "ret": "int",
+  "params": [
+   {
+    "name": "tt1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tt2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dt",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ut11",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "ut12",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "ut1tai": {
+  "c_name": "eraUt1tai",
+  "ret": "int",
+  "params": [
+   {
+    "name": "ut11",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ut12",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tai1",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "tai2",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "ut1tt": {
+  "c_name": "eraUt1tt",
+  "ret": "int",
+  "params": [
+   {
+    "name": "ut11",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ut12",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dt",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tt1",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "tt2",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "ut1utc": {
+  "c_name": "eraUt1utc",
+  "ret": "int",
+  "params": [
+   {
+    "name": "ut11",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ut12",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dut1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "utc1",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "utc2",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "utctai": {
+  "c_name": "eraUtctai",
+  "ret": "int",
+  "params": [
+   {
+    "name": "utc1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "utc2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "tai1",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "tai2",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "utcut1": {
+  "c_name": "eraUtcut1",
+  "ret": "int",
+  "params": [
+   {
+    "name": "utc1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "utc2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dut1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ut11",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "ut12",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "ae2hd": {
+  "c_name": "eraAe2hd",
+  "ret": "void",
+  "params": [
+   {
+    "name": "az",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "el",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "phi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ha",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "dec",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "hd2ae": {
+  "c_name": "eraHd2ae",
+  "ret": "void",
+  "params": [
+   {
+    "name": "ha",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dec",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "phi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "az",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "el",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "hd2pa": {
+  "c_name": "eraHd2pa",
+  "ret": "double",
+  "params": [
+   {
+    "name": "ha",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "dec",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "phi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "tpors": {
+  "c_name": "eraTpors",
+  "ret": "int",
+  "params": [
+   {
+    "name": "xi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "eta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "a",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "b",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "a01",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "b01",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "a02",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "b02",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "tporv": {
+  "c_name": "eraTporv",
+  "ret": "int",
+  "params": [
+   {
+    "name": "xi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "eta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "v",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "v01",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "v02",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "tpsts": {
+  "c_name": "eraTpsts",
+  "ret": "void",
+  "params": [
+   {
+    "name": "xi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "eta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "a0",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "b0",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "a",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "b",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "tpstv": {
+  "c_name": "eraTpstv",
+  "ret": "void",
+  "params": [
+   {
+    "name": "xi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "eta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "v0",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "v",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "tpxes": {
+  "c_name": "eraTpxes",
+  "ret": "int",
+  "params": [
+   {
+    "name": "a",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "b",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "a0",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "b0",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "xi",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "eta",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "tpxev": {
+  "c_name": "eraTpxev",
+  "ret": "int",
+  "params": [
+   {
+    "name": "v",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "v0",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "xi",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "eta",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "a2af": {
+  "c_name": "eraA2af",
+  "ret": "void",
+  "params": [
+   {
+    "name": "ndp",
+    "ctype": "int",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "angle",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "sign",
+    "ctype": "char",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "idmsf",
+    "ctype": "int",
+    "kind": "array",
+    "dims": [
+     "4"
+    ]
+   }
+  ]
+ },
+ "a2tf": {
+  "c_name": "eraA2tf",
+  "ret": "void",
+  "params": [
+   {
+    "name": "ndp",
+    "ctype": "int",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "angle",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "sign",
+    "ctype": "char",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "ihmsf",
+    "ctype": "int",
+    "kind": "array",
+    "dims": [
+     "4"
+    ]
+   }
+  ]
+ },
+ "af2a": {
+  "c_name": "eraAf2a",
+  "ret": "int",
+  "params": [
+   {
+    "name": "s",
+    "ctype": "char",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ideg",
+    "ctype": "int",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "iamin",
+    "ctype": "int",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "asec",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rad",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "anp": {
+  "c_name": "eraAnp",
+  "ret": "double",
+  "params": [
+   {
+    "name": "a",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "anpm": {
+  "c_name": "eraAnpm",
+  "ret": "double",
+  "params": [
+   {
+    "name": "a",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "d2tf": {
+  "c_name": "eraD2tf",
+  "ret": "void",
+  "params": [
+   {
+    "name": "ndp",
+    "ctype": "int",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "days",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "sign",
+    "ctype": "char",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "ihmsf",
+    "ctype": "int",
+    "kind": "array",
+    "dims": [
+     "4"
+    ]
+   }
+  ]
+ },
+ "tf2a": {
+  "c_name": "eraTf2a",
+  "ret": "int",
+  "params": [
+   {
+    "name": "s",
+    "ctype": "char",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ihour",
+    "ctype": "int",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "imin",
+    "ctype": "int",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "sec",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rad",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "tf2d": {
+  "c_name": "eraTf2d",
+  "ret": "int",
+  "params": [
+   {
+    "name": "s",
+    "ctype": "char",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ihour",
+    "ctype": "int",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "imin",
+    "ctype": "int",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "sec",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "days",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "rx": {
+  "c_name": "eraRx",
+  "ret": "void",
+  "params": [
+   {
+    "name": "phi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "r",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "ry": {
+  "c_name": "eraRy",
+  "ret": "void",
+  "params": [
+   {
+    "name": "theta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "r",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "rz": {
+  "c_name": "eraRz",
+  "ret": "void",
+  "params": [
+   {
+    "name": "psi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "r",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "cp": {
+  "c_name": "eraCp",
+  "ret": "void",
+  "params": [
+   {
+    "name": "p",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "c",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "cpv": {
+  "c_name": "eraCpv",
+  "ret": "void",
+  "params": [
+   {
+    "name": "pv",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   },
+   {
+    "name": "c",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   }
+  ]
+ },
+ "cr": {
+  "c_name": "eraCr",
+  "ret": "void",
+  "params": [
+   {
+    "name": "r",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "c",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "p2pv": {
+  "c_name": "eraP2pv",
+  "ret": "void",
+  "params": [
+   {
+    "name": "p",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "pv",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   }
+  ]
+ },
+ "pv2p": {
+  "c_name": "eraPv2p",
+  "ret": "void",
+  "params": [
+   {
+    "name": "pv",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   },
+   {
+    "name": "p",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "ir": {
+  "c_name": "eraIr",
+  "ret": "void",
+  "params": [
+   {
+    "name": "r",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "zp": {
+  "c_name": "eraZp",
+  "ret": "void",
+  "params": [
+   {
+    "name": "p",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "zpv": {
+  "c_name": "eraZpv",
+  "ret": "void",
+  "params": [
+   {
+    "name": "pv",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   }
+  ]
+ },
+ "zr": {
+  "c_name": "eraZr",
+  "ret": "void",
+  "params": [
+   {
+    "name": "r",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "rxr": {
+  "c_name": "eraRxr",
+  "ret": "void",
+  "params": [
+   {
+    "name": "a",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "b",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "atb",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "tr": {
+  "c_name": "eraTr",
+  "ret": "void",
+  "params": [
+   {
+    "name": "r",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "rt",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "rxp": {
+  "c_name": "eraRxp",
+  "ret": "void",
+  "params": [
+   {
+    "name": "r",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "p",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "rp",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "rxpv": {
+  "c_name": "eraRxpv",
+  "ret": "void",
+  "params": [
+   {
+    "name": "r",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "pv",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   },
+   {
+    "name": "rpv",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   }
+  ]
+ },
+ "trxp": {
+  "c_name": "eraTrxp",
+  "ret": "void",
+  "params": [
+   {
+    "name": "r",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "p",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "trp",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "trxpv": {
+  "c_name": "eraTrxpv",
+  "ret": "void",
+  "params": [
+   {
+    "name": "r",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "pv",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   },
+   {
+    "name": "trpv",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   }
+  ]
+ },
+ "rm2v": {
+  "c_name": "eraRm2v",
+  "ret": "void",
+  "params": [
+   {
+    "name": "r",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "name": "w",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "rv2m": {
+  "c_name": "eraRv2m",
+  "ret": "void",
+  "params": [
+   {
+    "name": "w",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "r",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3",
+     "3"
+    ]
+   }
+  ]
+ },
+ "pap": {
+  "c_name": "eraPap",
+  "ret": "double",
+  "params": [
+   {
+    "name": "a",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "b",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "pas": {
+  "c_name": "eraPas",
+  "ret": "double",
+  "params": [
+   {
+    "name": "al",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ap",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "bl",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "bp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "sepp": {
+  "c_name": "eraSepp",
+  "ret": "double",
+  "params": [
+   {
+    "name": "a",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "b",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "seps": {
+  "c_name": "eraSeps",
+  "ret": "double",
+  "params": [
+   {
+    "name": "al",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "ap",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "bl",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "bp",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   }
+  ]
+ },
+ "c2s": {
+  "c_name": "eraC2s",
+  "ret": "void",
+  "params": [
+   {
+    "name": "p",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "theta",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "phi",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "p2s": {
+  "c_name": "eraP2s",
+  "ret": "void",
+  "params": [
+   {
+    "name": "p",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "theta",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "phi",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "r",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "pv2s": {
+  "c_name": "eraPv2s",
+  "ret": "void",
+  "params": [
+   {
+    "name": "pv",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   },
+   {
+    "name": "theta",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "phi",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "r",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "td",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "pd",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "rd",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "s2c": {
+  "c_name": "eraS2c",
+  "ret": "void",
+  "params": [
+   {
+    "name": "theta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "phi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "c",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "s2p": {
+  "c_name": "eraS2p",
+  "ret": "void",
+  "params": [
+   {
+    "name": "theta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "phi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "r",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "p",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "s2pv": {
+  "c_name": "eraS2pv",
+  "ret": "void",
+  "params": [
+   {
+    "name": "theta",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "phi",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "r",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "td",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pd",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "rd",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pv",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   }
+  ]
+ },
+ "pdp": {
+  "c_name": "eraPdp",
+  "ret": "double",
+  "params": [
+   {
+    "name": "a",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "b",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "pm": {
+  "c_name": "eraPm",
+  "ret": "double",
+  "params": [
+   {
+    "name": "p",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "pmp": {
+  "c_name": "eraPmp",
+  "ret": "void",
+  "params": [
+   {
+    "name": "a",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "b",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "amb",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "pn": {
+  "c_name": "eraPn",
+  "ret": "void",
+  "params": [
+   {
+    "name": "p",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "r",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "u",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "ppp": {
+  "c_name": "eraPpp",
+  "ret": "void",
+  "params": [
+   {
+    "name": "a",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "b",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "apb",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "ppsp": {
+  "c_name": "eraPpsp",
+  "ret": "void",
+  "params": [
+   {
+    "name": "a",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "s",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "b",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "apsb",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "pvdpv": {
+  "c_name": "eraPvdpv",
+  "ret": "void",
+  "params": [
+   {
+    "name": "a",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   },
+   {
+    "name": "b",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   },
+   {
+    "name": "adb",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2"
+    ]
+   }
+  ]
+ },
+ "pvm": {
+  "c_name": "eraPvm",
+  "ret": "void",
+  "params": [
+   {
+    "name": "pv",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   },
+   {
+    "name": "r",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   },
+   {
+    "name": "s",
+    "ctype": "double",
+    "kind": "out",
+    "dims": []
+   }
+  ]
+ },
+ "pvmpv": {
+  "c_name": "eraPvmpv",
+  "ret": "void",
+  "params": [
+   {
+    "name": "a",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   },
+   {
+    "name": "b",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   },
+   {
+    "name": "amb",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   }
+  ]
+ },
+ "pvppv": {
+  "c_name": "eraPvppv",
+  "ret": "void",
+  "params": [
+   {
+    "name": "a",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   },
+   {
+    "name": "b",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   },
+   {
+    "name": "apb",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   }
+  ]
+ },
+ "pvu": {
+  "c_name": "eraPvu",
+  "ret": "void",
+  "params": [
+   {
+    "name": "dt",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pv",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   },
+   {
+    "name": "upv",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   }
+  ]
+ },
+ "pvup": {
+  "c_name": "eraPvup",
+  "ret": "void",
+  "params": [
+   {
+    "name": "dt",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pv",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   },
+   {
+    "name": "p",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "pvxpv": {
+  "c_name": "eraPvxpv",
+  "ret": "void",
+  "params": [
+   {
+    "name": "a",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   },
+   {
+    "name": "b",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   },
+   {
+    "name": "axb",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   }
+  ]
+ },
+ "pxp": {
+  "c_name": "eraPxp",
+  "ret": "void",
+  "params": [
+   {
+    "name": "a",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "b",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "axb",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "s2xpv": {
+  "c_name": "eraS2xpv",
+  "ret": "void",
+  "params": [
+   {
+    "name": "s1",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "s2",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pv",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   },
+   {
+    "name": "spv",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   }
+  ]
+ },
+ "sxp": {
+  "c_name": "eraSxp",
+  "ret": "void",
+  "params": [
+   {
+    "name": "s",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "p",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   },
+   {
+    "name": "sp",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "sxpv": {
+  "c_name": "eraSxpv",
+  "ret": "void",
+  "params": [
+   {
+    "name": "s",
+    "ctype": "double",
+    "kind": "in",
+    "dims": []
+   },
+   {
+    "name": "pv",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   },
+   {
+    "name": "spv",
+    "ctype": "double",
+    "kind": "array",
+    "dims": [
+     "2",
+     "3"
+    ]
+   }
+  ]
+ }
+}
