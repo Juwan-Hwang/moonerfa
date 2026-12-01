@@ -120,15 +120,15 @@ pub fn epb(dj1 : Double, dj2 : Double) -> Double {
 /// Julian Date to Gregorian calendar, rounded to `ndp` decimal places of
 /// a day. (eraJdcalf)
 ///
-/// Returns `(status, iymdf)` where `iymdf` holds year, month, day and the
-/// fraction of the day in units of 10^-ndp. Status: -1 = date out of range,
+/// Writes year, month, day and the fraction of the day in units of 10^-ndp
+/// into `iymdf` (length 4) and returns the status: -1 = date out of range,
 /// 0 = OK, 1 = `ndp` not 0-9 (interpreted as 0).
 pub fn jdcalf(
   ndp : Int32,
   dj1 : Double,
   dj2 : Double,
-) -> (Int32, FixedArray[Int32]) {
-  let iymdf = FixedArray::make(4, 0)
+  iymdf : FixedArray[Int32],
+) -> Int32 {
   // Denominator of fraction (e.g. 100 for 2 decimal places).
   let (j0, denom) = if ndp >= 0 && ndp <= 9 {
     (0, @math.pow(10.0, ndp.to_double()))
@@ -168,7 +168,7 @@ pub fn jdcalf(
   } else {
     j = js
   }
-  (j, iymdf)
+  j
 }
 
 ///|
@@ -188,15 +188,16 @@ pub fn epj2jd(epj : Double) -> (Double, Double) {
 /// handling UTC leap seconds. (eraD2dtf)
 ///
 /// `scale` is the time scale name; only "UTC" gets special leap-second
-/// treatment. Returns `(status, iy, im, id, ihmsf)`. Status: 1 = dubious
+/// treatment. Returns `(status, iy, im, id)`. Status: 1 = dubious
 /// year, 0 = OK, -1 = unacceptable date.
 pub fn d2dtf(
   scale : String,
   ndp : Int32,
   d1 : Double,
   d2 : Double,
-) -> (Int32, Int32, Int32, Int32, FixedArray[Int32]) {
-  let fail = (-1, 0, 0, 0, FixedArray::make(4, 0))
+  ihmsf : FixedArray[Int32],
+) -> (Int32, Int32, Int32, Int32) {
+  let fail = (-1, 0, 0, 0)
   let a1 = d1
   let b1 = d2
   // Provisional calendar date.
@@ -241,7 +242,8 @@ pub fn d2dtf(
     }
   }
   // Provisional time of day.
-  let (_, ihmsf1) = d2tf(ndp, fd)
+  let ihmsf1 = FixedArray::make(4, 0)
+  let _ = d2tf(ndp, fd, ihmsf1)
   // Has the (rounded) time gone past 24h?
   if ihmsf1[0] > 23 {
     // Yes. We probably need tomorrow's calendar date.
@@ -278,7 +280,10 @@ pub fn d2dtf(
       }
     }
   }
-  (js, iy1, im1, id1, ihmsf1)
+  for i in 0..<4 {
+    ihmsf[i] = ihmsf1[i]
+  }
+  (js, iy1, im1, id1)
 }
 
 ///|

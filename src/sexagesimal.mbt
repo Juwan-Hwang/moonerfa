@@ -2,9 +2,9 @@
 /// Decompose days to hours, minutes, seconds, fraction. (eraD2tf)
 ///
 /// `ndp` is the resolution (number of decimal places of seconds; negative
-/// values round to 10s, 1m, 10m, 1h...). Returns `(sign, ihmsf)` where `sign`
-/// is `'+'` or `'-'` and `ihmsf` holds hours, minutes, seconds, fraction.
-pub fn d2tf(ndp : Int32, days : Double) -> (Char, FixedArray[Int32]) {
+/// values round to 10s, 1m, 10m, 1h...). Writes hours, minutes, seconds and
+/// fraction into `ihmsf` (length 4) and returns the sign, `'+'` or `'-'`.
+pub fn d2tf(ndp : Int32, days : Double, ihmsf : FixedArray[Int32]) -> Char {
   let sign = if days >= 0.0 { '+' } else { '-' }
   let mut a = DAYSEC * days.abs()
   // Pre-round if resolution coarser than 1s (then pretend ndp=1).
@@ -34,21 +34,25 @@ pub fn d2tf(ndp : Int32, days : Double) -> (Char, FixedArray[Int32]) {
   a -= am * rm
   let as_ = dint(a / rs)
   let af = a - as_ * rs
-  (sign, [ah.to_int(), am.to_int(), as_.to_int(), af.to_int()])
+  ihmsf[0] = ah.to_int()
+  ihmsf[1] = am.to_int()
+  ihmsf[2] = as_.to_int()
+  ihmsf[3] = af.to_int()
+  sign
 }
 
 ///|
 /// Decompose radians into degrees, arcminutes, arcseconds, fraction. (eraA2af)
-pub fn a2af(ndp : Int32, angle : Double) -> (Char, FixedArray[Int32]) {
+pub fn a2af(ndp : Int32, angle : Double, idmsf : FixedArray[Int32]) -> Char {
   // Hours to degrees * radians to turns
   let f = 15.0 / D2PI
-  d2tf(ndp, angle * f)
+  d2tf(ndp, angle * f, idmsf)
 }
 
 ///|
 /// Decompose radians into hours, minutes, seconds, fraction. (eraA2tf)
-pub fn a2tf(ndp : Int32, angle : Double) -> (Char, FixedArray[Int32]) {
-  d2tf(ndp, angle / D2PI)
+pub fn a2tf(ndp : Int32, angle : Double, ihmsf : FixedArray[Int32]) -> Char {
+  d2tf(ndp, angle / D2PI, ihmsf)
 }
 
 ///|
