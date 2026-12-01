@@ -6,4 +6,4 @@
 - `functions.txt`: every upstream source unit (one per C file, excluding the test driver).
 
 The official test driver `src/t_erfa_c.c` is translated test-by-test into
-`src/t_*_test.mbt`. Expected values and tolerances are copied verbatim.
+`src/t_*_wbtest.mbt`. Expected values and tolerances are copied verbatim.

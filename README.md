@@ -56,7 +56,7 @@ let (_, iy, im, id, fd) = @moonerfa.jd2cal(2400000.5, 50123.9999)
 moon test --target wasm-gc   # also: --target js, --target native
 ```
 
-Each test in `src/t_*_test.mbt` corresponds to one `t_xxx` function in ERFA's
+Each test in `src/t_*_wbtest.mbt` corresponds to one `t_xxx` function in ERFA's
 `t_erfa_c.c`, using the same `vvd` (|got − want| ≤ tol) and `viv` (exact) checks.
 
 ## Upstream and license
