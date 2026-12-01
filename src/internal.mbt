@@ -41,3 +41,13 @@ fn dsign(a : Double, b : Double) -> Double {
 fn fmod(a : Double, b : Double) -> Double {
   a % b
 }
+
+///|
+fn sin(x : Double) -> Double {
+  @math.sin(x)
+}
+
+///|
+fn cos(x : Double) -> Double {
+  @math.cos(x)
+}
