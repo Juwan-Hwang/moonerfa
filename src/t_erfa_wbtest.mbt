@@ -203,7 +203,7 @@ test "dtf2d" {
   j = r0
   u1 = r1
   u2 = r2
-  vvd(u1+u2, 2449534.49999, 1.0e-6, "eraDtf2d", "u")
+  vvd(u1 + u2, 2449534.49999, 1.0e-6, "eraDtf2d", "u")
   viv(j, 0, "eraDtf2d", "j")
 }
 
@@ -1359,4 +1359,3 @@ test "zr" {
   vvd(r[1][2], 0.0, 0.0, "eraZr", "21")
   vvd(r[2][2], 0.0, 0.0, "eraZr", "22")
 }
-
