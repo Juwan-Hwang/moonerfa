@@ -22,7 +22,13 @@ jobs:
         run: moon test --target js
       - name: Test (native)
         run: moon test --target native
-      - name: Porting progress is up to date
+      - name: Fetch pinned ERFA (for regenerating tests)
         run: |
+          git clone -q https://github.com/liberfa/erfa.git /tmp/erfa
+          git -C /tmp/erfa checkout -q 1a8044c
+      - name: Generated tests and progress table are up to date
+        run: |
+          python3 tools/erfa_sigs.py /tmp/erfa/src/erfa.h > upstream/signatures.json
+          python3 tools/sync_tests.py /tmp/erfa/src
           python3 tools/progress.py
-          git diff --exit-code PORTING.md
+          git diff --exit-code upstream/signatures.json src/t_erfa_wbtest.mbt PORTING.md

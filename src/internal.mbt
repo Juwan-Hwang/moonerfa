@@ -51,3 +51,13 @@ fn sin(x : Double) -> Double {
 fn cos(x : Double) -> Double {
   @math.cos(x)
 }
+
+///|
+fn atan2(y : Double, x : Double) -> Double {
+  @math.atan2(y, x)
+}
+
+///|
+fn sqrt(x : Double) -> Double {
+  x.sqrt()
+}
