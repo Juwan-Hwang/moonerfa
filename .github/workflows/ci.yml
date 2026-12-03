@@ -30,5 +30,6 @@ jobs:
         run: |
           python3 tools/erfa_sigs.py /tmp/erfa/src/erfa.h > upstream/signatures.json
           python3 tools/sync_tests.py /tmp/erfa/src
+          python3 tools/headers.py --check
           python3 tools/progress.py
           git diff --exit-code upstream/signatures.json src/t_erfa_wbtest.mbt PORTING.md

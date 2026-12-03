@@ -1,8 +1,15 @@
 moonerfa — a MoonBit port of ERFA
 
 Copyright (C) 2026, Juwan and moonerfa contributors.
+Copyright (C) 2013-2023, NumFOCUS Foundation.
 Copyright (C) 2013-2021, NumFOCUS Foundation.
+Copyright (C) 2023 IAU ERFA Board.
+Copyright (C) 2019, NumFOCUS Foundation.
+Copyright (C) 2016-2017, NumFOCUS Foundation.
 All rights reserved.
+
+(The NumFOCUS and IAU ERFA Board notices are those of the upstream ERFA
+files this port is derived from; see NOTICE for which file carries which.)
 
 This library is a port of ERFA (https://github.com/liberfa/erfa), which is
 derived, with permission, from the International Astronomical Union's

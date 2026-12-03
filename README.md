@@ -84,7 +84,11 @@ in that file is hand-edited, and CI regenerates it to prove it.
 
 - Ported from [liberfa/erfa](https://github.com/liberfa/erfa) 2.0.1 (SOFA 20231011),
   commit `1a8044c`. See [upstream/](upstream/).
-- License: BSD-3-Clause, same as ERFA. See [LICENSE](LICENSE).
+- License: BSD-3-Clause, same as ERFA. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+- Upstream copyright notices are retained verbatim: every file in `src/` starts
+  with the ERFA source-file notice (Copyright (C) 2013-2023, NumFOCUS
+  Foundation, with its conditions and disclaimer); the upstream root license
+  (2013-2021) is in `upstream/ERFA_LICENSE`; CI fails if any header is missing.
 - This library is derived from SOFA via ERFA; it is not SOFA, and is not endorsed
   by the IAU SOFA Board. Function names do not use the `iau`/`sofa` prefixes.
 - Leap seconds (`dat`) follow the table built into ERFA 2.0.1 and must be updated

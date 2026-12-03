@@ -1,0 +1,49 @@
+moonerfa — third-party notices
+==============================
+
+moonerfa is a MoonBit port of ERFA 2.0.1 (https://github.com/liberfa/erfa,
+commit 1a8044c, SOFA release 2023-10-11). ERFA is derived, with permission,
+from the IAU "Standards of Fundamental Astronomy" (SOFA) library. moonerfa is
+derived from SOFA via ERFA; it is not SOFA, and is not endorsed by the IAU,
+the SOFA Board or the ERFA project.
+
+All copyright notices found in the upstream files used by this port are
+retained below, verbatim, together with the files they come from.
+
+1. Upstream source files (every *.c/*.h translated, including erfa.h,
+   erfam.h, dtdb.c and the test driver t_erfa_c.c):
+
+       Copyright (C) 2013-2023, NumFOCUS Foundation.
+       All rights reserved.
+
+   Full notice, conditions and disclaimer, verbatim:
+   upstream/ERFA_SOURCE_NOTICE. Every derived MoonBit file in src/ carries
+   this notice in its header.
+
+2. Upstream root license file (liberfa/erfa LICENSE):
+
+       Copyright (C) 2013-2021, NumFOCUS Foundation.
+       All rights reserved.
+
+   Verbatim copy: upstream/ERFA_LICENSE.
+
+3. Upstream files ae2hd.c, hd2ae.c, hd2pa.c additionally state:
+
+       Copyright (C) 2023 IAU ERFA Board.
+
+   (their full license text is the notice in item 1). Retained in the
+   corresponding MoonBit file when those functions are ported.
+
+4. Upstream erfadatextra.c / erfadatextra.h (leap-second table API; not
+   derived from SOFA):
+
+       Copyright (C) 2019, NumFOCUS Foundation.
+       Licensed under a 3-clause BSD style license - see LICENSE
+
+5. Upstream erfaversion.c (not derived from SOFA):
+
+       Copyright (C) 2016-2017, NumFOCUS Foundation.
+       Licensed under a 3-clause BSD style license - see LICENSE
+
+Data: Yale Bright Star Catalogue 5th ed. (CDS catalogue V/50), if/when used by
+the demo, is credited in demo/README.md.
