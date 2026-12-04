@@ -61,7 +61,8 @@ dome with the Sun, Moon, planets and stars brighter than V = 4.5. All positions
 come from the `sky` package (eraApco13, eraAtciq/eraAtioq, eraEpv00,
 eraPlan94, eraMoon98) compiled to JavaScript; the page only draws. Build with
 `bash demo/build.sh`, then serve `demo/` with any static server. It is
-deployed to GitHub Pages by `.github/workflows/pages.yml`.
+deployed to GitHub Pages by `.github/workflows/pages.yml`:
+https://juwan-hwang.github.io/moonerfa/
 
 Simplifications (see `demo/README.md`): UT1−UTC and polar motion 0, no
 refraction, light deflection ignored, fixed planet magnitudes. Against Astropy
