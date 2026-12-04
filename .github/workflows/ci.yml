@@ -7,12 +7,13 @@ on:
 
 jobs:
   test:
-    # Every backend on Linux and macOS (Intel and Apple silicon): numerical
-    # results must agree with ERFA on all of them, not just on one machine.
+    # Every backend on every platform MoonBit supports: numerical results
+    # must agree with ERFA on all of them, not just on one machine.
+    # (MoonBit ships no toolchain for Intel macOS.)
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, macos-15-intel]
+        os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -20,6 +21,26 @@ jobs:
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> $GITHUB_PATH
+      - name: Test (wasm-gc)
+        run: moon test --target wasm-gc
+      - name: Test (wasm)
+        run: moon test --target wasm
+      - name: Test (js)
+        run: moon test --target js
+      - name: Test (native)
+        run: moon test --target native
+
+  test-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+      - name: Install MoonBit
+        shell: pwsh
+        run: |
+          Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
+          irm https://cli.moonbitlang.com/install/powershell.ps1 | iex
+          "$env:USERPROFILE\.moon\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
       - name: Test (wasm-gc)
         run: moon test --target wasm-gc
       - name: Test (wasm)

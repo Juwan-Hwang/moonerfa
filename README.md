@@ -13,8 +13,8 @@ arguments, obliquity, Earth rotation angle, mean sidereal time). See [PORTING.md
 - **Faithful**: each ported function keeps ERFA's algorithm, constants and status codes.
 - **Verified**: every ported function passes its case from the official ERFA test driver
   `t_erfa_c.c`, translated case-by-case with expected values and tolerances copied verbatim.
-- **Portable**: no FFI, no C — tested on wasm, wasm-gc, js and native, on Linux and macOS
-  (Intel and Apple silicon).
+- **Portable**: no FFI, no C — tested on wasm, wasm-gc, js and native, on Linux, macOS
+  (Apple silicon) and Windows.
 - **Honest about precision**: results agree with ERFA within the stated tolerances,
   not bit for bit. Math functions (`sin`, `atan2`, …) come from each backend, and
   even C builds of ERFA differ in the last bits depending on FMA contraction.
@@ -81,7 +81,7 @@ let (_, iy, im, id, fd) = @moonerfa.jd2cal(2400000.5, 50123.9999)
 moon test --target wasm-gc   # also: --target wasm, js, native
 ```
 
-CI runs all four backends on Ubuntu, macOS on Apple silicon (`macos-latest`) and Intel (`macos-15-intel`).
+CI runs all four backends on Ubuntu, macOS (Apple silicon) and Windows.
 
 `src/t_erfa_wbtest.mbt` is **generated** from ERFA's official `t_erfa_c.c` by
 `tools/sync_tests.py` (translator: `tools/gen_tests.py`, signatures parsed from
