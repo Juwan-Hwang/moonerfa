@@ -30,6 +30,13 @@ jobs:
         run: bash demo/build.sh
       - name: Smoke test
         run: node demo/smoke.mjs
+      - name: Cache-bust the scripts (GitHub Pages serves them with max-age=600)
+        run: |
+          v=${GITHUB_SHA::8}
+          sed -i "s|src=\"main.js\"|src=\"main.js?v=$v\"|" demo/index.html
+          sed -i "s|\"./moonerfa_sky.js\"|\"./moonerfa_sky.js?v=$v\"|" demo/main.js
+          grep -q "main.js?v=$v" demo/index.html
+          grep -q "moonerfa_sky.js?v=$v" demo/main.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
