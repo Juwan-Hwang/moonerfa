@@ -127,3 +127,43 @@ fn atan2(y : Double, x : Double) -> Double {
 fn sqrt(x : Double) -> Double {
   x.sqrt()
 }
+
+///|
+fn tan(x : Double) -> Double {
+  @math.tan(x)
+}
+
+///|
+fn asin(x : Double) -> Double {
+  @math.asin(x)
+}
+
+///|
+fn acos(x : Double) -> Double {
+  @math.acos(x)
+}
+
+///|
+fn atan(x : Double) -> Double {
+  @math.atan(x)
+}
+
+///|
+fn pow(x : Double, y : Double) -> Double {
+  @math.pow(x, y)
+}
+
+///|
+fn exp(x : Double) -> Double {
+  @math.exp(x)
+}
+
+///|
+fn log(x : Double) -> Double {
+  @math.ln(x)
+}
+
+///|
+fn fabs(x : Double) -> Double {
+  x.abs()
+}
