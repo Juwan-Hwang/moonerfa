@@ -58,5 +58,7 @@ retained below, verbatim, together with the files they come from.
    Astropy is Copyright (c) 2011-2024, Astropy Developers, BSD 3-Clause
    License.
 
-Data: Yale Bright Star Catalogue 5th ed. (CDS catalogue V/50), if/when used by
-the demo, is credited in demo/README.md.
+Data: src/sky/bsc5_table.mbt (stars brighter than V = 4.5, used by the demo)
+is extracted by tools/gen_bsc5.py from the Bright Star Catalogue, 5th Revised
+Ed. (Hoffleit & Warren, 1991), CDS catalogue V/50, via the SAO Telescope Data
+Center mirror. Credited in that file and in demo/README.md.

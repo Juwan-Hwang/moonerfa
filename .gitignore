@@ -3,3 +3,4 @@ target/
 .mooncakes/
 node_modules/
 .DS_Store
+demo/moonerfa_sky.js

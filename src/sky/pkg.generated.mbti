@@ -1,0 +1,23 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "Juwan-Hwang/moonerfa/sky"
+
+// Values
+pub fn compute_sky(Int32, Int32, Int32, Int32, Int32, Double, Double, Double) -> (Int32, String, Array[SkyObject])
+
+pub fn sky_json(Int32, Int32, Int32, Int32, Int32, Double, Double, Double) -> String
+
+// Errors
+
+// Types and methods
+pub(all) struct SkyObject {
+  id : String
+  name : String
+  kind : String
+  az : Double
+  alt : Double
+  mag : Double
+}
+
+// Type aliases
+
+// Traits
