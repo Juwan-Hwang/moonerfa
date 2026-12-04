@@ -7,6 +7,29 @@ on:
 
 jobs:
   test:
+    # Every backend on Linux and macOS (Intel and Apple silicon): numerical
+    # results must agree with ERFA on all of them, not just on one machine.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, macos-13]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> $GITHUB_PATH
+      - name: Test (wasm-gc)
+        run: moon test --target wasm-gc
+      - name: Test (wasm)
+        run: moon test --target wasm
+      - name: Test (js)
+        run: moon test --target js
+      - name: Test (native)
+        run: moon test --target native
+
+  checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -16,17 +39,11 @@ jobs:
           echo "$HOME/.moon/bin" >> $GITHUB_PATH
       - name: Check formatting
         run: moon fmt --check
-      - name: Test (wasm-gc)
-        run: moon test --target wasm-gc
-      - name: Test (js)
-        run: moon test --target js
-      - name: Test (native)
-        run: moon test --target native
       - name: Fetch pinned ERFA (for regenerating tests)
         run: |
           git clone -q https://github.com/liberfa/erfa.git /tmp/erfa
           git -C /tmp/erfa checkout -q 1a8044c
-      - name: Generated tests and progress table are up to date
+      - name: Generated tests, headers and progress table are up to date
         run: |
           python3 tools/erfa_sigs.py /tmp/erfa/src/erfa.h > upstream/signatures.json
           python3 tools/sync_tests.py /tmp/erfa/src
