@@ -31,8 +31,8 @@ retained below, verbatim, together with the files they come from.
 
        Copyright (C) 2023 IAU ERFA Board.
 
-   (their full license text is the notice in item 1). Retained in the
-   corresponding MoonBit file when those functions are ported.
+   (their full license text is the notice in item 1). Retained in
+   src/horizon.mbt, which ports those three functions.
 
 4. Upstream erfadatextra.c / erfadatextra.h (leap-second table API; not
    derived from SOFA):
@@ -44,6 +44,11 @@ retained below, verbatim, together with the files they come from.
 
        Copyright (C) 2016-2017, NumFOCUS Foundation.
        Licensed under a 3-clause BSD style license - see LICENSE
+
+6. Test reference values: src/ref_wbtest.mbt holds expected outputs computed
+   with pyerfa 2.0.1.5 (Python bindings to the same ERFA C library) by
+   tools/gen_ref.py. No pyerfa code is included; pyerfa is
+   Copyright (c) 2011-2023, PyERFA Developers, BSD 3-Clause License.
 
 Data: Yale Bright Star Catalogue 5th ed. (CDS catalogue V/50), if/when used by
 the demo, is credited in demo/README.md.
