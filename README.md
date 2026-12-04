@@ -81,7 +81,7 @@ let (_, iy, im, id, fd) = @moonerfa.jd2cal(2400000.5, 50123.9999)
 moon test --target wasm-gc   # also: --target wasm, js, native
 ```
 
-CI runs all four backends on Ubuntu, macOS 14 (Apple silicon) and macOS 13 (Intel).
+CI runs all four backends on Ubuntu, macOS on Apple silicon (`macos-latest`) and Intel (`macos-15-intel`).
 
 `src/t_erfa_wbtest.mbt` is **generated** from ERFA's official `t_erfa_c.c` by
 `tools/sync_tests.py` (translator: `tools/gen_tests.py`, signatures parsed from
