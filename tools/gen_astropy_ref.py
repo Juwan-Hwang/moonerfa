@@ -215,5 +215,57 @@ fn check_dir(
   }}
 }}
 """)
+
+# ---- SkyCoord: transforms between frames, separation, position angle ----
+from astropy.coordinates import Galactic, ICRS
+P = 100
+fr = {0: ICRS(), 1: FK5(equinox='J2000'), 2: Galactic()}
+vals = []
+for i in range(P):
+    fa, fb = int(rng.integers(0, 3)), int(rng.integers(0, 3))
+    la, ba = rng.uniform(0, 2 * np.pi), np.arcsin(rng.uniform(-1, 1))
+    lb, bb = rng.uniform(0, 2 * np.pi), np.arcsin(rng.uniform(-1, 1))
+    a = SkyCoord(la * u.rad, ba * u.rad, frame=fr[fa])
+    bcoord = SkyCoord(lb * u.rad, bb * u.rad, frame=fr[fb])
+    at = a.transform_to(fr[fb])
+    sep = a.separation(bcoord).rad
+    pa = a.position_angle(bcoord).rad
+    lon, lat = at.spherical.lon.rad, at.spherical.lat.rad
+    vals += [b(x) for x in (fa, fb, la, ba, lb, bb, lon, lat, sep, pa)]
+out.append(f"""///|
+/// Per case: frame of a, frame of b (0 ICRS, 1 FK5 J2000, 2 Galactic), a's
+/// lon, lat, b's lon, lat, then Astropy's a.transform_to(b's frame) lon, lat,
+/// a.separation(b) and a.position_angle(b) (radians).
+let skycoord_ref : FixedArray[UInt64] = {arr(vals)}
+
+///|
+test "astropy SkyCoord" {{
+  let frames = [ICRS, FK5J2000, Galactic]
+  let r = skycoord_ref
+  for o = 0; o < r.length(); o = o + 10 {{
+    let v = fn(i) {{ r[o + i].reinterpret_as_double() }}
+    let fa = frames[v(0).to_int()]
+    let fb = frames[v(1).to_int()]
+    let a = SkyCoord::new(v(2), v(3), fa)
+    let bc = SkyCoord::new(v(4), v(5), fb)
+    let at = a.transform_to(fb).unwrap()
+    check_dir("transform_to", Spherical::{{ lon: at.lon, lat: at.lat }}, v(6), v(7), 1.0e-13)
+    let sep = a.separation(bc).unwrap()
+    if !((sep - v(8)).abs() <= 1.0e-13) {{
+      fail("separation: got \\{{sep}}, want \\{{v(8)}}")
+    }}
+    let pa = a.position_angle(bc).unwrap()
+    let mut d = (pa - v(9)).abs()
+    if (d - 6.283185307179586).abs() < d {{
+      d = (d - 6.283185307179586).abs()
+    }}
+    // The position angle is ill-conditioned when the points nearly coincide.
+    if !(d <= 1.0e-12 / sep.max(1.0e-3)) {{
+      fail("position_angle: got \\{{pa}}, want \\{{v(9)}}")
+    }}
+  }}
+}}
+""")
+
 (root / 'src/astro/astropy_ref_wbtest.mbt').write_text("\n".join(out))
-print("ok", len(isos), "times,", M, "frame cases,", K, "altaz cases")
+print("ok", len(isos), "times,", M, "frame cases,", K, "altaz cases,", P, "SkyCoord cases")

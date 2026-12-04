@@ -30,6 +30,13 @@ pub struct EarthLocation {
 pub fn EarthLocation::from_geodetic_deg(Double, Double, Double) -> Self
 pub fn EarthLocation::to_geocentric(Self) -> (Double, Double, Double)
 
+pub(all) enum Frame {
+  ICRS
+  FK5J2000
+  Galactic
+  AltAz(Time, EarthLocation, Observing)
+}
+
 #derive(@debug.Debug)
 pub struct Observing {
   xp : Double
@@ -52,6 +59,19 @@ pub(all) enum Scale {
   TCB
 }
 pub impl Show for Scale
+
+pub struct SkyCoord {
+  lon : Double
+  lat : Double
+  frame : Frame
+}
+pub fn SkyCoord::frame_name(Self) -> String
+pub fn SkyCoord::from_deg(Double, Double, Frame) -> Self
+pub fn SkyCoord::new(Double, Double, Frame) -> Self
+pub fn SkyCoord::position_angle(Self, Self) -> Result[Double, String]
+pub fn SkyCoord::separation(Self, Self) -> Result[Double, String]
+pub fn SkyCoord::to_deg(Self) -> (Double, Double)
+pub fn SkyCoord::transform_to(Self, Frame) -> Result[Self, String]
 
 #derive(@debug.Debug)
 pub struct Spherical {
