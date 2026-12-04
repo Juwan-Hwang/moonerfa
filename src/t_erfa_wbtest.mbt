@@ -151,6 +151,188 @@ test "anpm" {
 }
 
 ///|
+test "apcg" {
+  let mut date1 = 0.0
+  let mut date2 = 0.0
+  let ebpv = FixedArray::makei(2, fn(_) { FixedArray::make(3, 0.0) })
+  let ehp = FixedArray::make(3, 0.0)
+  let astrom = Astrom::new()
+  date1 = 2456165.5
+  date2 = 0.401182685
+  ebpv[0][0] = 0.901310875
+  ebpv[0][1] = -0.417402664
+  ebpv[0][2] = -0.180982288
+  ebpv[1][0] = 0.00742727954
+  ebpv[1][1] = 0.0140507459
+  ebpv[1][2] = 0.00609045792
+  ehp[0] = 0.903358544
+  ehp[1] = -0.415395237
+  ehp[2] = -0.180084014
+  apcg(date1, date2, ebpv, ehp, astrom)
+  vvd(astrom.pmt, 12.65133794027378508, 1.0e-11, "eraApcg", "pmt")
+  vvd(astrom.eb[0], 0.901310875, 1.0e-12, "eraApcg", "eb(1)")
+  vvd(astrom.eb[1], -0.417402664, 1.0e-12, "eraApcg", "eb(2)")
+  vvd(astrom.eb[2], -0.180982288, 1.0e-12, "eraApcg", "eb(3)")
+  vvd(astrom.eh[0], 0.8940025429324143045, 1.0e-12, "eraApcg", "eh(1)")
+  vvd(astrom.eh[1], -0.4110930268679817955, 1.0e-12, "eraApcg", "eh(2)")
+  vvd(astrom.eh[2], -0.1782189004872870264, 1.0e-12, "eraApcg", "eh(3)")
+  vvd(astrom.em, 1.010465295811013146, 1.0e-12, "eraApcg", "em")
+  vvd(astrom.v[0], 0.4289638913597693554e-4, 1.0e-16, "eraApcg", "v(1)")
+  vvd(astrom.v[1], 0.8115034051581320575e-4, 1.0e-16, "eraApcg", "v(2)")
+  vvd(astrom.v[2], 0.3517555136380563427e-4, 1.0e-16, "eraApcg", "v(3)")
+  vvd(astrom.bm1, 0.9999999951686012981, 1.0e-12, "eraApcg", "bm1")
+  vvd(astrom.bpn[0][0], 1.0, 0.0, "eraApcg", "bpn(1,1)")
+  vvd(astrom.bpn[1][0], 0.0, 0.0, "eraApcg", "bpn(2,1)")
+  vvd(astrom.bpn[2][0], 0.0, 0.0, "eraApcg", "bpn(3,1)")
+  vvd(astrom.bpn[0][1], 0.0, 0.0, "eraApcg", "bpn(1,2)")
+  vvd(astrom.bpn[1][1], 1.0, 0.0, "eraApcg", "bpn(2,2)")
+  vvd(astrom.bpn[2][1], 0.0, 0.0, "eraApcg", "bpn(3,2)")
+  vvd(astrom.bpn[0][2], 0.0, 0.0, "eraApcg", "bpn(1,3)")
+  vvd(astrom.bpn[1][2], 0.0, 0.0, "eraApcg", "bpn(2,3)")
+  vvd(astrom.bpn[2][2], 1.0, 0.0, "eraApcg", "bpn(3,3)")
+}
+
+///|
+test "apcg13" {
+  let mut date1 = 0.0
+  let mut date2 = 0.0
+  let astrom = Astrom::new()
+  date1 = 2456165.5
+  date2 = 0.401182685
+  apcg13(date1, date2, astrom)
+  vvd(astrom.pmt, 12.65133794027378508, 1.0e-11, "eraApcg13", "pmt")
+  vvd(astrom.eb[0], 0.9013108747340644755, 1.0e-12, "eraApcg13", "eb(1)")
+  vvd(astrom.eb[1], -0.4174026640406119957, 1.0e-12, "eraApcg13", "eb(2)")
+  vvd(astrom.eb[2], -0.1809822877867817771, 1.0e-12, "eraApcg13", "eb(3)")
+  vvd(astrom.eh[0], 0.8940025429255499549, 1.0e-12, "eraApcg13", "eh(1)")
+  vvd(astrom.eh[1], -0.4110930268331896318, 1.0e-12, "eraApcg13", "eh(2)")
+  vvd(astrom.eh[2], -0.1782189006019749850, 1.0e-12, "eraApcg13", "eh(3)")
+  vvd(astrom.em, 1.010465295964664178, 1.0e-12, "eraApcg13", "em")
+  vvd(astrom.v[0], 0.4289638912941341125e-4, 1.0e-16, "eraApcg13", "v(1)")
+  vvd(astrom.v[1], 0.8115034032405042132e-4, 1.0e-16, "eraApcg13", "v(2)")
+  vvd(astrom.v[2], 0.3517555135536470279e-4, 1.0e-16, "eraApcg13", "v(3)")
+  vvd(astrom.bm1, 0.9999999951686013142, 1.0e-12, "eraApcg13", "bm1")
+  vvd(astrom.bpn[0][0], 1.0, 0.0, "eraApcg13", "bpn(1,1)")
+  vvd(astrom.bpn[1][0], 0.0, 0.0, "eraApcg13", "bpn(2,1)")
+  vvd(astrom.bpn[2][0], 0.0, 0.0, "eraApcg13", "bpn(3,1)")
+  vvd(astrom.bpn[0][1], 0.0, 0.0, "eraApcg13", "bpn(1,2)")
+  vvd(astrom.bpn[1][1], 1.0, 0.0, "eraApcg13", "bpn(2,2)")
+  vvd(astrom.bpn[2][1], 0.0, 0.0, "eraApcg13", "bpn(3,2)")
+  vvd(astrom.bpn[0][2], 0.0, 0.0, "eraApcg13", "bpn(1,3)")
+  vvd(astrom.bpn[1][2], 0.0, 0.0, "eraApcg13", "bpn(2,3)")
+  vvd(astrom.bpn[2][2], 1.0, 0.0, "eraApcg13", "bpn(3,3)")
+}
+
+///|
+test "apcs" {
+  let mut date1 = 0.0
+  let mut date2 = 0.0
+  let pv = FixedArray::makei(2, fn(_) { FixedArray::make(3, 0.0) })
+  let ebpv = FixedArray::makei(2, fn(_) { FixedArray::make(3, 0.0) })
+  let ehp = FixedArray::make(3, 0.0)
+  let astrom = Astrom::new()
+  date1 = 2456384.5
+  date2 = 0.970031644
+  pv[0][0] = -1836024.09
+  pv[0][1] = 1056607.72
+  pv[0][2] = -5998795.26
+  pv[1][0] = -77.0361767
+  pv[1][1] = -133.310856
+  pv[1][2] = 0.0971855934
+  ebpv[0][0] = -0.974170438
+  ebpv[0][1] = -0.211520082
+  ebpv[0][2] = -0.0917583024
+  ebpv[1][0] = 0.00364365824
+  ebpv[1][1] = -0.0154287319
+  ebpv[1][2] = -0.00668922024
+  ehp[0] = -0.973458265
+  ehp[1] = -0.209215307
+  ehp[2] = -0.0906996477
+  apcs(date1, date2, pv, ebpv, ehp, astrom)
+  vvd(astrom.pmt, 13.25248468622587269, 1.0e-11, "eraApcs", "pmt")
+  vvd(astrom.eb[0], -0.9741827110629881886, 1.0e-12, "eraApcs", "eb(1)")
+  vvd(astrom.eb[1], -0.2115130190136415986, 1.0e-12, "eraApcs", "eb(2)")
+  vvd(astrom.eb[2], -0.09179840186954412099, 1.0e-12, "eraApcs", "eb(3)")
+  vvd(astrom.eh[0], -0.9736425571689454706, 1.0e-12, "eraApcs", "eh(1)")
+  vvd(astrom.eh[1], -0.2092452125850435930, 1.0e-12, "eraApcs", "eh(2)")
+  vvd(astrom.eh[2], -0.09075578152248299218, 1.0e-12, "eraApcs", "eh(3)")
+  vvd(astrom.em, 0.9998233241709796859, 1.0e-12, "eraApcs", "em")
+  vvd(astrom.v[0], 0.2078704993282685510e-4, 1.0e-16, "eraApcs", "v(1)")
+  vvd(astrom.v[1], -0.8955360106989405683e-4, 1.0e-16, "eraApcs", "v(2)")
+  vvd(astrom.v[2], -0.3863338994289409097e-4, 1.0e-16, "eraApcs", "v(3)")
+  vvd(astrom.bm1, 0.9999999950277561237, 1.0e-12, "eraApcs", "bm1")
+  vvd(astrom.bpn[0][0], 1.0, 0.0, "eraApcs", "bpn(1,1)")
+  vvd(astrom.bpn[1][0], 0.0, 0.0, "eraApcs", "bpn(2,1)")
+  vvd(astrom.bpn[2][0], 0.0, 0.0, "eraApcs", "bpn(3,1)")
+  vvd(astrom.bpn[0][1], 0.0, 0.0, "eraApcs", "bpn(1,2)")
+  vvd(astrom.bpn[1][1], 1.0, 0.0, "eraApcs", "bpn(2,2)")
+  vvd(astrom.bpn[2][1], 0.0, 0.0, "eraApcs", "bpn(3,2)")
+  vvd(astrom.bpn[0][2], 0.0, 0.0, "eraApcs", "bpn(1,3)")
+  vvd(astrom.bpn[1][2], 0.0, 0.0, "eraApcs", "bpn(2,3)")
+  vvd(astrom.bpn[2][2], 1.0, 0.0, "eraApcs", "bpn(3,3)")
+}
+
+///|
+test "apcs13" {
+  let mut date1 = 0.0
+  let mut date2 = 0.0
+  let pv = FixedArray::makei(2, fn(_) { FixedArray::make(3, 0.0) })
+  let astrom = Astrom::new()
+  date1 = 2456165.5
+  date2 = 0.401182685
+  pv[0][0] = -6241497.16
+  pv[0][1] = 401346.896
+  pv[0][2] = -1251136.04
+  pv[1][0] = -29.264597
+  pv[1][1] = -455.021831
+  pv[1][2] = 0.0266151194
+  apcs13(date1, date2, pv, astrom)
+  vvd(astrom.pmt, 12.65133794027378508, 1.0e-11, "eraApcs13", "pmt")
+  vvd(astrom.eb[0], 0.9012691529025250644, 1.0e-12, "eraApcs13", "eb(1)")
+  vvd(astrom.eb[1], -0.4173999812023194317, 1.0e-12, "eraApcs13", "eb(2)")
+  vvd(astrom.eb[2], -0.1809906511146429670, 1.0e-12, "eraApcs13", "eb(3)")
+  vvd(astrom.eh[0], 0.8939939101760130792, 1.0e-12, "eraApcs13", "eh(1)")
+  vvd(astrom.eh[1], -0.4111053891734021478, 1.0e-12, "eraApcs13", "eh(2)")
+  vvd(astrom.eh[2], -0.1782336880636997374, 1.0e-12, "eraApcs13", "eh(3)")
+  vvd(astrom.em, 1.010428384373491095, 1.0e-12, "eraApcs13", "em")
+  vvd(astrom.v[0], 0.4279877294121697570e-4, 1.0e-16, "eraApcs13", "v(1)")
+  vvd(astrom.v[1], 0.7963255087052120678e-4, 1.0e-16, "eraApcs13", "v(2)")
+  vvd(astrom.v[2], 0.3517564013384691531e-4, 1.0e-16, "eraApcs13", "v(3)")
+  vvd(astrom.bm1, 0.9999999952947980978, 1.0e-12, "eraApcs13", "bm1")
+  vvd(astrom.bpn[0][0], 1.0, 0.0, "eraApcs13", "bpn(1,1)")
+  vvd(astrom.bpn[1][0], 0.0, 0.0, "eraApcs13", "bpn(2,1)")
+  vvd(astrom.bpn[2][0], 0.0, 0.0, "eraApcs13", "bpn(3,1)")
+  vvd(astrom.bpn[0][1], 0.0, 0.0, "eraApcs13", "bpn(1,2)")
+  vvd(astrom.bpn[1][1], 1.0, 0.0, "eraApcs13", "bpn(2,2)")
+  vvd(astrom.bpn[2][1], 0.0, 0.0, "eraApcs13", "bpn(3,2)")
+  vvd(astrom.bpn[0][2], 0.0, 0.0, "eraApcs13", "bpn(1,3)")
+  vvd(astrom.bpn[1][2], 0.0, 0.0, "eraApcs13", "bpn(2,3)")
+  vvd(astrom.bpn[2][2], 1.0, 0.0, "eraApcs13", "bpn(3,3)")
+}
+
+///|
+test "aper" {
+  let mut theta = 0.0
+  let astrom = Astrom::new()
+  astrom.along = 1.234
+  theta = 5.678
+  aper(theta, astrom)
+  vvd(astrom.eral, 6.912000000000000000, 1.0e-12, "eraAper", "pmt")
+}
+
+///|
+test "aper13" {
+  let mut ut11 = 0.0
+  let mut ut12 = 0.0
+  let astrom = Astrom::new()
+  astrom.along = 1.234
+  ut11 = 2456165.5
+  ut12 = 0.401182685
+  aper13(ut11, ut12, astrom)
+  vvd(astrom.eral, 3.316236661789694933, 1.0e-12, "eraAper13", "pmt")
+}
+
+///|
 test "bi00" {
   let mut dpsibi = 0.0
   let mut depsbi = 0.0
@@ -235,6 +417,137 @@ test "bp06" {
 }
 
 ///|
+test "bpn2xy" {
+  let rbpn = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let mut x = 0.0
+  let mut y = 0.0
+  rbpn[0][0] = 9.999962358680738e-1
+  rbpn[0][1] = -2.516417057665452e-3
+  rbpn[0][2] = -1.093569785342370e-3
+  rbpn[1][0] = 2.516462370370876e-3
+  rbpn[1][1] = 9.999968329010883e-1
+  rbpn[1][2] = 4.006159587358310e-5
+  rbpn[2][0] = 1.093465510215479e-3
+  rbpn[2][1] = -4.281337229063151e-5
+  rbpn[2][2] = 9.999994012499173e-1
+  let (tr_0, tr_1) = bpn2xy(rbpn)
+  x = tr_0
+  y = tr_1
+  vvd(x, 1.093465510215479e-3, 1.0e-12, "eraBpn2xy", "x")
+  vvd(y, -4.281337229063151e-5, 1.0e-12, "eraBpn2xy", "y")
+}
+
+///|
+test "c2i00a" {
+  let rc2i = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  c2i00a(2400000.5, 53736.0, rc2i)
+  vvd(rc2i[0][0], 0.9999998323037165557, 1.0e-12, "eraC2i00a", "11")
+  vvd(rc2i[0][1], 0.5581526348992140183e-9, 1.0e-12, "eraC2i00a", "12")
+  vvd(rc2i[0][2], -0.5791308477073443415e-3, 1.0e-12, "eraC2i00a", "13")
+  vvd(rc2i[1][0], -0.2384266227870752452e-7, 1.0e-12, "eraC2i00a", "21")
+  vvd(rc2i[1][1], 0.9999999991917405258, 1.0e-12, "eraC2i00a", "22")
+  vvd(rc2i[1][2], -0.4020594955028209745e-4, 1.0e-12, "eraC2i00a", "23")
+  vvd(rc2i[2][0], 0.5791308472168152904e-3, 1.0e-12, "eraC2i00a", "31")
+  vvd(rc2i[2][1], 0.4020595661591500259e-4, 1.0e-12, "eraC2i00a", "32")
+  vvd(rc2i[2][2], 0.9999998314954572304, 1.0e-12, "eraC2i00a", "33")
+}
+
+///|
+test "c2i00b" {
+  let rc2i = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  c2i00b(2400000.5, 53736.0, rc2i)
+  vvd(rc2i[0][0], 0.9999998323040954356, 1.0e-12, "eraC2i00b", "11")
+  vvd(rc2i[0][1], 0.5581526349131823372e-9, 1.0e-12, "eraC2i00b", "12")
+  vvd(rc2i[0][2], -0.5791301934855394005e-3, 1.0e-12, "eraC2i00b", "13")
+  vvd(rc2i[1][0], -0.2384239285499175543e-7, 1.0e-12, "eraC2i00b", "21")
+  vvd(rc2i[1][1], 0.9999999991917574043, 1.0e-12, "eraC2i00b", "22")
+  vvd(rc2i[1][2], -0.4020552974819030066e-4, 1.0e-12, "eraC2i00b", "23")
+  vvd(rc2i[2][0], 0.5791301929950208873e-3, 1.0e-12, "eraC2i00b", "31")
+  vvd(rc2i[2][1], 0.4020553681373720832e-4, 1.0e-12, "eraC2i00b", "32")
+  vvd(rc2i[2][2], 0.9999998314958529887, 1.0e-12, "eraC2i00b", "33")
+}
+
+///|
+test "c2i06a" {
+  let rc2i = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  c2i06a(2400000.5, 53736.0, rc2i)
+  vvd(rc2i[0][0], 0.9999998323037159379, 1.0e-12, "eraC2i06a", "11")
+  vvd(rc2i[0][1], 0.5581121329587613787e-9, 1.0e-12, "eraC2i06a", "12")
+  vvd(rc2i[0][2], -0.5791308487740529749e-3, 1.0e-12, "eraC2i06a", "13")
+  vvd(rc2i[1][0], -0.2384253169452306581e-7, 1.0e-12, "eraC2i06a", "21")
+  vvd(rc2i[1][1], 0.9999999991917467827, 1.0e-12, "eraC2i06a", "22")
+  vvd(rc2i[1][2], -0.4020579392895682558e-4, 1.0e-12, "eraC2i06a", "23")
+  vvd(rc2i[2][0], 0.5791308482835292617e-3, 1.0e-12, "eraC2i06a", "31")
+  vvd(rc2i[2][1], 0.4020580099454020310e-4, 1.0e-12, "eraC2i06a", "32")
+  vvd(rc2i[2][2], 0.9999998314954628695, 1.0e-12, "eraC2i06a", "33")
+}
+
+///|
+test "c2ibpn" {
+  let rbpn = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let rc2i = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  rbpn[0][0] = 9.999962358680738e-1
+  rbpn[0][1] = -2.516417057665452e-3
+  rbpn[0][2] = -1.093569785342370e-3
+  rbpn[1][0] = 2.516462370370876e-3
+  rbpn[1][1] = 9.999968329010883e-1
+  rbpn[1][2] = 4.006159587358310e-5
+  rbpn[2][0] = 1.093465510215479e-3
+  rbpn[2][1] = -4.281337229063151e-5
+  rbpn[2][2] = 9.999994012499173e-1
+  c2ibpn(2400000.5, 50123.9999, rbpn, rc2i)
+  vvd(rc2i[0][0], 0.9999994021664089977, 1.0e-12, "eraC2ibpn", "11")
+  vvd(rc2i[0][1], -0.3869195948017503664e-8, 1.0e-12, "eraC2ibpn", "12")
+  vvd(rc2i[0][2], -0.1093465511383285076e-2, 1.0e-12, "eraC2ibpn", "13")
+  vvd(rc2i[1][0], 0.5068413965715446111e-7, 1.0e-12, "eraC2ibpn", "21")
+  vvd(rc2i[1][1], 0.9999999990835075686, 1.0e-12, "eraC2ibpn", "22")
+  vvd(rc2i[1][2], 0.4281334246452708915e-4, 1.0e-12, "eraC2ibpn", "23")
+  vvd(rc2i[2][0], 0.1093465510215479000e-2, 1.0e-12, "eraC2ibpn", "31")
+  vvd(rc2i[2][1], -0.4281337229063151000e-4, 1.0e-12, "eraC2ibpn", "32")
+  vvd(rc2i[2][2], 0.9999994012499173103, 1.0e-12, "eraC2ibpn", "33")
+}
+
+///|
+test "c2ixy" {
+  let mut x = 0.0
+  let mut y = 0.0
+  let rc2i = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  x = 0.5791308486706011000e-3
+  y = 0.4020579816732961219e-4
+  c2ixy(2400000.5, 53736.0, x, y, rc2i)
+  vvd(rc2i[0][0], 0.9999998323037157138, 1.0e-12, "eraC2ixy", "11")
+  vvd(rc2i[0][1], 0.5581526349032241205e-9, 1.0e-12, "eraC2ixy", "12")
+  vvd(rc2i[0][2], -0.5791308491611263745e-3, 1.0e-12, "eraC2ixy", "13")
+  vvd(rc2i[1][0], -0.2384257057469842953e-7, 1.0e-12, "eraC2ixy", "21")
+  vvd(rc2i[1][1], 0.9999999991917468964, 1.0e-12, "eraC2ixy", "22")
+  vvd(rc2i[1][2], -0.4020579110172324363e-4, 1.0e-12, "eraC2ixy", "23")
+  vvd(rc2i[2][0], 0.5791308486706011000e-3, 1.0e-12, "eraC2ixy", "31")
+  vvd(rc2i[2][1], 0.4020579816732961219e-4, 1.0e-12, "eraC2ixy", "32")
+  vvd(rc2i[2][2], 0.9999998314954627590, 1.0e-12, "eraC2ixy", "33")
+}
+
+///|
+test "c2ixys" {
+  let mut x = 0.0
+  let mut y = 0.0
+  let mut s = 0.0
+  let rc2i = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  x = 0.5791308486706011000e-3
+  y = 0.4020579816732961219e-4
+  s = -0.1220040848472271978e-7
+  c2ixys(x, y, s, rc2i)
+  vvd(rc2i[0][0], 0.9999998323037157138, 1.0e-12, "eraC2ixys", "11")
+  vvd(rc2i[0][1], 0.5581984869168499149e-9, 1.0e-12, "eraC2ixys", "12")
+  vvd(rc2i[0][2], -0.5791308491611282180e-3, 1.0e-12, "eraC2ixys", "13")
+  vvd(rc2i[1][0], -0.2384261642670440317e-7, 1.0e-12, "eraC2ixys", "21")
+  vvd(rc2i[1][1], 0.9999999991917468964, 1.0e-12, "eraC2ixys", "22")
+  vvd(rc2i[1][2], -0.4020579110169668931e-4, 1.0e-12, "eraC2ixys", "23")
+  vvd(rc2i[2][0], 0.5791308486706011000e-3, 1.0e-12, "eraC2ixys", "31")
+  vvd(rc2i[2][1], 0.4020579816732961219e-4, 1.0e-12, "eraC2ixys", "32")
+  vvd(rc2i[2][2], 0.9999998314954627590, 1.0e-12, "eraC2ixys", "33")
+}
+
+///|
 test "c2s" {
   let p = FixedArray::make(3, 0.0)
   let mut theta = 0.0
@@ -247,6 +560,192 @@ test "c2s" {
   phi = tr_1
   vvd(theta, -0.4636476090008061162, 1.0e-14, "eraC2s", "theta")
   vvd(phi, 0.2199879773954594463, 1.0e-14, "eraC2s", "phi")
+}
+
+///|
+test "c2t00a" {
+  let mut tta = 0.0
+  let mut ttb = 0.0
+  let mut uta = 0.0
+  let mut utb = 0.0
+  let mut xp = 0.0
+  let mut yp = 0.0
+  let rc2t = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  tta = 2400000.5
+  uta = 2400000.5
+  ttb = 53736.0
+  utb = 53736.0
+  xp = 2.55060238e-7
+  yp = 1.860359247e-6
+  c2t00a(tta, ttb, uta, utb, xp, yp, rc2t)
+  vvd(rc2t[0][0], -0.1810332128307182668, 1.0e-12, "eraC2t00a", "11")
+  vvd(rc2t[0][1], 0.9834769806938457836, 1.0e-12, "eraC2t00a", "12")
+  vvd(rc2t[0][2], 0.6555535638688341725e-4, 1.0e-12, "eraC2t00a", "13")
+  vvd(rc2t[1][0], -0.9834768134135984552, 1.0e-12, "eraC2t00a", "21")
+  vvd(rc2t[1][1], -0.1810332203649520727, 1.0e-12, "eraC2t00a", "22")
+  vvd(rc2t[1][2], 0.5749801116141056317e-3, 1.0e-12, "eraC2t00a", "23")
+  vvd(rc2t[2][0], 0.5773474014081406921e-3, 1.0e-12, "eraC2t00a", "31")
+  vvd(rc2t[2][1], 0.3961832391770163647e-4, 1.0e-12, "eraC2t00a", "32")
+  vvd(rc2t[2][2], 0.9999998325501692289, 1.0e-12, "eraC2t00a", "33")
+}
+
+///|
+test "c2t00b" {
+  let mut tta = 0.0
+  let mut ttb = 0.0
+  let mut uta = 0.0
+  let mut utb = 0.0
+  let mut xp = 0.0
+  let mut yp = 0.0
+  let rc2t = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  tta = 2400000.5
+  uta = 2400000.5
+  ttb = 53736.0
+  utb = 53736.0
+  xp = 2.55060238e-7
+  yp = 1.860359247e-6
+  c2t00b(tta, ttb, uta, utb, xp, yp, rc2t)
+  vvd(rc2t[0][0], -0.1810332128439678965, 1.0e-12, "eraC2t00b", "11")
+  vvd(rc2t[0][1], 0.9834769806913872359, 1.0e-12, "eraC2t00b", "12")
+  vvd(rc2t[0][2], 0.6555565082458415611e-4, 1.0e-12, "eraC2t00b", "13")
+  vvd(rc2t[1][0], -0.9834768134115435923, 1.0e-12, "eraC2t00b", "21")
+  vvd(rc2t[1][1], -0.1810332203784001946, 1.0e-12, "eraC2t00b", "22")
+  vvd(rc2t[1][2], 0.5749793922030017230e-3, 1.0e-12, "eraC2t00b", "23")
+  vvd(rc2t[2][0], 0.5773467471863534901e-3, 1.0e-12, "eraC2t00b", "31")
+  vvd(rc2t[2][1], 0.3961790411549945020e-4, 1.0e-12, "eraC2t00b", "32")
+  vvd(rc2t[2][2], 0.9999998325505635738, 1.0e-12, "eraC2t00b", "33")
+}
+
+///|
+test "c2t06a" {
+  let mut tta = 0.0
+  let mut ttb = 0.0
+  let mut uta = 0.0
+  let mut utb = 0.0
+  let mut xp = 0.0
+  let mut yp = 0.0
+  let rc2t = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  tta = 2400000.5
+  uta = 2400000.5
+  ttb = 53736.0
+  utb = 53736.0
+  xp = 2.55060238e-7
+  yp = 1.860359247e-6
+  c2t06a(tta, ttb, uta, utb, xp, yp, rc2t)
+  vvd(rc2t[0][0], -0.1810332128305897282, 1.0e-12, "eraC2t06a", "11")
+  vvd(rc2t[0][1], 0.9834769806938592296, 1.0e-12, "eraC2t06a", "12")
+  vvd(rc2t[0][2], 0.6555550962998436505e-4, 1.0e-12, "eraC2t06a", "13")
+  vvd(rc2t[1][0], -0.9834768134136214897, 1.0e-12, "eraC2t06a", "21")
+  vvd(rc2t[1][1], -0.1810332203649130832, 1.0e-12, "eraC2t06a", "22")
+  vvd(rc2t[1][2], 0.5749800844905594110e-3, 1.0e-12, "eraC2t06a", "23")
+  vvd(rc2t[2][0], 0.5773474024748545878e-3, 1.0e-12, "eraC2t06a", "31")
+  vvd(rc2t[2][1], 0.3961816829632690581e-4, 1.0e-12, "eraC2t06a", "32")
+  vvd(rc2t[2][2], 0.9999998325501747785, 1.0e-12, "eraC2t06a", "33")
+}
+
+///|
+test "c2tcio" {
+  let rc2i = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let mut era = 0.0
+  let rpom = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let rc2t = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  rc2i[0][0] = 0.9999998323037164738
+  rc2i[0][1] = 0.5581526271714303683e-9
+  rc2i[0][2] = -0.5791308477073443903e-3
+  rc2i[1][0] = -0.2384266227524722273e-7
+  rc2i[1][1] = 0.9999999991917404296
+  rc2i[1][2] = -0.4020594955030704125e-4
+  rc2i[2][0] = 0.5791308472168153320e-3
+  rc2i[2][1] = 0.4020595661593994396e-4
+  rc2i[2][2] = 0.9999998314954572365
+  era = 1.75283325530307
+  rpom[0][0] = 0.9999999999999674705
+  rpom[0][1] = -0.1367174580728847031e-10
+  rpom[0][2] = 0.2550602379999972723e-6
+  rpom[1][0] = 0.1414624947957029721e-10
+  rpom[1][1] = 0.9999999999982694954
+  rpom[1][2] = -0.1860359246998866338e-5
+  rpom[2][0] = -0.2550602379741215275e-6
+  rpom[2][1] = 0.1860359247002413923e-5
+  rpom[2][2] = 0.9999999999982369658
+  c2tcio(rc2i, era, rpom, rc2t)
+  vvd(rc2t[0][0], -0.1810332128307110439, 1.0e-12, "eraC2tcio", "11")
+  vvd(rc2t[0][1], 0.9834769806938470149, 1.0e-12, "eraC2tcio", "12")
+  vvd(rc2t[0][2], 0.6555535638685466874e-4, 1.0e-12, "eraC2tcio", "13")
+  vvd(rc2t[1][0], -0.9834768134135996657, 1.0e-12, "eraC2tcio", "21")
+  vvd(rc2t[1][1], -0.1810332203649448367, 1.0e-12, "eraC2tcio", "22")
+  vvd(rc2t[1][2], 0.5749801116141106528e-3, 1.0e-12, "eraC2tcio", "23")
+  vvd(rc2t[2][0], 0.5773474014081407076e-3, 1.0e-12, "eraC2tcio", "31")
+  vvd(rc2t[2][1], 0.3961832391772658944e-4, 1.0e-12, "eraC2tcio", "32")
+  vvd(rc2t[2][2], 0.9999998325501691969, 1.0e-12, "eraC2tcio", "33")
+}
+
+///|
+test "c2teqx" {
+  let rbpn = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let mut gst = 0.0
+  let rpom = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let rc2t = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  rbpn[0][0] = 0.9999989440476103608
+  rbpn[0][1] = -0.1332881761240011518e-2
+  rbpn[0][2] = -0.5790767434730085097e-3
+  rbpn[1][0] = 0.1332858254308954453e-2
+  rbpn[1][1] = 0.9999991109044505944
+  rbpn[1][2] = -0.4097782710401555759e-4
+  rbpn[2][0] = 0.5791308472168153320e-3
+  rbpn[2][1] = 0.4020595661593994396e-4
+  rbpn[2][2] = 0.9999998314954572365
+  gst = 1.754166138040730516
+  rpom[0][0] = 0.9999999999999674705
+  rpom[0][1] = -0.1367174580728847031e-10
+  rpom[0][2] = 0.2550602379999972723e-6
+  rpom[1][0] = 0.1414624947957029721e-10
+  rpom[1][1] = 0.9999999999982694954
+  rpom[1][2] = -0.1860359246998866338e-5
+  rpom[2][0] = -0.2550602379741215275e-6
+  rpom[2][1] = 0.1860359247002413923e-5
+  rpom[2][2] = 0.9999999999982369658
+  c2teqx(rbpn, gst, rpom, rc2t)
+  vvd(rc2t[0][0], -0.1810332128528685730, 1.0e-12, "eraC2teqx", "11")
+  vvd(rc2t[0][1], 0.9834769806897685071, 1.0e-12, "eraC2teqx", "12")
+  vvd(rc2t[0][2], 0.6555535639982634449e-4, 1.0e-12, "eraC2teqx", "13")
+  vvd(rc2t[1][0], -0.9834768134095211257, 1.0e-12, "eraC2teqx", "21")
+  vvd(rc2t[1][1], -0.1810332203871023800, 1.0e-12, "eraC2teqx", "22")
+  vvd(rc2t[1][2], 0.5749801116126438962e-3, 1.0e-12, "eraC2teqx", "23")
+  vvd(rc2t[2][0], 0.5773474014081539467e-3, 1.0e-12, "eraC2teqx", "31")
+  vvd(rc2t[2][1], 0.3961832391768640871e-4, 1.0e-12, "eraC2teqx", "32")
+  vvd(rc2t[2][2], 0.9999998325501691969, 1.0e-12, "eraC2teqx", "33")
+}
+
+///|
+test "c2txy" {
+  let mut tta = 0.0
+  let mut ttb = 0.0
+  let mut uta = 0.0
+  let mut utb = 0.0
+  let mut x = 0.0
+  let mut y = 0.0
+  let mut xp = 0.0
+  let mut yp = 0.0
+  let rc2t = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  tta = 2400000.5
+  uta = 2400000.5
+  ttb = 53736.0
+  utb = 53736.0
+  x = 0.5791308486706011000e-3
+  y = 0.4020579816732961219e-4
+  xp = 2.55060238e-7
+  yp = 1.860359247e-6
+  c2txy(tta, ttb, uta, utb, x, y, xp, yp, rc2t)
+  vvd(rc2t[0][0], -0.1810332128306279253, 1.0e-12, "eraC2txy", "11")
+  vvd(rc2t[0][1], 0.9834769806938520084, 1.0e-12, "eraC2txy", "12")
+  vvd(rc2t[0][2], 0.6555551248057665829e-4, 1.0e-12, "eraC2txy", "13")
+  vvd(rc2t[1][0], -0.9834768134136142314, 1.0e-12, "eraC2txy", "21")
+  vvd(rc2t[1][1], -0.1810332203649529312, 1.0e-12, "eraC2txy", "22")
+  vvd(rc2t[1][2], 0.5749800843594139912e-3, 1.0e-12, "eraC2txy", "23")
+  vvd(rc2t[2][0], 0.5773474028619264494e-3, 1.0e-12, "eraC2txy", "31")
+  vvd(rc2t[2][1], 0.3961816546911624260e-4, 1.0e-12, "eraC2txy", "32")
+  vvd(rc2t[2][2], 0.9999998325501746670, 1.0e-12, "eraC2txy", "33")
 }
 
 ///|
@@ -459,6 +958,13 @@ test "ee00b" {
 }
 
 ///|
+test "ee06a" {
+  let mut ee = 0.0
+  ee = ee06a(2400000.5, 53736.0)
+  vvd(ee, -0.8834195072043790156e-5, 1.0e-15, "eraEe06a", "")
+}
+
+///|
 test "eect00" {
   let mut eect = 0.0
   eect = eect00(2400000.5, 53736.0)
@@ -501,6 +1007,32 @@ test "eform" {
   a = tr_1
   f = tr_2
   viv(j, -1, "eraEform", "j3")
+}
+
+///|
+test "eo06a" {
+  let mut eo = 0.0
+  eo = eo06a(2400000.5, 53736.0)
+  vvd(eo, -0.1332882371941833644e-2, 1.0e-15, "eraEo06a", "")
+}
+
+///|
+test "eors" {
+  let rnpb = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let mut s = 0.0
+  let mut eo = 0.0
+  rnpb[0][0] = 0.9999989440476103608
+  rnpb[0][1] = -0.1332881761240011518e-2
+  rnpb[0][2] = -0.5790767434730085097e-3
+  rnpb[1][0] = 0.1332858254308954453e-2
+  rnpb[1][1] = 0.9999991109044505944
+  rnpb[1][2] = -0.4097782710401555759e-4
+  rnpb[2][0] = 0.5791308472168153320e-3
+  rnpb[2][1] = 0.4020595661593994396e-4
+  rnpb[2][2] = 0.9999998314954572365
+  s = -0.1220040848472271978e-7
+  eo = eors(rnpb, s)
+  vvd(eo, -0.1332882715130744606e-2, 1.0e-14, "eraEors", "")
 }
 
 ///|
@@ -1052,6 +1584,30 @@ test "gst00b" {
   let mut theta = 0.0
   theta = gst00b(2400000.5, 53736.0)
   vvd(theta, 1.754166136510680589, 1.0e-12, "eraGst00b", "")
+}
+
+///|
+test "gst06" {
+  let rnpb = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let mut theta = 0.0
+  rnpb[0][0] = 0.9999989440476103608
+  rnpb[0][1] = -0.1332881761240011518e-2
+  rnpb[0][2] = -0.5790767434730085097e-3
+  rnpb[1][0] = 0.1332858254308954453e-2
+  rnpb[1][1] = 0.9999991109044505944
+  rnpb[1][2] = -0.4097782710401555759e-4
+  rnpb[2][0] = 0.5791308472168153320e-3
+  rnpb[2][1] = 0.4020595661593994396e-4
+  rnpb[2][2] = 0.9999998314954572365
+  theta = gst06(2400000.5, 53736.0, 2400000.5, 53736.0, rnpb)
+  vvd(theta, 1.754166138018167568, 1.0e-12, "eraGst06", "")
+}
+
+///|
+test "gst06a" {
+  let mut theta = 0.0
+  theta = gst06a(2400000.5, 53736.0, 2400000.5, 53736.0)
+  vvd(theta, 1.754166137675019159, 1.0e-12, "eraGst06a", "")
 }
 
 ///|
@@ -2328,6 +2884,27 @@ test "pnm80" {
 }
 
 ///|
+test "pom00" {
+  let mut xp = 0.0
+  let mut yp = 0.0
+  let mut sp = 0.0
+  let rpom = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  xp = 2.55060238e-7
+  yp = 1.860359247e-6
+  sp = -0.1367174580728891460e-10
+  pom00(xp, yp, sp, rpom)
+  vvd(rpom[0][0], 0.9999999999999674721, 1.0e-12, "eraPom00", "11")
+  vvd(rpom[0][1], -0.1367174580728846989e-10, 1.0e-16, "eraPom00", "12")
+  vvd(rpom[0][2], 0.2550602379999972345e-6, 1.0e-16, "eraPom00", "13")
+  vvd(rpom[1][0], 0.1414624947957029801e-10, 1.0e-16, "eraPom00", "21")
+  vvd(rpom[1][1], 0.9999999999982695317, 1.0e-12, "eraPom00", "22")
+  vvd(rpom[1][2], -0.1860359246998866389e-5, 1.0e-16, "eraPom00", "23")
+  vvd(rpom[2][0], -0.2550602379741215021e-6, 1.0e-16, "eraPom00", "31")
+  vvd(rpom[2][1], 0.1860359247002414021e-5, 1.0e-16, "eraPom00", "32")
+  vvd(rpom[2][2], 0.9999999999982370039, 1.0e-12, "eraPom00", "33")
+}
+
+///|
 test "ppp" {
   let a = FixedArray::make(3, 0.0)
   let b = FixedArray::make(3, 0.0)
@@ -2646,6 +3223,25 @@ test "pxp" {
 }
 
 ///|
+test "refco" {
+  let mut phpa = 0.0
+  let mut tc = 0.0
+  let mut rh = 0.0
+  let mut wl = 0.0
+  let mut refa = 0.0
+  let mut refb = 0.0
+  phpa = 800.0
+  tc = 10.0
+  rh = 0.9
+  wl = 0.4
+  let (tr_0, tr_1) = refco(phpa, tc, rh, wl)
+  refa = tr_0
+  refb = tr_1
+  vvd(refa, 0.2264949956241415009e-3, 1.0e-15, "eraRefco", "refa")
+  vvd(refb, -0.2598658261729343970e-6, 1.0e-18, "eraRefco", "refb")
+}
+
+///|
 test "rm2v" {
   let r = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
   let w = FixedArray::make(3, 0.0)
@@ -2849,6 +3445,49 @@ test "rz" {
 }
 
 ///|
+test "s00" {
+  let mut x = 0.0
+  let mut y = 0.0
+  let mut s = 0.0
+  x = 0.5791308486706011000e-3
+  y = 0.4020579816732961219e-4
+  s = s00(2400000.5, 53736.0, x, y)
+  vvd(s, -0.1220036263270905693e-7, 1.0e-18, "eraS00", "")
+}
+
+///|
+test "s00a" {
+  let mut s = 0.0
+  s = s00a(2400000.5, 52541.0)
+  vvd(s, -0.1340684448919163584e-7, 1.0e-18, "eraS00a", "")
+}
+
+///|
+test "s00b" {
+  let mut s = 0.0
+  s = s00b(2400000.5, 52541.0)
+  vvd(s, -0.1340695782951026584e-7, 1.0e-18, "eraS00b", "")
+}
+
+///|
+test "s06" {
+  let mut x = 0.0
+  let mut y = 0.0
+  let mut s = 0.0
+  x = 0.5791308486706011000e-3
+  y = 0.4020579816732961219e-4
+  s = s06(2400000.5, 53736.0, x, y)
+  vvd(s, -0.1220032213076463117e-7, 1.0e-18, "eraS06", "")
+}
+
+///|
+test "s06a" {
+  let mut s = 0.0
+  s = s06a(2400000.5, 52541.0)
+  vvd(s, -0.1340680437291812383e-7, 1.0e-18, "eraS06a", "")
+}
+
+///|
 test "s2c" {
   let c = FixedArray::make(3, 0.0)
   s2c(3.0123, -0.999, c)
@@ -2929,6 +3568,17 @@ test "seps" {
   bp = -3.0
   s = seps(al, ap, bl, bp)
   vvd(s, 2.346722016996998842, 1.0e-14, "eraSeps", "")
+}
+
+///|
+test "sp00" {
+  vvd(
+    sp00(2400000.5, 52541.0),
+    -0.6216698469981019309e-11,
+    1.0e-12,
+    "eraSp00",
+    "",
+  )
 }
 
 ///|
@@ -3493,6 +4143,59 @@ test "utcut1" {
   vvd(u1, 2453750.5, 1.0e-6, "eraUtcut1", "u1")
   vvd(u2, 0.8921045608981481481, 1.0e-12, "eraUtcut1", "u2")
   viv(j, 0, "eraUtcut1", "j")
+}
+
+///|
+test "xy06" {
+  let mut x = 0.0
+  let mut y = 0.0
+  let (tr_0, tr_1) = xy06(2400000.5, 53736.0)
+  x = tr_0
+  y = tr_1
+  vvd(x, 0.5791308486706010975e-3, 1.0e-15, "eraXy06", "x")
+  vvd(y, 0.4020579816732958141e-4, 1.0e-16, "eraXy06", "y")
+}
+
+///|
+test "xys00a" {
+  let mut x = 0.0
+  let mut y = 0.0
+  let mut s = 0.0
+  let (tr_0, tr_1, tr_2) = xys00a(2400000.5, 53736.0)
+  x = tr_0
+  y = tr_1
+  s = tr_2
+  vvd(x, 0.5791308472168152904e-3, 1.0e-14, "eraXys00a", "x")
+  vvd(y, 0.4020595661591500259e-4, 1.0e-15, "eraXys00a", "y")
+  vvd(s, -0.1220040848471549623e-7, 1.0e-18, "eraXys00a", "s")
+}
+
+///|
+test "xys00b" {
+  let mut x = 0.0
+  let mut y = 0.0
+  let mut s = 0.0
+  let (tr_0, tr_1, tr_2) = xys00b(2400000.5, 53736.0)
+  x = tr_0
+  y = tr_1
+  s = tr_2
+  vvd(x, 0.5791301929950208873e-3, 1.0e-14, "eraXys00b", "x")
+  vvd(y, 0.4020553681373720832e-4, 1.0e-15, "eraXys00b", "y")
+  vvd(s, -0.1220027377285083189e-7, 1.0e-18, "eraXys00b", "s")
+}
+
+///|
+test "xys06a" {
+  let mut x = 0.0
+  let mut y = 0.0
+  let mut s = 0.0
+  let (tr_0, tr_1, tr_2) = xys06a(2400000.5, 53736.0)
+  x = tr_0
+  y = tr_1
+  s = tr_2
+  vvd(x, 0.5791308482835292617e-3, 1.0e-14, "eraXys06a", "x")
+  vvd(y, 0.4020580099454020310e-4, 1.0e-15, "eraXys06a", "y")
+  vvd(s, -0.1220032294164579896e-7, 1.0e-18, "eraXys06a", "s")
 }
 
 ///|

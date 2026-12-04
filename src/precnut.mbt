@@ -452,13 +452,6 @@ pub fn fw2m(
 }
 
 ///|
-/// Extract the x,y coordinates of the CIP from a bias-precession-nutation matrix
-/// (private copy of eraBpn2xy, used by fw2xy).
-fn g1_bpn2xy(rbpn : FixedArray[FixedArray[Double]]) -> (Double, Double) {
-  (rbpn[2][0], rbpn[2][1])
-}
-
-///|
 /// CIP X,Y given Fukushima-Williams bias-precession-nutation angles. (eraFw2xy)
 pub fn fw2xy(
   gamb : Double,
@@ -468,7 +461,7 @@ pub fn fw2xy(
 ) -> (Double, Double) {
   let r = new_r()
   fw2m(gamb, phib, psi, eps, r)
-  g1_bpn2xy(r)
+  bpn2xy(r)
 }
 
 ///|
