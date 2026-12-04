@@ -122,9 +122,9 @@ test "ae2hd" {
   a = 5.5
   e = 1.1
   p = 0.7
-  let (r0, r1) = ae2hd(a, e, p)
-  h = r0
-  d = r1
+  let (tr_0, tr_1) = ae2hd(a, e, p)
+  h = tr_0
+  d = tr_1
   vvd(h, 0.5933291115507309663, 1.0e-14, "eraAe2hd", "h")
   vvd(d, 0.9613934761647817620, 1.0e-14, "eraAe2hd", "d")
 }
@@ -133,9 +133,9 @@ test "ae2hd" {
 test "af2a" {
   let mut a = 0.0
   let mut j = 0
-  let (r0, r1) = af2a('-', 45, 13, 27.2)
-  j = r0
-  a = r1
+  let (tr_0, tr_1) = af2a('-', 45, 13, 27.2)
+  j = tr_0
+  a = tr_1
   vvd(a, -0.7893115794313644842, 1.0e-12, "eraAf2a", "a")
   viv(j, 0, "eraAf2a", "j")
 }
@@ -158,9 +158,9 @@ test "c2s" {
   p[0] = 100.0
   p[1] = -50.0
   p[2] = 25.0
-  let (r0, r1) = c2s(p)
-  theta = r0
-  phi = r1
+  let (tr_0, tr_1) = c2s(p)
+  theta = tr_0
+  phi = tr_1
   vvd(theta, -0.4636476090008061162, 1.0e-14, "eraC2s", "theta")
   vvd(phi, 0.2199879773954594463, 1.0e-14, "eraC2s", "phi")
 }
@@ -170,10 +170,10 @@ test "cal2jd" {
   let mut j = 0
   let mut djm0 = 0.0
   let mut djm = 0.0
-  let (r0, r1, r2) = cal2jd(2003, 6, 1)
-  j = r0
-  djm0 = r1
-  djm = r2
+  let (tr_0, tr_1, tr_2) = cal2jd(2003, 6, 1)
+  j = tr_0
+  djm0 = tr_1
+  djm = tr_2
   vvd(djm0, 2400000.5, 0.0, "eraCal2jd", "djm0")
   vvd(djm, 52791.0, 0.0, "eraCal2jd", "djm")
   viv(j, 0, "eraCal2jd", "j")
@@ -243,11 +243,11 @@ test "d2dtf" {
   let mut im = 0
   let mut id = 0
   let ihmsf = FixedArray::make(4, 0)
-  let (r0, r1, r2, r3) = d2dtf("UTC", 5, 2400000.5, 49533.99999, ihmsf)
-  j = r0
-  iy = r1
-  im = r2
-  id = r3
+  let (tr_0, tr_1, tr_2, tr_3) = d2dtf("UTC", 5, 2400000.5, 49533.99999, ihmsf)
+  j = tr_0
+  iy = tr_1
+  im = tr_2
+  id = tr_3
   viv(iy, 1994, "eraD2dtf", "y")
   viv(im, 6, "eraD2dtf", "mo")
   viv(id, 30, "eraD2dtf", "d")
@@ -274,19 +274,19 @@ test "d2tf" {
 test "dat" {
   let mut j = 0
   let mut deltat = 0.0
-  let (r0, r1) = dat(2003, 6, 1, 0.0)
-  j = r0
-  deltat = r1
+  let (tr_0, tr_1) = dat(2003, 6, 1, 0.0)
+  j = tr_0
+  deltat = tr_1
   vvd(deltat, 32.0, 0.0, "eraDat", "d1")
   viv(j, 0, "eraDat", "j1")
-  let (r0, r1) = dat(2008, 1, 17, 0.0)
-  j = r0
-  deltat = r1
+  let (tr_0, tr_1) = dat(2008, 1, 17, 0.0)
+  j = tr_0
+  deltat = tr_1
   vvd(deltat, 33.0, 0.0, "eraDat", "d2")
   viv(j, 0, "eraDat", "j2")
-  let (r0, r1) = dat(2017, 9, 1, 0.0)
-  j = r0
-  deltat = r1
+  let (tr_0, tr_1) = dat(2017, 9, 1, 0.0)
+  j = tr_0
+  deltat = tr_1
   vvd(deltat, 37.0, 0.0, "eraDat", "d3")
   viv(j, 0, "eraDat", "j3")
 }
@@ -303,10 +303,10 @@ test "dtf2d" {
   let mut u1 = 0.0
   let mut u2 = 0.0
   let mut j = 0
-  let (r0, r1, r2) = dtf2d("UTC", 1994, 6, 30, 23, 59, 60.13599)
-  j = r0
-  u1 = r1
-  u2 = r2
+  let (tr_0, tr_1, tr_2) = dtf2d("UTC", 1994, 6, 30, 23, 59, 60.13599)
+  j = tr_0
+  u1 = tr_1
+  u2 = tr_2
   vvd(u1 + u2, 2449534.49999, 1.0e-6, "eraDtf2d", "u")
   viv(j, 0, "eraDtf2d", "j")
 }
@@ -316,36 +316,36 @@ test "eform" {
   let mut j = 0
   let mut a = 0.0
   let mut f = 0.0
-  let (r0, r1, r2) = eform(0)
-  j = r0
-  a = r1
-  f = r2
+  let (tr_0, tr_1, tr_2) = eform(0)
+  j = tr_0
+  a = tr_1
+  f = tr_2
   viv(j, -1, "eraEform", "j0")
-  let (r0, r1, r2) = eform(WGS84)
-  j = r0
-  a = r1
-  f = r2
+  let (tr_0, tr_1, tr_2) = eform(WGS84)
+  j = tr_0
+  a = tr_1
+  f = tr_2
   viv(j, 0, "eraEform", "j1")
   vvd(a, 6378137.0, 1.0e-10, "eraEform", "a1")
   vvd(f, 0.3352810664747480720e-2, 1.0e-18, "eraEform", "f1")
-  let (r0, r1, r2) = eform(GRS80)
-  j = r0
-  a = r1
-  f = r2
+  let (tr_0, tr_1, tr_2) = eform(GRS80)
+  j = tr_0
+  a = tr_1
+  f = tr_2
   viv(j, 0, "eraEform", "j2")
   vvd(a, 6378137.0, 1.0e-10, "eraEform", "a2")
   vvd(f, 0.3352810681182318935e-2, 1.0e-18, "eraEform", "f2")
-  let (r0, r1, r2) = eform(WGS72)
-  j = r0
-  a = r1
-  f = r2
+  let (tr_0, tr_1, tr_2) = eform(WGS72)
+  j = tr_0
+  a = tr_1
+  f = tr_2
   viv(j, 0, "eraEform", "j2")
   vvd(a, 6378135.0, 1.0e-10, "eraEform", "a3")
   vvd(f, 0.3352779454167504862e-2, 1.0e-18, "eraEform", "f3")
-  let (r0, r1, r2) = eform(4)
-  j = r0
-  a = r1
-  f = r2
+  let (tr_0, tr_1, tr_2) = eform(4)
+  j = tr_0
+  a = tr_1
+  f = tr_2
   viv(j, -1, "eraEform", "j3")
 }
 
@@ -362,9 +362,9 @@ test "epb2jd" {
   let mut djm0 = 0.0
   let mut djm = 0.0
   epb_ = 1957.3
-  let (r0, r1) = epb2jd(epb_)
-  djm0 = r0
-  djm = r1
+  let (tr_0, tr_1) = epb2jd(epb_)
+  djm0 = tr_0
+  djm = tr_1
   vvd(djm0, 2400000.5, 1.0e-9, "eraEpb2jd", "djm0")
   vvd(djm, 35948.1915101513, 1.0e-9, "eraEpb2jd", "mjd")
 }
@@ -382,11 +382,32 @@ test "epj2jd" {
   let mut djm0 = 0.0
   let mut djm = 0.0
   epj_ = 1996.8
-  let (r0, r1) = epj2jd(epj_)
-  djm0 = r0
-  djm = r1
+  let (tr_0, tr_1) = epj2jd(epj_)
+  djm0 = tr_0
+  djm = tr_1
   vvd(djm0, 2400000.5, 1.0e-9, "eraEpj2jd", "djm0")
   vvd(djm, 50375.7, 1.0e-9, "eraEpj2jd", "mjd")
+}
+
+///|
+test "epv00" {
+  let pvh = FixedArray::makei(2, fn(_) { FixedArray::make(3, 0.0) })
+  let pvb = FixedArray::makei(2, fn(_) { FixedArray::make(3, 0.0) })
+  let mut j = 0
+  j = epv00(2400000.5, 53411.52501161, pvh, pvb)
+  vvd(pvh[0][0], -0.7757238809297706813, 1.0e-14, "eraEpv00", "ph(x)")
+  vvd(pvh[0][1], 0.5598052241363340596, 1.0e-14, "eraEpv00", "ph(y)")
+  vvd(pvh[0][2], 0.2426998466481686993, 1.0e-14, "eraEpv00", "ph(z)")
+  vvd(pvh[1][0], -0.1091891824147313846e-1, 1.0e-15, "eraEpv00", "vh(x)")
+  vvd(pvh[1][1], -0.1247187268440845008e-1, 1.0e-15, "eraEpv00", "vh(y)")
+  vvd(pvh[1][2], -0.5407569418065039061e-2, 1.0e-15, "eraEpv00", "vh(z)")
+  vvd(pvb[0][0], -0.7714104440491111971, 1.0e-14, "eraEpv00", "pb(x)")
+  vvd(pvb[0][1], 0.5598412061824171323, 1.0e-14, "eraEpv00", "pb(y)")
+  vvd(pvb[0][2], 0.2425996277722452400, 1.0e-14, "eraEpv00", "pb(z)")
+  vvd(pvb[1][0], -0.1091874268116823295e-1, 1.0e-15, "eraEpv00", "vb(x)")
+  vvd(pvb[1][1], -0.1246525461732861538e-1, 1.0e-15, "eraEpv00", "vb(y)")
+  vvd(pvb[1][2], -0.5404773180966231279e-2, 1.0e-15, "eraEpv00", "vb(z)")
+  viv(j, 0, "eraEpv00", "j")
 }
 
 ///|
@@ -467,6 +488,189 @@ test "fave03" {
 }
 
 ///|
+test "fk425" {
+  let mut r1950 = 0.0
+  let mut d1950 = 0.0
+  let mut dr1950 = 0.0
+  let mut dd1950 = 0.0
+  let mut p1950 = 0.0
+  let mut v1950 = 0.0
+  let mut r2000 = 0.0
+  let mut d2000 = 0.0
+  let mut dr2000 = 0.0
+  let mut dd2000 = 0.0
+  let mut p2000 = 0.0
+  let mut v2000 = 0.0
+  r1950 = 0.07626899753879587532
+  d1950 = -1.137405378399605780
+  dr1950 = 0.1973749217849087460e-4
+  dd1950 = 0.5659714913272723189e-5
+  p1950 = 0.134
+  v1950 = 8.7
+  let (tr_0, tr_1, tr_2, tr_3, tr_4, tr_5) = fk425(
+    r1950, d1950, dr1950, dd1950, p1950, v1950,
+  )
+  r2000 = tr_0
+  d2000 = tr_1
+  dr2000 = tr_2
+  dd2000 = tr_3
+  p2000 = tr_4
+  v2000 = tr_5
+  vvd(r2000, 0.08757989933556446040, 1.0e-14, "eraFk425", "r2000")
+  vvd(d2000, -1.132279113042091895, 1.0e-12, "eraFk425", "d2000")
+  vvd(dr2000, 0.1953670614474396139e-4, 1.0e-17, "eraFk425", "dr2000")
+  vvd(dd2000, 0.5637686678659640164e-5, 1.0e-18, "eraFk425", "dd2000")
+  vvd(p2000, 0.1339919950582767871, 1.0e-13, "eraFk425", "p2000")
+  vvd(v2000, 8.736999669183529069, 1.0e-12, "eraFk425", "v2000")
+}
+
+///|
+test "fk45z" {
+  let mut r1950 = 0.0
+  let mut d1950 = 0.0
+  let mut bepoch = 0.0
+  let mut r2000 = 0.0
+  let mut d2000 = 0.0
+  r1950 = 0.01602284975382960982
+  d1950 = -0.1164347929099906024
+  bepoch = 1954.677617625256806
+  let (tr_0, tr_1) = fk45z(r1950, d1950, bepoch)
+  r2000 = tr_0
+  d2000 = tr_1
+  vvd(r2000, 0.02719295911606862303, 1.0e-15, "eraFk45z", "r2000")
+  vvd(d2000, -0.1115766001565926892, 1.0e-13, "eraFk45z", "d2000")
+}
+
+///|
+test "fk524" {
+  let mut r2000 = 0.0
+  let mut d2000 = 0.0
+  let mut dr2000 = 0.0
+  let mut dd2000 = 0.0
+  let mut p2000 = 0.0
+  let mut v2000 = 0.0
+  let mut r1950 = 0.0
+  let mut d1950 = 0.0
+  let mut dr1950 = 0.0
+  let mut dd1950 = 0.0
+  let mut p1950 = 0.0
+  let mut v1950 = 0.0
+  r2000 = 0.8723503576487275595
+  d2000 = -0.7517076365138887672
+  dr2000 = 0.2019447755430472323e-4
+  dd2000 = 0.3541563940505160433e-5
+  p2000 = 0.1559
+  v2000 = 86.87
+  let (tr_0, tr_1, tr_2, tr_3, tr_4, tr_5) = fk524(
+    r2000, d2000, dr2000, dd2000, p2000, v2000,
+  )
+  r1950 = tr_0
+  d1950 = tr_1
+  dr1950 = tr_2
+  dd1950 = tr_3
+  p1950 = tr_4
+  v1950 = tr_5
+  vvd(r1950, 0.8636359659799603487, 1.0e-13, "eraFk524", "r1950")
+  vvd(d1950, -0.7550281733160843059, 1.0e-13, "eraFk524", "d1950")
+  vvd(dr1950, 0.2023628192747172486e-4, 1.0e-17, "eraFk524", "dr1950")
+  vvd(dd1950, 0.3624459754935334718e-5, 1.0e-18, "eraFk524", "dd1950")
+  vvd(p1950, 0.1560079963299390241, 1.0e-13, "eraFk524", "p1950")
+  vvd(v1950, 86.79606353469163751, 1.0e-11, "eraFk524", "v1950")
+}
+
+///|
+test "fk52h" {
+  let mut r5 = 0.0
+  let mut d5 = 0.0
+  let mut dr5 = 0.0
+  let mut dd5 = 0.0
+  let mut px5 = 0.0
+  let mut rv5 = 0.0
+  let mut rh = 0.0
+  let mut dh = 0.0
+  let mut drh = 0.0
+  let mut ddh = 0.0
+  let mut pxh = 0.0
+  let mut rvh = 0.0
+  r5 = 1.76779433
+  d5 = -0.2917517103
+  dr5 = -1.91851572e-7
+  dd5 = -5.8468475e-6
+  px5 = 0.379210
+  rv5 = -7.6
+  let (tr_0, tr_1, tr_2, tr_3, tr_4, tr_5) = fk52h(r5, d5, dr5, dd5, px5, rv5)
+  rh = tr_0
+  dh = tr_1
+  drh = tr_2
+  ddh = tr_3
+  pxh = tr_4
+  rvh = tr_5
+  vvd(rh, 1.767794226299947632, 1.0e-14, "eraFk52h", "ra")
+  vvd(dh, -0.2917516070530391757, 1.0e-14, "eraFk52h", "dec")
+  vvd(drh, -0.1961874125605721270e-6, 1.0e-19, "eraFk52h", "dr5")
+  vvd(ddh, -0.58459905176693911e-5, 1.0e-19, "eraFk52h", "dd5")
+  vvd(pxh, 0.37921, 1.0e-14, "eraFk52h", "px")
+  vvd(rvh, -7.6000000940000254, 1.0e-11, "eraFk52h", "rv")
+}
+
+///|
+test "fk54z" {
+  let mut r2000 = 0.0
+  let mut d2000 = 0.0
+  let mut bepoch = 0.0
+  let mut r1950 = 0.0
+  let mut d1950 = 0.0
+  let mut dr1950 = 0.0
+  let mut dd1950 = 0.0
+  r2000 = 0.02719026625066316119
+  d2000 = -0.1115815170738754813
+  bepoch = 1954.677308160316374
+  let (tr_0, tr_1, tr_2, tr_3) = fk54z(r2000, d2000, bepoch)
+  r1950 = tr_0
+  d1950 = tr_1
+  dr1950 = tr_2
+  dd1950 = tr_3
+  vvd(r1950, 0.01602015588390065476, 1.0e-14, "eraFk54z", "r1950")
+  vvd(d1950, -0.1164397101110765346, 1.0e-13, "eraFk54z", "d1950")
+  vvd(dr1950, -0.1175712648471090704e-7, 1.0e-20, "eraFk54z", "dr1950")
+  vvd(dd1950, 0.2108109051316431056e-7, 1.0e-20, "eraFk54z", "dd1950")
+}
+
+///|
+test "fk5hip" {
+  let r5h = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let s5h = FixedArray::make(3, 0.0)
+  fk5hip(r5h, s5h)
+  vvd(r5h[0][0], 0.9999999999999928638, 1.0e-14, "eraFk5hip", "11")
+  vvd(r5h[0][1], 0.1110223351022919694e-6, 1.0e-17, "eraFk5hip", "12")
+  vvd(r5h[0][2], 0.4411803962536558154e-7, 1.0e-17, "eraFk5hip", "13")
+  vvd(r5h[1][0], -0.1110223308458746430e-6, 1.0e-17, "eraFk5hip", "21")
+  vvd(r5h[1][1], 0.9999999999999891830, 1.0e-14, "eraFk5hip", "22")
+  vvd(r5h[1][2], -0.9647792498984142358e-7, 1.0e-17, "eraFk5hip", "23")
+  vvd(r5h[2][0], -0.4411805033656962252e-7, 1.0e-17, "eraFk5hip", "31")
+  vvd(r5h[2][1], 0.9647792009175314354e-7, 1.0e-17, "eraFk5hip", "32")
+  vvd(r5h[2][2], 0.9999999999999943728, 1.0e-14, "eraFk5hip", "33")
+  vvd(s5h[0], -0.1454441043328607981e-8, 1.0e-17, "eraFk5hip", "s1")
+  vvd(s5h[1], 0.2908882086657215962e-8, 1.0e-17, "eraFk5hip", "s2")
+  vvd(s5h[2], 0.3393695767766751955e-8, 1.0e-17, "eraFk5hip", "s3")
+}
+
+///|
+test "fk5hz" {
+  let mut r5 = 0.0
+  let mut d5 = 0.0
+  let mut rh = 0.0
+  let mut dh = 0.0
+  r5 = 1.76779433
+  d5 = -0.2917517103
+  let (tr_0, tr_1) = fk5hz(r5, d5, 2400000.5, 54479.0)
+  rh = tr_0
+  dh = tr_1
+  vvd(rh, 1.767794191464423978, 1.0e-12, "eraFk5hz", "ra")
+  vvd(dh, -0.2917516001679884419, 1.0e-12, "eraFk5hz", "dec")
+}
+
+///|
 test "g2icrs" {
   let mut dl = 0.0
   let mut db = 0.0
@@ -474,9 +678,9 @@ test "g2icrs" {
   let mut dd = 0.0
   dl = 5.5850536063818546461558105
   db = -0.7853981633974483096156608
-  let (r0, r1) = g2icrs(dl, db)
-  dr = r0
-  dd = r1
+  let (tr_0, tr_1) = g2icrs(dl, db)
+  dr = tr_0
+  dd = tr_1
   vvd(dr, 5.9338074302227188048671, 1.0e-14, "eraG2icrs", "R")
   vvd(dd, -1.1784870613579944551541, 1.0e-14, "eraG2icrs", "D")
 }
@@ -488,44 +692,44 @@ test "gc2gd" {
   let mut e = 0.0
   let mut p = 0.0
   let mut h = 0.0
-  let (r0, r1, r2, r3) = gc2gd(0, xyz)
-  j = r0
-  e = r1
-  p = r2
-  h = r3
+  let (tr_0, tr_1, tr_2, tr_3) = gc2gd(0, xyz)
+  j = tr_0
+  e = tr_1
+  p = tr_2
+  h = tr_3
   viv(j, -1, "eraGc2gd", "j0")
-  let (r0, r1, r2, r3) = gc2gd(WGS84, xyz)
-  j = r0
-  e = r1
-  p = r2
-  h = r3
+  let (tr_0, tr_1, tr_2, tr_3) = gc2gd(WGS84, xyz)
+  j = tr_0
+  e = tr_1
+  p = tr_2
+  h = tr_3
   viv(j, 0, "eraGc2gd", "j1")
   vvd(e, 0.9827937232473290680, 1.0e-14, "eraGc2gd", "e1")
   vvd(p, 0.97160184819075459, 1.0e-14, "eraGc2gd", "p1")
   vvd(h, 331.4172461426059892, 1.0e-8, "eraGc2gd", "h1")
-  let (r0, r1, r2, r3) = gc2gd(GRS80, xyz)
-  j = r0
-  e = r1
-  p = r2
-  h = r3
+  let (tr_0, tr_1, tr_2, tr_3) = gc2gd(GRS80, xyz)
+  j = tr_0
+  e = tr_1
+  p = tr_2
+  h = tr_3
   viv(j, 0, "eraGc2gd", "j2")
   vvd(e, 0.9827937232473290680, 1.0e-14, "eraGc2gd", "e2")
   vvd(p, 0.97160184820607853, 1.0e-14, "eraGc2gd", "p2")
   vvd(h, 331.41731754844348, 1.0e-8, "eraGc2gd", "h2")
-  let (r0, r1, r2, r3) = gc2gd(WGS72, xyz)
-  j = r0
-  e = r1
-  p = r2
-  h = r3
+  let (tr_0, tr_1, tr_2, tr_3) = gc2gd(WGS72, xyz)
+  j = tr_0
+  e = tr_1
+  p = tr_2
+  h = tr_3
   viv(j, 0, "eraGc2gd", "j3")
   vvd(e, 0.9827937232473290680, 1.0e-14, "eraGc2gd", "e3")
   vvd(p, 0.9716018181101511937, 1.0e-14, "eraGc2gd", "p3")
   vvd(h, 333.2770726130318123, 1.0e-8, "eraGc2gd", "h3")
-  let (r0, r1, r2, r3) = gc2gd(4, xyz)
-  j = r0
-  e = r1
-  p = r2
-  h = r3
+  let (tr_0, tr_1, tr_2, tr_3) = gc2gd(4, xyz)
+  j = tr_0
+  e = tr_1
+  p = tr_2
+  h = tr_3
   viv(j, -1, "eraGc2gd", "j4")
 }
 
@@ -538,11 +742,11 @@ test "gc2gde" {
   let mut e = 0.0
   let mut p = 0.0
   let mut h = 0.0
-  let (r0, r1, r2, r3) = gc2gde(a, f, xyz)
-  j = r0
-  e = r1
-  p = r2
-  h = r3
+  let (tr_0, tr_1, tr_2, tr_3) = gc2gde(a, f, xyz)
+  j = tr_0
+  e = tr_1
+  p = tr_2
+  h = tr_3
   viv(j, 0, "eraGc2gde", "j")
   vvd(e, 0.9827937232473290680, 1.0e-14, "eraGc2gde", "e")
   vvd(p, 0.9716018377570411532, 1.0e-14, "eraGc2gde", "p")
@@ -615,6 +819,41 @@ test "gmst82" {
 }
 
 ///|
+test "h2fk5" {
+  let mut rh = 0.0
+  let mut dh = 0.0
+  let mut drh = 0.0
+  let mut ddh = 0.0
+  let mut pxh = 0.0
+  let mut rvh = 0.0
+  let mut r5 = 0.0
+  let mut d5 = 0.0
+  let mut dr5 = 0.0
+  let mut dd5 = 0.0
+  let mut px5 = 0.0
+  let mut rv5 = 0.0
+  rh = 1.767794352
+  dh = -0.2917512594
+  drh = -2.76413026e-6
+  ddh = -5.92994449e-6
+  pxh = 0.379210
+  rvh = -7.6
+  let (tr_0, tr_1, tr_2, tr_3, tr_4, tr_5) = h2fk5(rh, dh, drh, ddh, pxh, rvh)
+  r5 = tr_0
+  d5 = tr_1
+  dr5 = tr_2
+  dd5 = tr_3
+  px5 = tr_4
+  rv5 = tr_5
+  vvd(r5, 1.767794455700065506, 1.0e-13, "eraH2fk5", "ra")
+  vvd(d5, -0.2917513626469638890, 1.0e-13, "eraH2fk5", "dec")
+  vvd(dr5, -0.27597945024511204e-5, 1.0e-18, "eraH2fk5", "dr5")
+  vvd(dd5, -0.59308014093262838e-5, 1.0e-18, "eraH2fk5", "dd5")
+  vvd(px5, 0.37921, 1.0e-13, "eraH2fk5", "px")
+  vvd(rv5, -7.6000001309071126, 1.0e-11, "eraH2fk5", "rv")
+}
+
+///|
 test "hd2ae" {
   let mut h = 0.0
   let mut d = 0.0
@@ -624,9 +863,9 @@ test "hd2ae" {
   h = 1.1
   d = 1.2
   p = 0.3
-  let (r0, r1) = hd2ae(h, d, p)
-  a = r0
-  e = r1
+  let (tr_0, tr_1) = hd2ae(h, d, p)
+  a = tr_0
+  e = tr_1
   vvd(a, 5.916889243730066194, 1.0e-13, "eraHd2ae", "a")
   vvd(e, 0.4472186304990486228, 1.0e-14, "eraHd2ae", "e")
 }
@@ -645,6 +884,27 @@ test "hd2pa" {
 }
 
 ///|
+test "hfk5z" {
+  let mut rh = 0.0
+  let mut dh = 0.0
+  let mut r5 = 0.0
+  let mut d5 = 0.0
+  let mut dr5 = 0.0
+  let mut dd5 = 0.0
+  rh = 1.767794352
+  dh = -0.2917512594
+  let (tr_0, tr_1, tr_2, tr_3) = hfk5z(rh, dh, 2400000.5, 54479.0)
+  r5 = tr_0
+  d5 = tr_1
+  dr5 = tr_2
+  dd5 = tr_3
+  vvd(r5, 1.767794490535581026, 1.0e-13, "eraHfk5z", "ra")
+  vvd(d5, -0.2917513695320114258, 1.0e-14, "eraHfk5z", "dec")
+  vvd(dr5, 0.4335890983539243029e-8, 1.0e-22, "eraHfk5z", "dr5")
+  vvd(dd5, -0.8569648841237745902e-9, 1.0e-23, "eraHfk5z", "dd5")
+}
+
+///|
 test "icrs2g" {
   let mut dr = 0.0
   let mut dd = 0.0
@@ -652,9 +912,9 @@ test "icrs2g" {
   let mut db = 0.0
   dr = 5.9338074302227188048671087
   dd = -1.1784870613579944551540570
-  let (r0, r1) = icrs2g(dr, dd)
-  dl = r0
-  db = r1
+  let (tr_0, tr_1) = icrs2g(dr, dd)
+  dl = tr_0
+  db = tr_1
   vvd(dl, 5.5850536063818546461558, 1.0e-14, "eraIcrs2g", "L")
   vvd(db, -0.7853981633974483096157, 1.0e-14, "eraIcrs2g", "B")
 }
@@ -694,12 +954,12 @@ test "jd2cal" {
   let mut j = 0
   dj1 = 2400000.5
   dj2 = 50123.9999
-  let (r0, r1, r2, r3, r4) = jd2cal(dj1, dj2)
-  j = r0
-  iy = r1
-  im = r2
-  id = r3
-  fd = r4
+  let (tr_0, tr_1, tr_2, tr_3, tr_4) = jd2cal(dj1, dj2)
+  j = tr_0
+  iy = tr_1
+  im = tr_2
+  id = tr_3
+  fd = tr_4
   viv(iy, 1996, "eraJd2cal", "y")
   viv(im, 2, "eraJd2cal", "m")
   viv(id, 10, "eraJd2cal", "d")
@@ -814,6 +1074,18 @@ test "ldsun" {
 }
 
 ///|
+test "moon98" {
+  let pv = FixedArray::makei(2, fn(_) { FixedArray::make(3, 0.0) })
+  moon98(2400000.5, 43999.9, pv)
+  vvd(pv[0][0], -0.2601295959971044180e-2, 1.0e-11, "eraMoon98", "x 4")
+  vvd(pv[0][1], 0.6139750944302742189e-3, 1.0e-11, "eraMoon98", "y 4")
+  vvd(pv[0][2], 0.2640794528229828909e-3, 1.0e-11, "eraMoon98", "z 4")
+  vvd(pv[1][0], -0.1244321506649895021e-3, 1.0e-11, "eraMoon98", "xd 4")
+  vvd(pv[1][1], -0.5219076942678119398e-3, 1.0e-11, "eraMoon98", "yd 4")
+  vvd(pv[1][2], -0.1716132214378462047e-3, 1.0e-11, "eraMoon98", "zd 4")
+}
+
+///|
 test "obl06" {
   vvd(obl06(2400000.5, 54388.0), 0.4090749229387258204, 1.0e-14, "eraObl06", "")
 }
@@ -856,10 +1128,10 @@ test "p2s" {
   p[0] = 100.0
   p[1] = -50.0
   p[2] = 25.0
-  let (r0, r1, r2) = p2s(p)
-  theta = r0
-  phi = r1
-  r = r2
+  let (tr_0, tr_1, tr_2) = p2s(p)
+  theta = tr_0
+  phi = tr_1
+  r = tr_2
   vvd(theta, -0.4636476090008061162, 1.0e-12, "eraP2s", "theta")
   vvd(phi, 0.2199879773954594463, 1.0e-12, "eraP2s", "phi")
   vvd(r, 114.5643923738960002, 1.0e-9, "eraP2s", "r")
@@ -911,6 +1183,38 @@ test "pdp" {
 }
 
 ///|
+test "plan94" {
+  let pv = FixedArray::makei(2, fn(_) { FixedArray::make(3, 0.0) })
+  let mut j = 0
+  j = plan94(2400000.5, 1.0e6, 0, pv)
+  vvd(pv[0][0], 0.0, 0.0, "eraPlan94", "x 1")
+  vvd(pv[0][1], 0.0, 0.0, "eraPlan94", "y 1")
+  vvd(pv[0][2], 0.0, 0.0, "eraPlan94", "z 1")
+  vvd(pv[1][0], 0.0, 0.0, "eraPlan94", "xd 1")
+  vvd(pv[1][1], 0.0, 0.0, "eraPlan94", "yd 1")
+  vvd(pv[1][2], 0.0, 0.0, "eraPlan94", "zd 1")
+  viv(j, -1, "eraPlan94", "j 1")
+  j = plan94(2400000.5, 1.0e6, 10, pv)
+  viv(j, -1, "eraPlan94", "j 2")
+  j = plan94(2400000.5, -320000.0, 3, pv)
+  vvd(pv[0][0], 0.9308038666832975759, 1.0e-11, "eraPlan94", "x 3")
+  vvd(pv[0][1], 0.3258319040261346000, 1.0e-11, "eraPlan94", "y 3")
+  vvd(pv[0][2], 0.1422794544481140560, 1.0e-11, "eraPlan94", "z 3")
+  vvd(pv[1][0], -0.6429458958255170006e-2, 1.0e-11, "eraPlan94", "xd 3")
+  vvd(pv[1][1], 0.1468570657704237764e-1, 1.0e-11, "eraPlan94", "yd 3")
+  vvd(pv[1][2], 0.6406996426270981189e-2, 1.0e-11, "eraPlan94", "zd 3")
+  viv(j, 1, "eraPlan94", "j 3")
+  j = plan94(2400000.5, 43999.9, 1, pv)
+  vvd(pv[0][0], 0.2945293959257430832, 1.0e-11, "eraPlan94", "x 4")
+  vvd(pv[0][1], -0.2452204176601049596, 1.0e-11, "eraPlan94", "y 4")
+  vvd(pv[0][2], -0.1615427700571978153, 1.0e-11, "eraPlan94", "z 4")
+  vvd(pv[1][0], 0.1413867871404614441e-1, 1.0e-11, "eraPlan94", "xd 4")
+  vvd(pv[1][1], 0.1946548301104706582e-1, 1.0e-11, "eraPlan94", "yd 4")
+  vvd(pv[1][2], 0.8929809783898904786e-2, 1.0e-11, "eraPlan94", "zd 4")
+  viv(j, 0, "eraPlan94", "j 4")
+}
+
+///|
 test "pm" {
   let p = FixedArray::make(3, 0.0)
   let mut r = 0.0
@@ -936,6 +1240,81 @@ test "pmp" {
   vvd(amb[0], 1.0, 1.0e-12, "eraPmp", "0")
   vvd(amb[1], -1.0, 1.0e-12, "eraPmp", "1")
   vvd(amb[2], -1.0, 1.0e-12, "eraPmp", "2")
+}
+
+///|
+test "pmpx" {
+  let mut rc = 0.0
+  let mut dc = 0.0
+  let mut pr = 0.0
+  let mut pd = 0.0
+  let mut px = 0.0
+  let mut rv = 0.0
+  let mut pmt = 0.0
+  let pob = FixedArray::make(3, 0.0)
+  let pco = FixedArray::make(3, 0.0)
+  rc = 1.234
+  dc = 0.789
+  pr = 1.0e-5
+  pd = -2.0e-5
+  px = 1.0e-2
+  rv = 10.0
+  pmt = 8.75
+  pob[0] = 0.9
+  pob[1] = 0.4
+  pob[2] = 0.1
+  pmpx(rc, dc, pr, pd, px, rv, pmt, pob, pco)
+  vvd(pco[0], 0.2328137623960308438, 1.0e-12, "eraPmpx", "1")
+  vvd(pco[1], 0.6651097085397855328, 1.0e-12, "eraPmpx", "2")
+  vvd(pco[2], 0.7095257765896359837, 1.0e-12, "eraPmpx", "3")
+}
+
+///|
+test "pmsafe" {
+  let mut j = 0
+  let mut ra1 = 0.0
+  let mut dec1 = 0.0
+  let mut pmr1 = 0.0
+  let mut pmd1 = 0.0
+  let mut px1 = 0.0
+  let mut rv1 = 0.0
+  let mut ep1a = 0.0
+  let mut ep1b = 0.0
+  let mut ep2a = 0.0
+  let mut ep2b = 0.0
+  let mut ra2 = 0.0
+  let mut dec2 = 0.0
+  let mut pmr2 = 0.0
+  let mut pmd2 = 0.0
+  let mut px2 = 0.0
+  let mut rv2 = 0.0
+  ra1 = 1.234
+  dec1 = 0.789
+  pmr1 = 1.0e-5
+  pmd1 = -2.0e-5
+  px1 = 1.0e-2
+  rv1 = 10.0
+  ep1a = 2400000.5
+  ep1b = 48348.5625
+  ep2a = 2400000.5
+  ep2b = 51544.5
+  let (tr_0, tr_1, tr_2, tr_3, tr_4, tr_5, tr_6) = pmsafe(
+    ra1, dec1, pmr1, pmd1, px1, rv1, ep1a, ep1b, ep2a, ep2b,
+  )
+  j = tr_0
+  ra2 = tr_1
+  dec2 = tr_2
+  pmr2 = tr_3
+  pmd2 = tr_4
+  px2 = tr_5
+  rv2 = tr_6
+  vvd(ra2, 1.234087484501017061, 1.0e-12, "eraPmsafe", "ra2")
+  vvd(dec2, 0.7888249982450468567, 1.0e-12, "eraPmsafe", "dec2")
+  vvd(pmr2, 0.9996457663586073988e-5, 1.0e-12, "eraPmsafe", "pmr2")
+  vvd(pmd2, -0.2000040085106754565e-4, 1.0e-16, "eraPmsafe", "pmd2")
+  vvd(px2, 0.9999997295356830666e-2, 1.0e-12, "eraPmsafe", "px2")
+  vvd(rv2, 10.38468380293920069, 1.0e-10, "eraPmsafe", "rv2")
+  viv(j, 0, "eraPmsafe", "j")
 }
 
 ///|
@@ -1020,13 +1399,13 @@ test "pv2s" {
   pv[1][0] = 1.292270850663260e-5
   pv[1][1] = 2.652814182060692e-6
   pv[1][2] = 2.568431853930293e-6
-  let (r0, r1, r2, r3, r4, r5) = pv2s(pv)
-  theta = r0
-  phi = r1
-  r = r2
-  td = r3
-  pd = r4
-  rd = r5
+  let (tr_0, tr_1, tr_2, tr_3, tr_4, tr_5) = pv2s(pv)
+  theta = tr_0
+  phi = tr_1
+  r = tr_2
+  td = tr_3
+  pd = tr_4
+  rd = tr_5
   vvd(theta, 3.073185307179586515, 1.0e-12, "eraPv2s", "theta")
   vvd(phi, 0.1229999999999999992, 1.0e-12, "eraPv2s", "phi")
   vvd(r, 0.4559999999999999757, 1.0e-12, "eraPv2s", "r")
@@ -1068,9 +1447,9 @@ test "pvm" {
   pv[1][0] = 0.45
   pv[1][1] = -0.25
   pv[1][2] = 1.1
-  let (r0, r1) = pvm(pv)
-  r = r0
-  s = r1
+  let (tr_0, tr_1) = pvm(pv)
+  r = tr_0
+  s = tr_1
   vvd(r, 2.789265136196270604, 1.0e-12, "eraPvm", "r")
   vvd(s, 1.214495780149111922, 1.0e-12, "eraPvm", "s")
 }
@@ -1125,6 +1504,39 @@ test "pvppv" {
   vvd(apb[1][0], 8.0, 1.0e-12, "eraPvppv", "v1")
   vvd(apb[1][1], 8.0, 1.0e-12, "eraPvppv", "v2")
   vvd(apb[1][2], 4.0, 1.0e-12, "eraPvppv", "v3")
+}
+
+///|
+test "pvstar" {
+  let pv = FixedArray::makei(2, fn(_) { FixedArray::make(3, 0.0) })
+  let mut ra = 0.0
+  let mut dec = 0.0
+  let mut pmr = 0.0
+  let mut pmd = 0.0
+  let mut px = 0.0
+  let mut rv = 0.0
+  let mut j = 0
+  pv[0][0] = 126668.5912743160601
+  pv[0][1] = 2136.792716839935195
+  pv[0][2] = -245251.2339876830091
+  pv[1][0] = -0.4051854035740712739e-2
+  pv[1][1] = -0.6253919754866173866e-2
+  pv[1][2] = 0.1189353719774107189e-1
+  let (tr_0, tr_1, tr_2, tr_3, tr_4, tr_5, tr_6) = pvstar(pv)
+  j = tr_0
+  ra = tr_1
+  dec = tr_2
+  pmr = tr_3
+  pmd = tr_4
+  px = tr_5
+  rv = tr_6
+  vvd(ra, 0.1686756e-1, 1.0e-12, "eraPvstar", "ra")
+  vvd(dec, -1.093989828, 1.0e-12, "eraPvstar", "dec")
+  vvd(pmr, -0.1783235160000472788e-4, 1.0e-16, "eraPvstar", "pmr")
+  vvd(pmd, 0.2336024047000619347e-5, 1.0e-16, "eraPvstar", "pmd")
+  vvd(px, 0.74723, 1.0e-12, "eraPvstar", "px")
+  vvd(rv, -21.60000010107306010, 1.0e-11, "eraPvstar", "rv")
+  viv(j, 0, "eraPvstar", "j")
 }
 
 ///|
@@ -1492,6 +1904,72 @@ test "seps" {
 }
 
 ///|
+test "starpm" {
+  let mut ra1 = 0.0
+  let mut dec1 = 0.0
+  let mut pmr1 = 0.0
+  let mut pmd1 = 0.0
+  let mut px1 = 0.0
+  let mut rv1 = 0.0
+  let mut ra2 = 0.0
+  let mut dec2 = 0.0
+  let mut pmr2 = 0.0
+  let mut pmd2 = 0.0
+  let mut px2 = 0.0
+  let mut rv2 = 0.0
+  let mut j = 0
+  ra1 = 0.01686756
+  dec1 = -1.093989828
+  pmr1 = -1.78323516e-5
+  pmd1 = 2.336024047e-6
+  px1 = 0.74723
+  rv1 = -21.6
+  let (tr_0, tr_1, tr_2, tr_3, tr_4, tr_5, tr_6) = starpm(
+    ra1, dec1, pmr1, pmd1, px1, rv1, 2400000.5, 50083.0, 2400000.5, 53736.0,
+  )
+  j = tr_0
+  ra2 = tr_1
+  dec2 = tr_2
+  pmr2 = tr_3
+  pmd2 = tr_4
+  px2 = tr_5
+  rv2 = tr_6
+  vvd(ra2, 0.01668919069414256149, 1.0e-13, "eraStarpm", "ra")
+  vvd(dec2, -1.093966454217127897, 1.0e-13, "eraStarpm", "dec")
+  vvd(pmr2, -0.1783662682153176524e-4, 1.0e-17, "eraStarpm", "pmr")
+  vvd(pmd2, 0.2338092915983989595e-5, 1.0e-17, "eraStarpm", "pmd")
+  vvd(px2, 0.7473533835317719243, 1.0e-13, "eraStarpm", "px")
+  vvd(rv2, -21.59905170476417175, 1.0e-11, "eraStarpm", "rv")
+  viv(j, 0, "eraStarpm", "j")
+}
+
+///|
+test "starpv" {
+  let mut ra = 0.0
+  let mut dec = 0.0
+  let mut pmr = 0.0
+  let mut pmd = 0.0
+  let mut px = 0.0
+  let mut rv = 0.0
+  let pv = FixedArray::makei(2, fn(_) { FixedArray::make(3, 0.0) })
+  let mut j = 0
+  ra = 0.01686756
+  dec = -1.093989828
+  pmr = -1.78323516e-5
+  pmd = 2.336024047e-6
+  px = 0.74723
+  rv = -21.6
+  j = starpv(ra, dec, pmr, pmd, px, rv, pv)
+  vvd(pv[0][0], 126668.5912743160601, 1.0e-10, "eraStarpv", "11")
+  vvd(pv[0][1], 2136.792716839935195, 1.0e-12, "eraStarpv", "12")
+  vvd(pv[0][2], -245251.2339876830091, 1.0e-10, "eraStarpv", "13")
+  vvd(pv[1][0], -0.4051854008955659551e-2, 1.0e-13, "eraStarpv", "21")
+  vvd(pv[1][1], -0.6253919754414777970e-2, 1.0e-15, "eraStarpv", "22")
+  vvd(pv[1][2], 0.1189353714588109341e-1, 1.0e-13, "eraStarpv", "23")
+  viv(j, 0, "eraStarpv", "j")
+}
+
+///|
 test "sxp" {
   let mut s = 0.0
   let p = FixedArray::make(3, 0.0)
@@ -1532,10 +2010,10 @@ test "taitt" {
   let mut t1 = 0.0
   let mut t2 = 0.0
   let mut j = 0
-  let (r0, r1, r2) = taitt(2453750.5, 0.892482639)
-  j = r0
-  t1 = r1
-  t2 = r2
+  let (tr_0, tr_1, tr_2) = taitt(2453750.5, 0.892482639)
+  j = tr_0
+  t1 = tr_1
+  t2 = tr_2
   vvd(t1, 2453750.5, 1.0e-6, "eraTaitt", "t1")
   vvd(t2, 0.892855139, 1.0e-12, "eraTaitt", "t2")
   viv(j, 0, "eraTaitt", "j")
@@ -1546,10 +2024,10 @@ test "taiut1" {
   let mut u1 = 0.0
   let mut u2 = 0.0
   let mut j = 0
-  let (r0, r1, r2) = taiut1(2453750.5, 0.892482639, -32.6659)
-  j = r0
-  u1 = r1
-  u2 = r2
+  let (tr_0, tr_1, tr_2) = taiut1(2453750.5, 0.892482639, -32.6659)
+  j = tr_0
+  u1 = tr_1
+  u2 = tr_2
   vvd(u1, 2453750.5, 1.0e-6, "eraTaiut1", "u1")
   vvd(u2, 0.8921045614537037037, 1.0e-12, "eraTaiut1", "u2")
   viv(j, 0, "eraTaiut1", "j")
@@ -1560,10 +2038,10 @@ test "taiutc" {
   let mut u1 = 0.0
   let mut u2 = 0.0
   let mut j = 0
-  let (r0, r1, r2) = taiutc(2453750.5, 0.892482639)
-  j = r0
-  u1 = r1
-  u2 = r2
+  let (tr_0, tr_1, tr_2) = taiutc(2453750.5, 0.892482639)
+  j = tr_0
+  u1 = tr_1
+  u2 = tr_2
   vvd(u1, 2453750.5, 1.0e-6, "eraTaiutc", "u1")
   vvd(u2, 0.8921006945555555556, 1.0e-12, "eraTaiutc", "u2")
   viv(j, 0, "eraTaiutc", "j")
@@ -1574,10 +2052,10 @@ test "tcbtdb" {
   let mut b1 = 0.0
   let mut b2 = 0.0
   let mut j = 0
-  let (r0, r1, r2) = tcbtdb(2453750.5, 0.893019599)
-  j = r0
-  b1 = r1
-  b2 = r2
+  let (tr_0, tr_1, tr_2) = tcbtdb(2453750.5, 0.893019599)
+  j = tr_0
+  b1 = tr_1
+  b2 = tr_2
   vvd(b1, 2453750.5, 1.0e-6, "eraTcbtdb", "b1")
   vvd(b2, 0.8928551362746343397, 1.0e-12, "eraTcbtdb", "b2")
   viv(j, 0, "eraTcbtdb", "j")
@@ -1588,10 +2066,10 @@ test "tcgtt" {
   let mut t1 = 0.0
   let mut t2 = 0.0
   let mut j = 0
-  let (r0, r1, r2) = tcgtt(2453750.5, 0.892862531)
-  j = r0
-  t1 = r1
-  t2 = r2
+  let (tr_0, tr_1, tr_2) = tcgtt(2453750.5, 0.892862531)
+  j = tr_0
+  t1 = tr_1
+  t2 = tr_2
   vvd(t1, 2453750.5, 1.0e-6, "eraTcgtt", "t1")
   vvd(t2, 0.8928551387488816828, 1.0e-12, "eraTcgtt", "t2")
   viv(j, 0, "eraTcgtt", "j")
@@ -1602,10 +2080,10 @@ test "tdbtcb" {
   let mut b1 = 0.0
   let mut b2 = 0.0
   let mut j = 0
-  let (r0, r1, r2) = tdbtcb(2453750.5, 0.892855137)
-  j = r0
-  b1 = r1
-  b2 = r2
+  let (tr_0, tr_1, tr_2) = tdbtcb(2453750.5, 0.892855137)
+  j = tr_0
+  b1 = tr_1
+  b2 = tr_2
   vvd(b1, 2453750.5, 1.0e-6, "eraTdbtcb", "b1")
   vvd(b2, 0.8930195997253656716, 1.0e-12, "eraTdbtcb", "b2")
   viv(j, 0, "eraTdbtcb", "j")
@@ -1616,10 +2094,10 @@ test "tdbtt" {
   let mut t1 = 0.0
   let mut t2 = 0.0
   let mut j = 0
-  let (r0, r1, r2) = tdbtt(2453750.5, 0.892855137, -0.000201)
-  j = r0
-  t1 = r1
-  t2 = r2
+  let (tr_0, tr_1, tr_2) = tdbtt(2453750.5, 0.892855137, -0.000201)
+  j = tr_0
+  t1 = tr_1
+  t2 = tr_2
   vvd(t1, 2453750.5, 1.0e-6, "eraTdbtt", "t1")
   vvd(t2, 0.8928551393263888889, 1.0e-12, "eraTdbtt", "t2")
   viv(j, 0, "eraTdbtt", "j")
@@ -1629,9 +2107,9 @@ test "tdbtt" {
 test "tf2a" {
   let mut a = 0.0
   let mut j = 0
-  let (r0, r1) = tf2a('+', 4, 58, 20.2)
-  j = r0
-  a = r1
+  let (tr_0, tr_1) = tf2a('+', 4, 58, 20.2)
+  j = tr_0
+  a = tr_1
   vvd(a, 1.301739278189537429, 1.0e-12, "eraTf2a", "a")
   viv(j, 0, "eraTf2a", "j")
 }
@@ -1640,9 +2118,9 @@ test "tf2a" {
 test "tf2d" {
   let mut d = 0.0
   let mut j = 0
-  let (r0, r1) = tf2d(' ', 23, 55, 10.9)
-  j = r0
-  d = r1
+  let (tr_0, tr_1) = tf2d(' ', 23, 55, 10.9)
+  j = tr_0
+  d = tr_1
   vvd(d, 0.9966539351851851852, 1.0e-12, "eraTf2d", "d")
   viv(j, 0, "eraTf2d", "j")
 }
@@ -1662,12 +2140,12 @@ test "tpors" {
   eta = 0.07
   ra = 1.3
   dec = 1.5
-  let (r0, r1, r2, r3, r4) = tpors(xi, eta, ra, dec)
-  n = r0
-  az1 = r1
-  bz1 = r2
-  az2 = r3
-  bz2 = r4
+  let (tr_0, tr_1, tr_2, tr_3, tr_4) = tpors(xi, eta, ra, dec)
+  n = tr_0
+  az1 = tr_1
+  bz1 = tr_2
+  az2 = tr_3
+  bz2 = tr_4
   vvd(az1, 1.736621577783208748, 1.0e-13, "eraTpors", "az1")
   vvd(bz1, 1.436736561844090323, 1.0e-13, "eraTpors", "bz1")
   vvd(az2, 4.004971075806584490, 1.0e-13, "eraTpors", "az2")
@@ -1712,9 +2190,9 @@ test "tpsts" {
   eta = 0.07
   raz = 2.3
   decz = 1.5
-  let (r0, r1) = tpsts(xi, eta, raz, decz)
-  ra = r0
-  dec = r1
+  let (tr_0, tr_1) = tpsts(xi, eta, raz, decz)
+  ra = tr_0
+  dec = tr_1
   vvd(ra, 0.7596127167359629775, 1.0e-14, "eraTpsts", "ra")
   vvd(dec, 1.540864645109263028, 1.0e-13, "eraTpsts", "dec")
 }
@@ -1751,10 +2229,10 @@ test "tpxes" {
   dec = 1.55
   raz = 2.3
   decz = 1.5
-  let (r0, r1, r2) = tpxes(ra, dec, raz, decz)
-  j = r0
-  xi = r1
-  eta = r2
+  let (tr_0, tr_1, tr_2) = tpxes(ra, dec, raz, decz)
+  j = tr_0
+  xi = tr_1
+  eta = tr_2
   vvd(xi, -0.01753200983236980595, 1.0e-15, "eraTpxes", "xi")
   vvd(eta, 0.05962940005778712891, 1.0e-15, "eraTpxes", "eta")
   viv(j, 0, "eraTpxes", "j")
@@ -1777,10 +2255,10 @@ test "tpxev" {
   decz = 1.5
   s2c(ra, dec, v)
   s2c(raz, decz, vz)
-  let (r0, r1, r2) = tpxev(v, vz)
-  j = r0
-  xi = r1
-  eta = r2
+  let (tr_0, tr_1, tr_2) = tpxev(v, vz)
+  j = tr_0
+  xi = tr_1
+  eta = tr_2
   vvd(xi, -0.01753200983236980595, 1.0e-15, "eraTpxev", "xi")
   vvd(eta, 0.05962940005778712891, 1.0e-15, "eraTpxev", "eta")
   viv(j, 0, "eraTpxev", "j")
@@ -1868,10 +2346,10 @@ test "tttai" {
   let mut a1 = 0.0
   let mut a2 = 0.0
   let mut j = 0
-  let (r0, r1, r2) = tttai(2453750.5, 0.892482639)
-  j = r0
-  a1 = r1
-  a2 = r2
+  let (tr_0, tr_1, tr_2) = tttai(2453750.5, 0.892482639)
+  j = tr_0
+  a1 = tr_1
+  a2 = tr_2
   vvd(a1, 2453750.5, 1.0e-6, "eraTttai", "a1")
   vvd(a2, 0.892110139, 1.0e-12, "eraTttai", "a2")
   viv(j, 0, "eraTttai", "j")
@@ -1882,10 +2360,10 @@ test "tttcg" {
   let mut g1 = 0.0
   let mut g2 = 0.0
   let mut j = 0
-  let (r0, r1, r2) = tttcg(2453750.5, 0.892482639)
-  j = r0
-  g1 = r1
-  g2 = r2
+  let (tr_0, tr_1, tr_2) = tttcg(2453750.5, 0.892482639)
+  j = tr_0
+  g1 = tr_1
+  g2 = tr_2
   vvd(g1, 2453750.5, 1.0e-6, "eraTttcg", "g1")
   vvd(g2, 0.8924900312508587113, 1.0e-12, "eraTttcg", "g2")
   viv(j, 0, "eraTttcg", "j")
@@ -1896,10 +2374,10 @@ test "tttdb" {
   let mut b1 = 0.0
   let mut b2 = 0.0
   let mut j = 0
-  let (r0, r1, r2) = tttdb(2453750.5, 0.892855139, -0.000201)
-  j = r0
-  b1 = r1
-  b2 = r2
+  let (tr_0, tr_1, tr_2) = tttdb(2453750.5, 0.892855139, -0.000201)
+  j = tr_0
+  b1 = tr_1
+  b2 = tr_2
   vvd(b1, 2453750.5, 1.0e-6, "eraTttdb", "b1")
   vvd(b2, 0.8928551366736111111, 1.0e-12, "eraTttdb", "b2")
   viv(j, 0, "eraTttdb", "j")
@@ -1910,10 +2388,10 @@ test "ttut1" {
   let mut u1 = 0.0
   let mut u2 = 0.0
   let mut j = 0
-  let (r0, r1, r2) = ttut1(2453750.5, 0.892855139, 64.8499)
-  j = r0
-  u1 = r1
-  u2 = r2
+  let (tr_0, tr_1, tr_2) = ttut1(2453750.5, 0.892855139, 64.8499)
+  j = tr_0
+  u1 = tr_1
+  u2 = tr_2
   vvd(u1, 2453750.5, 1.0e-6, "eraTtut1", "u1")
   vvd(u2, 0.8921045614537037037, 1.0e-12, "eraTtut1", "u2")
   viv(j, 0, "eraTtut1", "j")
@@ -1924,10 +2402,10 @@ test "ut1tai" {
   let mut a1 = 0.0
   let mut a2 = 0.0
   let mut j = 0
-  let (r0, r1, r2) = ut1tai(2453750.5, 0.892104561, -32.6659)
-  j = r0
-  a1 = r1
-  a2 = r2
+  let (tr_0, tr_1, tr_2) = ut1tai(2453750.5, 0.892104561, -32.6659)
+  j = tr_0
+  a1 = tr_1
+  a2 = tr_2
   vvd(a1, 2453750.5, 1.0e-6, "eraUt1tai", "a1")
   vvd(a2, 0.8924826385462962963, 1.0e-12, "eraUt1tai", "a2")
   viv(j, 0, "eraUt1tai", "j")
@@ -1938,10 +2416,10 @@ test "ut1tt" {
   let mut t1 = 0.0
   let mut t2 = 0.0
   let mut j = 0
-  let (r0, r1, r2) = ut1tt(2453750.5, 0.892104561, 64.8499)
-  j = r0
-  t1 = r1
-  t2 = r2
+  let (tr_0, tr_1, tr_2) = ut1tt(2453750.5, 0.892104561, 64.8499)
+  j = tr_0
+  t1 = tr_1
+  t2 = tr_2
   vvd(t1, 2453750.5, 1.0e-6, "eraUt1tt", "t1")
   vvd(t2, 0.8928551385462962963, 1.0e-12, "eraUt1tt", "t2")
   viv(j, 0, "eraUt1tt", "j")
@@ -1952,10 +2430,10 @@ test "ut1utc" {
   let mut u1 = 0.0
   let mut u2 = 0.0
   let mut j = 0
-  let (r0, r1, r2) = ut1utc(2453750.5, 0.892104561, 0.3341)
-  j = r0
-  u1 = r1
-  u2 = r2
+  let (tr_0, tr_1, tr_2) = ut1utc(2453750.5, 0.892104561, 0.3341)
+  j = tr_0
+  u1 = tr_1
+  u2 = tr_2
   vvd(u1, 2453750.5, 1.0e-6, "eraUt1utc", "u1")
   vvd(u2, 0.8921006941018518519, 1.0e-12, "eraUt1utc", "u2")
   viv(j, 0, "eraUt1utc", "j")
@@ -1966,10 +2444,10 @@ test "utctai" {
   let mut u1 = 0.0
   let mut u2 = 0.0
   let mut j = 0
-  let (r0, r1, r2) = utctai(2453750.5, 0.892100694)
-  j = r0
-  u1 = r1
-  u2 = r2
+  let (tr_0, tr_1, tr_2) = utctai(2453750.5, 0.892100694)
+  j = tr_0
+  u1 = tr_1
+  u2 = tr_2
   vvd(u1, 2453750.5, 1.0e-6, "eraUtctai", "u1")
   vvd(u2, 0.8924826384444444444, 1.0e-12, "eraUtctai", "u2")
   viv(j, 0, "eraUtctai", "j")
@@ -1980,10 +2458,10 @@ test "utcut1" {
   let mut u1 = 0.0
   let mut u2 = 0.0
   let mut j = 0
-  let (r0, r1, r2) = utcut1(2453750.5, 0.892100694, 0.3341)
-  j = r0
-  u1 = r1
-  u2 = r2
+  let (tr_0, tr_1, tr_2) = utcut1(2453750.5, 0.892100694, 0.3341)
+  j = tr_0
+  u1 = tr_1
+  u2 = tr_2
   vvd(u1, 2453750.5, 1.0e-6, "eraUtcut1", "u1")
   vvd(u2, 0.8921045608981481481, 1.0e-12, "eraUtcut1", "u2")
   viv(j, 0, "eraUtcut1", "j")

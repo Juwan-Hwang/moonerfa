@@ -189,7 +189,7 @@ def translate(name):
             elif len(rets) == 1:
                 lines.append(f'{rets[0]} = {call}' if rets[0] != '_' else f'let _ = {call}')
             else:
-                tmp = [f'r{i}' for i in range(len(rets))]
+                tmp = [f'tr_{i}' for i in range(len(rets))]
                 lines.append(f"let ({', '.join(tmp)}) = {call}")
                 for t, r in zip(tmp, rets):
                     if r != '_':
