@@ -434,6 +434,38 @@ test "ecm06" {
 }
 
 ///|
+test "ee00" {
+  let mut epsa = 0.0
+  let mut dpsi = 0.0
+  let mut ee = 0.0
+  epsa = 0.4090789763356509900
+  dpsi = -0.9630909107115582393e-5
+  ee = ee00(2400000.5, 53736.0, epsa, dpsi)
+  vvd(ee, -0.8834193235367965479e-5, 1.0e-18, "eraEe00", "")
+}
+
+///|
+test "ee00a" {
+  let mut ee = 0.0
+  ee = ee00a(2400000.5, 53736.0)
+  vvd(ee, -0.8834192459222588227e-5, 1.0e-18, "eraEe00a", "")
+}
+
+///|
+test "ee00b" {
+  let mut ee = 0.0
+  ee = ee00b(2400000.5, 53736.0)
+  vvd(ee, -0.8835700060003032831e-5, 1.0e-18, "eraEe00b", "")
+}
+
+///|
+test "eect00" {
+  let mut eect = 0.0
+  eect = eect00(2400000.5, 53736.0)
+  vvd(eect, 0.2046085004885125264e-8, 1.0e-20, "eraEect00", "")
+}
+
+///|
 test "eform" {
   let mut j = 0
   let mut a = 0.0
@@ -549,6 +581,13 @@ test "eqec06" {
   db = tr_1
   vvd(dl, 1.342509918994654619, 1.0e-14, "eraEqec06", "dl")
   vvd(db, 0.5926215259704608132, 1.0e-14, "eraEqec06", "db")
+}
+
+///|
+test "eqeq94" {
+  let mut eqeq = 0.0
+  eqeq = eqeq94(2400000.5, 41234.0)
+  vvd(eqeq, 0.5357758254609256894e-4, 1.0e-17, "eraEqeq94", "")
 }
 
 ///|
@@ -999,6 +1038,27 @@ test "gmst82" {
   let mut theta = 0.0
   theta = gmst82(2400000.5, 53736.0)
   vvd(theta, 1.754174981860675096, 1.0e-12, "eraGmst82", "")
+}
+
+///|
+test "gst00a" {
+  let mut theta = 0.0
+  theta = gst00a(2400000.5, 53736.0, 2400000.5, 53736.0)
+  vvd(theta, 1.754166138018281369, 1.0e-12, "eraGst00a", "")
+}
+
+///|
+test "gst00b" {
+  let mut theta = 0.0
+  theta = gst00b(2400000.5, 53736.0)
+  vvd(theta, 1.754166136510680589, 1.0e-12, "eraGst00b", "")
+}
+
+///|
+test "gst94" {
+  let mut theta = 0.0
+  theta = gst94(2400000.5, 53736.0)
+  vvd(theta, 1.754166136020645203, 1.0e-12, "eraGst94", "")
 }
 
 ///|
