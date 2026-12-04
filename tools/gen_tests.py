@@ -205,6 +205,11 @@ def translate(name):
                 lines.append(f'{tgt} = {dbl_expr(e, vars_)}')
             continue
         lines.append(f'// TODO(port): {st}')
+    # Emit `let mut` only for locals that are reassigned later (avoids unused_mut).
+    for k, l in enumerate(lines):
+        mm = re.match(r'let mut (\w+) = ', l)
+        if mm and not any(re.match(re.escape(mm.group(1)) + r' = ', l2) for l2 in lines[k+1:]):
+            lines[k] = 'let ' + l[len('let mut '):]
     out = [f'///|', f'test "{name}" {{']
     out += ['  ' + l for l in lines]
     out.append('}')

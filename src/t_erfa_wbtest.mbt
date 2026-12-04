@@ -92,6 +92,44 @@ test "a2tf" {
 }
 
 ///|
+test "ab" {
+  let pnat = FixedArray::make(3, 0.0)
+  let v = FixedArray::make(3, 0.0)
+  let mut s = 0.0
+  let mut bm1 = 0.0
+  let ppr = FixedArray::make(3, 0.0)
+  pnat[0] = -0.76321968546737951
+  pnat[1] = -0.60869453983060384
+  pnat[2] = -0.21676408580639883
+  v[0] = 2.1044018893653786e-5
+  v[1] = -8.9108923304429319e-5
+  v[2] = -3.8633714797716569e-5
+  s = 0.99980921395708788
+  bm1 = 0.99999999506209258
+  ab(pnat, v, s, bm1, ppr)
+  vvd(ppr[0], -0.7631631094219556269, 1.0e-12, "eraAb", "1")
+  vvd(ppr[1], -0.6087553082505590832, 1.0e-12, "eraAb", "2")
+  vvd(ppr[2], -0.2167926269368471279, 1.0e-12, "eraAb", "3")
+}
+
+///|
+test "ae2hd" {
+  let mut a = 0.0
+  let mut e = 0.0
+  let mut p = 0.0
+  let mut h = 0.0
+  let mut d = 0.0
+  a = 5.5
+  e = 1.1
+  p = 0.7
+  let (r0, r1) = ae2hd(a, e, p)
+  h = r0
+  d = r1
+  vvd(h, 0.5933291115507309663, 1.0e-14, "eraAe2hd", "h")
+  vvd(d, 0.9613934761647817620, 1.0e-14, "eraAe2hd", "d")
+}
+
+///|
 test "af2a" {
   let mut a = 0.0
   let mut j = 0
@@ -274,6 +312,44 @@ test "dtf2d" {
 }
 
 ///|
+test "eform" {
+  let mut j = 0
+  let mut a = 0.0
+  let mut f = 0.0
+  let (r0, r1, r2) = eform(0)
+  j = r0
+  a = r1
+  f = r2
+  viv(j, -1, "eraEform", "j0")
+  let (r0, r1, r2) = eform(WGS84)
+  j = r0
+  a = r1
+  f = r2
+  viv(j, 0, "eraEform", "j1")
+  vvd(a, 6378137.0, 1.0e-10, "eraEform", "a1")
+  vvd(f, 0.3352810664747480720e-2, 1.0e-18, "eraEform", "f1")
+  let (r0, r1, r2) = eform(GRS80)
+  j = r0
+  a = r1
+  f = r2
+  viv(j, 0, "eraEform", "j2")
+  vvd(a, 6378137.0, 1.0e-10, "eraEform", "a2")
+  vvd(f, 0.3352810681182318935e-2, 1.0e-18, "eraEform", "f2")
+  let (r0, r1, r2) = eform(WGS72)
+  j = r0
+  a = r1
+  f = r2
+  viv(j, 0, "eraEform", "j2")
+  vvd(a, 6378135.0, 1.0e-10, "eraEform", "a3")
+  vvd(f, 0.3352779454167504862e-2, 1.0e-18, "eraEform", "f3")
+  let (r0, r1, r2) = eform(4)
+  j = r0
+  a = r1
+  f = r2
+  viv(j, -1, "eraEform", "j3")
+}
+
+///|
 test "epb" {
   let mut epb_ = 0.0
   epb_ = epb(2415019.8135, 30103.18648)
@@ -391,6 +467,133 @@ test "fave03" {
 }
 
 ///|
+test "g2icrs" {
+  let mut dl = 0.0
+  let mut db = 0.0
+  let mut dr = 0.0
+  let mut dd = 0.0
+  dl = 5.5850536063818546461558105
+  db = -0.7853981633974483096156608
+  let (r0, r1) = g2icrs(dl, db)
+  dr = r0
+  dd = r1
+  vvd(dr, 5.9338074302227188048671, 1.0e-14, "eraG2icrs", "R")
+  vvd(dd, -1.1784870613579944551541, 1.0e-14, "eraG2icrs", "D")
+}
+
+///|
+test "gc2gd" {
+  let mut j = 0
+  let xyz : FixedArray[Double] = [2.0e6, 3.0e6, 5.244e6]
+  let mut e = 0.0
+  let mut p = 0.0
+  let mut h = 0.0
+  let (r0, r1, r2, r3) = gc2gd(0, xyz)
+  j = r0
+  e = r1
+  p = r2
+  h = r3
+  viv(j, -1, "eraGc2gd", "j0")
+  let (r0, r1, r2, r3) = gc2gd(WGS84, xyz)
+  j = r0
+  e = r1
+  p = r2
+  h = r3
+  viv(j, 0, "eraGc2gd", "j1")
+  vvd(e, 0.9827937232473290680, 1.0e-14, "eraGc2gd", "e1")
+  vvd(p, 0.97160184819075459, 1.0e-14, "eraGc2gd", "p1")
+  vvd(h, 331.4172461426059892, 1.0e-8, "eraGc2gd", "h1")
+  let (r0, r1, r2, r3) = gc2gd(GRS80, xyz)
+  j = r0
+  e = r1
+  p = r2
+  h = r3
+  viv(j, 0, "eraGc2gd", "j2")
+  vvd(e, 0.9827937232473290680, 1.0e-14, "eraGc2gd", "e2")
+  vvd(p, 0.97160184820607853, 1.0e-14, "eraGc2gd", "p2")
+  vvd(h, 331.41731754844348, 1.0e-8, "eraGc2gd", "h2")
+  let (r0, r1, r2, r3) = gc2gd(WGS72, xyz)
+  j = r0
+  e = r1
+  p = r2
+  h = r3
+  viv(j, 0, "eraGc2gd", "j3")
+  vvd(e, 0.9827937232473290680, 1.0e-14, "eraGc2gd", "e3")
+  vvd(p, 0.9716018181101511937, 1.0e-14, "eraGc2gd", "p3")
+  vvd(h, 333.2770726130318123, 1.0e-8, "eraGc2gd", "h3")
+  let (r0, r1, r2, r3) = gc2gd(4, xyz)
+  j = r0
+  e = r1
+  p = r2
+  h = r3
+  viv(j, -1, "eraGc2gd", "j4")
+}
+
+///|
+test "gc2gde" {
+  let mut j = 0
+  let a = 6378136.0
+  let f = 0.0033528
+  let xyz : FixedArray[Double] = [2.0e6, 3.0e6, 5.244e6]
+  let mut e = 0.0
+  let mut p = 0.0
+  let mut h = 0.0
+  let (r0, r1, r2, r3) = gc2gde(a, f, xyz)
+  j = r0
+  e = r1
+  p = r2
+  h = r3
+  viv(j, 0, "eraGc2gde", "j")
+  vvd(e, 0.9827937232473290680, 1.0e-14, "eraGc2gde", "e")
+  vvd(p, 0.9716018377570411532, 1.0e-14, "eraGc2gde", "p")
+  vvd(h, 332.36862495764397, 1.0e-8, "eraGc2gde", "h")
+}
+
+///|
+test "gd2gc" {
+  let mut j = 0
+  let e = 3.1
+  let p = -0.5
+  let h = 2500.0
+  let xyz = FixedArray::make(3, 0.0)
+  j = gd2gc(0, e, p, h, xyz)
+  viv(j, -1, "eraGd2gc", "j0")
+  j = gd2gc(WGS84, e, p, h, xyz)
+  viv(j, 0, "eraGd2gc", "j1")
+  vvd(xyz[0], -5599000.5577049947, 1.0e-7, "eraGd2gc", "1/1")
+  vvd(xyz[1], 233011.67223479203, 1.0e-7, "eraGd2gc", "2/1")
+  vvd(xyz[2], -3040909.4706983363, 1.0e-7, "eraGd2gc", "3/1")
+  j = gd2gc(GRS80, e, p, h, xyz)
+  viv(j, 0, "eraGd2gc", "j2")
+  vvd(xyz[0], -5599000.5577260984, 1.0e-7, "eraGd2gc", "1/2")
+  vvd(xyz[1], 233011.6722356702949, 1.0e-7, "eraGd2gc", "2/2")
+  vvd(xyz[2], -3040909.4706095476, 1.0e-7, "eraGd2gc", "3/2")
+  j = gd2gc(WGS72, e, p, h, xyz)
+  viv(j, 0, "eraGd2gc", "j3")
+  vvd(xyz[0], -5598998.7626301490, 1.0e-7, "eraGd2gc", "1/3")
+  vvd(xyz[1], 233011.5975297822211, 1.0e-7, "eraGd2gc", "2/3")
+  vvd(xyz[2], -3040908.6861467111, 1.0e-7, "eraGd2gc", "3/3")
+  j = gd2gc(4, e, p, h, xyz)
+  viv(j, -1, "eraGd2gc", "j4")
+}
+
+///|
+test "gd2gce" {
+  let mut j = 0
+  let a = 6378136.0
+  let f = 0.0033528
+  let e = 3.1
+  let p = -0.5
+  let h = 2500.0
+  let xyz = FixedArray::make(3, 0.0)
+  j = gd2gce(a, f, e, p, h, xyz)
+  viv(j, 0, "eraGd2gce", "j")
+  vvd(xyz[0], -5598999.6665116328, 1.0e-7, "eraGd2gce", "1")
+  vvd(xyz[1], 233011.6351463057189, 1.0e-7, "eraGd2gce", "2")
+  vvd(xyz[2], -3040909.0517314132, 1.0e-7, "eraGd2gce", "3")
+}
+
+///|
 test "gmst00" {
   let mut theta = 0.0
   theta = gmst00(2400000.5, 53736.0, 2400000.5, 53736.0)
@@ -409,6 +612,51 @@ test "gmst82" {
   let mut theta = 0.0
   theta = gmst82(2400000.5, 53736.0)
   vvd(theta, 1.754174981860675096, 1.0e-12, "eraGmst82", "")
+}
+
+///|
+test "hd2ae" {
+  let mut h = 0.0
+  let mut d = 0.0
+  let mut p = 0.0
+  let mut a = 0.0
+  let mut e = 0.0
+  h = 1.1
+  d = 1.2
+  p = 0.3
+  let (r0, r1) = hd2ae(h, d, p)
+  a = r0
+  e = r1
+  vvd(a, 5.916889243730066194, 1.0e-13, "eraHd2ae", "a")
+  vvd(e, 0.4472186304990486228, 1.0e-14, "eraHd2ae", "e")
+}
+
+///|
+test "hd2pa" {
+  let mut h = 0.0
+  let mut d = 0.0
+  let mut p = 0.0
+  let mut q = 0.0
+  h = 1.1
+  d = 1.2
+  p = 0.3
+  q = hd2pa(h, d, p)
+  vvd(q, 1.906227428001995580, 1.0e-13, "eraHd2pa", "q")
+}
+
+///|
+test "icrs2g" {
+  let mut dr = 0.0
+  let mut dd = 0.0
+  let mut dl = 0.0
+  let mut db = 0.0
+  dr = 5.9338074302227188048671087
+  dd = -1.1784870613579944551540570
+  let (r0, r1) = icrs2g(dr, dd)
+  dl = r0
+  db = r1
+  vvd(dl, 5.5850536063818546461558, 1.0e-14, "eraIcrs2g", "L")
+  vvd(db, -0.7853981633974483096157, 1.0e-14, "eraIcrs2g", "B")
 }
 
 ///|
@@ -476,6 +724,96 @@ test "jdcalf" {
 }
 
 ///|
+test "ld" {
+  let mut bm = 0.0
+  let p = FixedArray::make(3, 0.0)
+  let q = FixedArray::make(3, 0.0)
+  let e = FixedArray::make(3, 0.0)
+  let mut em = 0.0
+  let mut dlim = 0.0
+  let p1 = FixedArray::make(3, 0.0)
+  bm = 0.00028574
+  p[0] = -0.763276255
+  p[1] = -0.608633767
+  p[2] = -0.216735543
+  q[0] = -0.763276255
+  q[1] = -0.608633767
+  q[2] = -0.216735543
+  e[0] = 0.76700421
+  e[1] = 0.605629598
+  e[2] = 0.211937094
+  em = 8.91276983
+  dlim = 3.0e-10
+  ld(bm, p, q, e, em, dlim, p1)
+  vvd(p1[0], -0.7632762548968159627, 1.0e-12, "eraLd", "1")
+  vvd(p1[1], -0.6086337670823762701, 1.0e-12, "eraLd", "2")
+  vvd(p1[2], -0.2167355431320546947, 1.0e-12, "eraLd", "3")
+}
+
+///|
+test "ldn" {
+  let mut n = 0
+  let b = FixedArray::makei(3, fn(_) { LdBody::new() })
+  let ob = FixedArray::make(3, 0.0)
+  let sc = FixedArray::make(3, 0.0)
+  let sn = FixedArray::make(3, 0.0)
+  n = 3
+  b[0].bm = 0.00028574
+  b[0].dl = 3.0e-10
+  b[0].pv[0][0] = -7.81014427
+  b[0].pv[0][1] = -5.60956681
+  b[0].pv[0][2] = -1.98079819
+  b[0].pv[1][0] = 0.0030723249
+  b[0].pv[1][1] = -0.00406995477
+  b[0].pv[1][2] = -0.00181335842
+  b[1].bm = 0.00095435
+  b[1].dl = 3.0e-9
+  b[1].pv[0][0] = 0.738098796
+  b[1].pv[0][1] = 4.63658692
+  b[1].pv[0][2] = 1.9693136
+  b[1].pv[1][0] = -0.00755816922
+  b[1].pv[1][1] = 0.00126913722
+  b[1].pv[1][2] = 0.000727999001
+  b[2].bm = 1.0
+  b[2].dl = 6.0e-6
+  b[2].pv[0][0] = -0.000712174377
+  b[2].pv[0][1] = -0.00230478303
+  b[2].pv[0][2] = -0.00105865966
+  b[2].pv[1][0] = 6.29235213e-6
+  b[2].pv[1][1] = -3.30888387e-7
+  b[2].pv[1][2] = -2.96486623e-7
+  ob[0] = -0.974170437
+  ob[1] = -0.2115201
+  ob[2] = -0.0917583114
+  sc[0] = -0.763276255
+  sc[1] = -0.608633767
+  sc[2] = -0.216735543
+  ldn(n, b, ob, sc, sn)
+  vvd(sn[0], -0.7632762579693333866, 1.0e-12, "eraLdn", "1")
+  vvd(sn[1], -0.6086337636093002660, 1.0e-12, "eraLdn", "2")
+  vvd(sn[2], -0.2167355420646328159, 1.0e-12, "eraLdn", "3")
+}
+
+///|
+test "ldsun" {
+  let p = FixedArray::make(3, 0.0)
+  let e = FixedArray::make(3, 0.0)
+  let mut em = 0.0
+  let p1 = FixedArray::make(3, 0.0)
+  p[0] = -0.763276255
+  p[1] = -0.608633767
+  p[2] = -0.216735543
+  e[0] = -0.973644023
+  e[1] = -0.20925523
+  e[2] = -0.0907169552
+  em = 0.999809214
+  ldsun(p, e, em, p1)
+  vvd(p1[0], -0.7632762580731413169, 1.0e-12, "eraLdsun", "1")
+  vvd(p1[1], -0.6086337635262647900, 1.0e-12, "eraLdsun", "2")
+  vvd(p1[2], -0.2167355419322321302, 1.0e-12, "eraLdsun", "3")
+}
+
+///|
 test "obl06" {
   vvd(obl06(2400000.5, 54388.0), 0.4090749229387258204, 1.0e-14, "eraObl06", "")
 }
@@ -525,6 +863,36 @@ test "p2s" {
   vvd(theta, -0.4636476090008061162, 1.0e-12, "eraP2s", "theta")
   vvd(phi, 0.2199879773954594463, 1.0e-12, "eraP2s", "phi")
   vvd(r, 114.5643923738960002, 1.0e-9, "eraP2s", "r")
+}
+
+///|
+test "pap" {
+  let a = FixedArray::make(3, 0.0)
+  let b = FixedArray::make(3, 0.0)
+  let mut theta = 0.0
+  a[0] = 1.0
+  a[1] = 0.1
+  a[2] = 0.2
+  b[0] = -3.0
+  b[1] = 1.0e-3
+  b[2] = 0.2
+  theta = pap(a, b)
+  vvd(theta, 0.3671514267841113674, 1.0e-12, "eraPap", "")
+}
+
+///|
+test "pas" {
+  let mut al = 0.0
+  let mut ap = 0.0
+  let mut bl = 0.0
+  let mut bp = 0.0
+  let mut theta = 0.0
+  al = 1.0
+  ap = 0.1
+  bl = 0.2
+  bp = -1.0
+  theta = pas(al, ap, bl, bp)
+  vvd(theta, -2.724544922932270424, 1.0e-12, "eraPas", "")
 }
 
 ///|
@@ -1277,6 +1645,145 @@ test "tf2d" {
   d = r1
   vvd(d, 0.9966539351851851852, 1.0e-12, "eraTf2d", "d")
   viv(j, 0, "eraTf2d", "j")
+}
+
+///|
+test "tpors" {
+  let mut xi = 0.0
+  let mut eta = 0.0
+  let mut ra = 0.0
+  let mut dec = 0.0
+  let mut az1 = 0.0
+  let mut bz1 = 0.0
+  let mut az2 = 0.0
+  let mut bz2 = 0.0
+  let mut n = 0
+  xi = -0.03
+  eta = 0.07
+  ra = 1.3
+  dec = 1.5
+  let (r0, r1, r2, r3, r4) = tpors(xi, eta, ra, dec)
+  n = r0
+  az1 = r1
+  bz1 = r2
+  az2 = r3
+  bz2 = r4
+  vvd(az1, 1.736621577783208748, 1.0e-13, "eraTpors", "az1")
+  vvd(bz1, 1.436736561844090323, 1.0e-13, "eraTpors", "bz1")
+  vvd(az2, 4.004971075806584490, 1.0e-13, "eraTpors", "az2")
+  vvd(bz2, 1.565084088476417917, 1.0e-13, "eraTpors", "bz2")
+  viv(n, 2, "eraTpors", "n")
+}
+
+///|
+test "tporv" {
+  let mut xi = 0.0
+  let mut eta = 0.0
+  let mut ra = 0.0
+  let mut dec = 0.0
+  let v = FixedArray::make(3, 0.0)
+  let vz1 = FixedArray::make(3, 0.0)
+  let vz2 = FixedArray::make(3, 0.0)
+  let mut n = 0
+  xi = -0.03
+  eta = 0.07
+  ra = 1.3
+  dec = 1.5
+  s2c(ra, dec, v)
+  n = tporv(xi, eta, v, vz1, vz2)
+  vvd(vz1[0], -0.02206252822366888610, 1.0e-15, "eraTporv", "x1")
+  vvd(vz1[1], 0.1318251060359645016, 1.0e-14, "eraTporv", "y1")
+  vvd(vz1[2], 0.9910274397144543895, 1.0e-14, "eraTporv", "z1")
+  vvd(vz2[0], -0.003712211763801968173, 1.0e-16, "eraTporv", "x2")
+  vvd(vz2[1], -0.004341519956299836813, 1.0e-16, "eraTporv", "y2")
+  vvd(vz2[2], 0.9999836852110587012, 1.0e-14, "eraTporv", "z2")
+  viv(n, 2, "eraTporv", "n")
+}
+
+///|
+test "tpsts" {
+  let mut xi = 0.0
+  let mut eta = 0.0
+  let mut raz = 0.0
+  let mut decz = 0.0
+  let mut ra = 0.0
+  let mut dec = 0.0
+  xi = -0.03
+  eta = 0.07
+  raz = 2.3
+  decz = 1.5
+  let (r0, r1) = tpsts(xi, eta, raz, decz)
+  ra = r0
+  dec = r1
+  vvd(ra, 0.7596127167359629775, 1.0e-14, "eraTpsts", "ra")
+  vvd(dec, 1.540864645109263028, 1.0e-13, "eraTpsts", "dec")
+}
+
+///|
+test "tpstv" {
+  let mut xi = 0.0
+  let mut eta = 0.0
+  let mut raz = 0.0
+  let mut decz = 0.0
+  let vz = FixedArray::make(3, 0.0)
+  let v = FixedArray::make(3, 0.0)
+  xi = -0.03
+  eta = 0.07
+  raz = 2.3
+  decz = 1.5
+  s2c(raz, decz, vz)
+  tpstv(xi, eta, vz, v)
+  vvd(v[0], 0.02170030454907376677, 1.0e-15, "eraTpstv", "x")
+  vvd(v[1], 0.02060909590535367447, 1.0e-15, "eraTpstv", "y")
+  vvd(v[2], 0.9995520806583523804, 1.0e-14, "eraTpstv", "z")
+}
+
+///|
+test "tpxes" {
+  let mut ra = 0.0
+  let mut dec = 0.0
+  let mut raz = 0.0
+  let mut decz = 0.0
+  let mut xi = 0.0
+  let mut eta = 0.0
+  let mut j = 0
+  ra = 1.3
+  dec = 1.55
+  raz = 2.3
+  decz = 1.5
+  let (r0, r1, r2) = tpxes(ra, dec, raz, decz)
+  j = r0
+  xi = r1
+  eta = r2
+  vvd(xi, -0.01753200983236980595, 1.0e-15, "eraTpxes", "xi")
+  vvd(eta, 0.05962940005778712891, 1.0e-15, "eraTpxes", "eta")
+  viv(j, 0, "eraTpxes", "j")
+}
+
+///|
+test "tpxev" {
+  let mut ra = 0.0
+  let mut dec = 0.0
+  let mut raz = 0.0
+  let mut decz = 0.0
+  let v = FixedArray::make(3, 0.0)
+  let vz = FixedArray::make(3, 0.0)
+  let mut xi = 0.0
+  let mut eta = 0.0
+  let mut j = 0
+  ra = 1.3
+  dec = 1.55
+  raz = 2.3
+  decz = 1.5
+  s2c(ra, dec, v)
+  s2c(raz, decz, vz)
+  let (r0, r1, r2) = tpxev(v, vz)
+  j = r0
+  xi = r1
+  eta = r2
+  vvd(xi, -0.01753200983236980595, 1.0e-15, "eraTpxev", "xi")
+  vvd(eta, 0.05962940005778712891, 1.0e-15, "eraTpxev", "eta")
+  viv(j, 0, "eraTpxev", "j")
 }
 
 ///|
