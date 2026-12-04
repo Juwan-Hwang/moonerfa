@@ -85,8 +85,8 @@ function draw(sky) {
 
   ctx.save();
   ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.clip();
-  ctx.font = "24px system-ui, sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
   let nStars = 0;
+  const labels = []; // { text, x, y, r, font, color, prio }
   for (const o of sky.objects) {
     if (o.kind !== "star" || o.alt <= 0) continue;
     nStars++;
@@ -94,9 +94,8 @@ function draw(sky) {
     const r = Math.max(1.2, 1.6 * (5.2 - o.mag));
     ctx.fillStyle = "#f4f6ff";
     ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill();
-    if (o.name) { ctx.fillStyle = "#aab6d3"; ctx.fillText(o.name, x + r + 4, y); }
+    if (o.name) labels.push({ text: o.name, x, y, r, font: "24px system-ui, sans-serif", color: "#aab6d3", prio: 10 + o.mag });
   }
-  ctx.font = "bold 26px system-ui, sans-serif";
   for (const o of sky.objects) {
     if (o.kind === "star" || o.alt <= 0) continue;
     const [x, y] = project(o.az, o.alt, cx, cy, R);
@@ -106,10 +105,45 @@ function draw(sky) {
     else { r = Math.max(4, 8 - o.mag); color = PLANET_COLORS[o.id] || "#fff"; }
     ctx.fillStyle = color;
     ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill();
-    ctx.fillText(o.name, x + r + 6, y - r);
+    labels.push({ text: o.name, x, y, r, font: "bold 26px system-ui, sans-serif", color, prio: o.mag });
   }
   ctx.restore();
+  placeLabels(labels, cx, cy, R);
   return nStars;
+}
+
+// Greedy label placement: Sun, Moon and planets first, then stars by
+// brightness. Each label tries eight spots around its dot and takes the first
+// that stays inside the dome and overlaps no placed label or dot; a planet
+// always gets the least bad spot, a star label is dropped if none is free.
+function placeLabels(labels, cx, cy, R) {
+  labels.sort((a, b) => a.prio - b.prio);
+  const boxes = labels.map((l) => ({ x0: l.x - l.r, y0: l.y - l.r, x1: l.x + l.r, y1: l.y + l.r }));
+  const overlap = (a, b) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) *
+    Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
+  const inside = (b) => [[b.x0, b.y0], [b.x1, b.y0], [b.x0, b.y1], [b.x1, b.y1]]
+    .every(([x, y]) => (x - cx) ** 2 + (y - cy) ** 2 <= R * R);
+  ctx.textBaseline = "middle"; ctx.textAlign = "left";
+  for (const l of labels) {
+    ctx.font = l.font;
+    const w = ctx.measureText(l.text).width, h = parseInt(l.font.match(/(\d+)px/)[1], 10);
+    const g = l.r + 5;
+    const spots = [[g, 0], [-g - w, 0], [g * 0.7, -g - h / 2], [g * 0.7, g + h / 2],
+      [-g * 0.7 - w, -g - h / 2], [-g * 0.7 - w, g + h / 2], [-w / 2, -g - h / 2], [-w / 2, g + h / 2]];
+    let best = null, bestCost = Infinity;
+    for (const [dx, dy] of spots) {
+      const b = { x0: l.x + dx, y0: l.y + dy - h / 2, x1: l.x + dx + w, y1: l.y + dy + h / 2 };
+      let cost = inside(b) ? 0 : 1e9;
+      for (const o of boxes) cost += overlap(b, o);
+      if (cost < bestCost) { best = b; bestCost = cost; }
+      if (cost === 0) break;
+    }
+    const isBody = l.prio < 10;
+    if (bestCost > 0 && !isBody) continue;
+    boxes.push(best);
+    ctx.fillStyle = l.color;
+    ctx.fillText(l.text, best.x0, (best.y0 + best.y1) / 2);
+  }
 }
 
 function fmtDeg(x, pos, neg) { return `${Math.abs(x).toFixed(2)}°${x >= 0 ? pos : neg}`; }
@@ -120,7 +154,11 @@ function update() {
   const sky = compute();
   if (sky.status < 0) { $("info").textContent = "Date not supported."; return; }
   const n = draw(sky);
-  const up = sky.objects.filter((o) => o.kind !== "star" && o.alt > 0).map((o) => o.name);
+  const bodies = sky.objects.filter((o) => o.kind !== "star");
+  const up = bodies.filter((o) => o.alt > 0).map((o) => o.name);
+  $("bodies").innerHTML = "<tr><th>Body</th><th>Azimuth</th><th>Altitude</th></tr>" +
+    bodies.map((o) => `<tr class="${o.alt > 0 ? "up" : "down"}"><td>${o.name}</td>` +
+      `<td>${o.az.toFixed(2)}°</td><td>${o.alt >= 0 ? "+" : "−"}${Math.abs(o.alt).toFixed(2)}°</td></tr>`).join("");
   $("info").textContent = `${sky.utc} UTC · ${fmtDeg(sky.lon, "E", "W")} ${fmtDeg(sky.lat, "N", "S")} · ` +
     `${n} stars up · ${up.length ? up.join(", ") : "no Sun, Moon or planets"} above the horizon` +
     (sky.status > 0 ? " · (date outside 1900–2100: ephemerides degraded)" : "");

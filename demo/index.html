@@ -18,6 +18,11 @@
   canvas { display: block; width: 100%; height: auto; }
   #info { margin: 6px 0; font-variant-numeric: tabular-nums; }
   .note { color: #7c879c; font-size: 12px; }
+  table { border-collapse: collapse; margin: 10px 0; font-variant-numeric: tabular-nums; }
+  th, td { padding: 2px 14px 2px 0; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: #8d98b0; font-weight: 500; }
+  tr.down td { color: #5d6780; }
 </style>
 </head>
 <body>
@@ -33,11 +38,13 @@
   </form>
   <div id="info"></div>
   <canvas id="sky" width="1440" height="1440"></canvas>
+  <table id="bodies" aria-label="Sun, Moon and planets"></table>
   <p class="note">Computed in MoonBit (moonerfa) compiled to JavaScript: Sun, Moon and planets
   from ERFA's epv00 / plan94 / moon98, stars from the Bright Star Catalogue (V ≤ 4.5) via
   apco13 / atciq / atioq. No refraction, UT1 = UTC; accurate to about an arcminute.
   Stereographic view of the sky above the horizon, north up and east left, like a planisphere
-  held overhead.</p>
+  held overhead. The table gives azimuth (from north through east) and geometric altitude;
+  greyed rows are below the horizon.</p>
 </main>
 <script type="module" src="main.js"></script>
 </body>

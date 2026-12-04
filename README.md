@@ -154,6 +154,8 @@ let (_, iy, im, id, fd) = @moonerfa.jd2cal(2400000.5, 50123.9999)
 | `tools/` | generators: tests from `t_erfa_c.c`, pyerfa/Astropy references, tables, headers, `PORTING.md` |
 | `upstream/` | upstream notices, license and parsed signatures |
 
+Design notes, verification layers and known differences (in Chinese): [docs/DESIGN.md](docs/DESIGN.md).
+
 ## Verification
 
 ```

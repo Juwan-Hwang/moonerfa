@@ -52,8 +52,9 @@ retained below, verbatim, together with the files they come from.
 
 7. The high-level package src/astro follows definitions and algorithms of
    Astropy (astropy.time scale chains, day_frac/two_sum normalisation and the
-   TDB-TT approximation; astropy.coordinates ICRS->FK5 B-matrix and Galactic
-   pole/origin constants). No Astropy code is copied; its test reference
+   TDB-TT approximation; astropy.coordinates ICRS->FK5 B-matrix, Galactic
+   pole/origin constants, and FK5 precession between equinoxes through
+   eraBp06). No Astropy code is copied; its test reference
    values in src/astro/astropy_ref_wbtest.mbt are computed with Astropy.
    Astropy is Copyright (c) 2011-2024, Astropy Developers, BSD 3-Clause
    License.
