@@ -162,48 +162,6 @@ let moon98_tb_coefb : FixedArray[Double] = [
 // ---- END GENERATED TABLES ----
 
 ///|
-/// Private copy of the IAU 2006 Fukushima-Williams angles (eraPfw06 logic),
-/// returning (gamb, phib, psib, epsa).  Used by moon98 until pfw06 is ported.
-fn moon98_pfw06(
-  date1 : Double,
-  date2 : Double,
-) -> (Double, Double, Double, Double) {
-  let t = (date1 - DJ00 + date2) / DJC
-  let gamb = (
-      -0.052928 +
-      (
-        10.556378 +
-        (0.4932044 + (-0.00031238 + (-0.000002788 + 0.0000000260 * t) * t) * t) *
-        t
-      ) *
-      t
-    ) *
-    DAS2R
-  let phib = (
-      84381.412819 +
-      (
-        -46.811016 +
-        (0.0511268 + (0.00053289 + (-0.000000440 + -0.0000000176 * t) * t) * t) *
-        t
-      ) *
-      t
-    ) *
-    DAS2R
-  let psib = (
-      -0.041775 +
-      (
-        5038.481484 +
-        (1.5584175 + (-0.00018522 + (-0.000026452 + -0.0000000148 * t) * t) * t) *
-        t
-      ) *
-      t
-    ) *
-    DAS2R
-  let epsa = obl06(date1, date2)
-  (gamb, phib, psib, epsa)
-}
-
-///|
 /// Approximate geocentric position and velocity of the Moon. (eraMoon98)
 pub fn moon98(
   date1 : Double,
@@ -394,7 +352,7 @@ pub fn moon98(
   s2pv(el, b, r, del, db, dr, pv)
 
   // IAU 2006 Fukushima-Williams bias+precession angles.
-  let (gamb, phib, psib, _epsa) = moon98_pfw06(date1, date2)
+  let (gamb, phib, psib, _epsa) = pfw06(date1, date2)
 
   // Mean ecliptic coordinates to GCRS rotation matrix.
   let rm = new_r()

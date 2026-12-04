@@ -151,6 +151,90 @@ test "anpm" {
 }
 
 ///|
+test "bi00" {
+  let mut dpsibi = 0.0
+  let mut depsbi = 0.0
+  let mut dra = 0.0
+  let (tr_0, tr_1, tr_2) = bi00()
+  dpsibi = tr_0
+  depsbi = tr_1
+  dra = tr_2
+  vvd(dpsibi, -0.2025309152835086613e-6, 1.0e-12, "eraBi00", "dpsibi")
+  vvd(depsbi, -0.3306041454222147847e-7, 1.0e-12, "eraBi00", "depsbi")
+  vvd(dra, -0.7078279744199225506e-7, 1.0e-12, "eraBi00", "dra")
+}
+
+///|
+test "bp00" {
+  let rb = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let rp = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let rbp = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  bp00(2400000.5, 50123.9999, rb, rp, rbp)
+  vvd(rb[0][0], 0.9999999999999942498, 1.0e-12, "eraBp00", "rb11")
+  vvd(rb[0][1], -0.7078279744199196626e-7, 1.0e-16, "eraBp00", "rb12")
+  vvd(rb[0][2], 0.8056217146976134152e-7, 1.0e-16, "eraBp00", "rb13")
+  vvd(rb[1][0], 0.7078279477857337206e-7, 1.0e-16, "eraBp00", "rb21")
+  vvd(rb[1][1], 0.9999999999999969484, 1.0e-12, "eraBp00", "rb22")
+  vvd(rb[1][2], 0.3306041454222136517e-7, 1.0e-16, "eraBp00", "rb23")
+  vvd(rb[2][0], -0.8056217380986972157e-7, 1.0e-16, "eraBp00", "rb31")
+  vvd(rb[2][1], -0.3306040883980552500e-7, 1.0e-16, "eraBp00", "rb32")
+  vvd(rb[2][2], 0.9999999999999962084, 1.0e-12, "eraBp00", "rb33")
+  vvd(rp[0][0], 0.9999995504864048241, 1.0e-12, "eraBp00", "rp11")
+  vvd(rp[0][1], 0.8696113836207084411e-3, 1.0e-14, "eraBp00", "rp12")
+  vvd(rp[0][2], 0.3778928813389333402e-3, 1.0e-14, "eraBp00", "rp13")
+  vvd(rp[1][0], -0.8696113818227265968e-3, 1.0e-14, "eraBp00", "rp21")
+  vvd(rp[1][1], 0.9999996218879365258, 1.0e-12, "eraBp00", "rp22")
+  vvd(rp[1][2], -0.1690679263009242066e-6, 1.0e-14, "eraBp00", "rp23")
+  vvd(rp[2][0], -0.3778928854764695214e-3, 1.0e-14, "eraBp00", "rp31")
+  vvd(rp[2][1], -0.1595521004195286491e-6, 1.0e-14, "eraBp00", "rp32")
+  vvd(rp[2][2], 0.9999999285984682756, 1.0e-12, "eraBp00", "rp33")
+  vvd(rbp[0][0], 0.9999995505175087260, 1.0e-12, "eraBp00", "rbp11")
+  vvd(rbp[0][1], 0.8695405883617884705e-3, 1.0e-14, "eraBp00", "rbp12")
+  vvd(rbp[0][2], 0.3779734722239007105e-3, 1.0e-14, "eraBp00", "rbp13")
+  vvd(rbp[1][0], -0.8695405990410863719e-3, 1.0e-14, "eraBp00", "rbp21")
+  vvd(rbp[1][1], 0.9999996219494925900, 1.0e-12, "eraBp00", "rbp22")
+  vvd(rbp[1][2], -0.1360775820404982209e-6, 1.0e-14, "eraBp00", "rbp23")
+  vvd(rbp[2][0], -0.3779734476558184991e-3, 1.0e-14, "eraBp00", "rbp31")
+  vvd(rbp[2][1], -0.1925857585832024058e-6, 1.0e-14, "eraBp00", "rbp32")
+  vvd(rbp[2][2], 0.9999999285680153377, 1.0e-12, "eraBp00", "rbp33")
+}
+
+///|
+test "bp06" {
+  let rb = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let rp = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let rbp = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  bp06(2400000.5, 50123.9999, rb, rp, rbp)
+  vvd(rb[0][0], 0.9999999999999942497, 1.0e-12, "eraBp06", "rb11")
+  vvd(rb[0][1], -0.7078368960971557145e-7, 1.0e-14, "eraBp06", "rb12")
+  vvd(rb[0][2], 0.8056213977613185606e-7, 1.0e-14, "eraBp06", "rb13")
+  vvd(rb[1][0], 0.7078368694637674333e-7, 1.0e-14, "eraBp06", "rb21")
+  vvd(rb[1][1], 0.9999999999999969484, 1.0e-12, "eraBp06", "rb22")
+  vvd(rb[1][2], 0.3305943742989134124e-7, 1.0e-14, "eraBp06", "rb23")
+  vvd(rb[2][0], -0.8056214211620056792e-7, 1.0e-14, "eraBp06", "rb31")
+  vvd(rb[2][1], -0.3305943172740586950e-7, 1.0e-14, "eraBp06", "rb32")
+  vvd(rb[2][2], 0.9999999999999962084, 1.0e-12, "eraBp06", "rb33")
+  vvd(rp[0][0], 0.9999995504864960278, 1.0e-12, "eraBp06", "rp11")
+  vvd(rp[0][1], 0.8696112578855404832e-3, 1.0e-14, "eraBp06", "rp12")
+  vvd(rp[0][2], 0.3778929293341390127e-3, 1.0e-14, "eraBp06", "rp13")
+  vvd(rp[1][0], -0.8696112560510186244e-3, 1.0e-14, "eraBp06", "rp21")
+  vvd(rp[1][1], 0.9999996218880458820, 1.0e-12, "eraBp06", "rp22")
+  vvd(rp[1][2], -0.1691646168941896285e-6, 1.0e-14, "eraBp06", "rp23")
+  vvd(rp[2][0], -0.3778929335557603418e-3, 1.0e-14, "eraBp06", "rp31")
+  vvd(rp[2][1], -0.1594554040786495076e-6, 1.0e-14, "eraBp06", "rp32")
+  vvd(rp[2][2], 0.9999999285984501222, 1.0e-12, "eraBp06", "rp33")
+  vvd(rbp[0][0], 0.9999995505176007047, 1.0e-12, "eraBp06", "rbp11")
+  vvd(rbp[0][1], 0.8695404617348208406e-3, 1.0e-14, "eraBp06", "rbp12")
+  vvd(rbp[0][2], 0.3779735201865589104e-3, 1.0e-14, "eraBp06", "rbp13")
+  vvd(rbp[1][0], -0.8695404723772031414e-3, 1.0e-14, "eraBp06", "rbp21")
+  vvd(rbp[1][1], 0.9999996219496027161, 1.0e-12, "eraBp06", "rbp22")
+  vvd(rbp[1][2], -0.1361752497080270143e-6, 1.0e-14, "eraBp06", "rbp23")
+  vvd(rbp[2][0], -0.3779734957034089490e-3, 1.0e-14, "eraBp06", "rbp31")
+  vvd(rbp[2][1], -0.1924880847894457113e-6, 1.0e-14, "eraBp06", "rbp32")
+  vvd(rbp[2][2], 0.9999999285679971958, 1.0e-12, "eraBp06", "rbp33")
+}
+
+///|
 test "c2s" {
   let p = FixedArray::make(3, 0.0)
   let mut theta = 0.0
@@ -312,6 +396,44 @@ test "dtf2d" {
 }
 
 ///|
+test "eceq06" {
+  let mut date1 = 0.0
+  let mut date2 = 0.0
+  let mut dl = 0.0
+  let mut db = 0.0
+  let mut dr = 0.0
+  let mut dd = 0.0
+  date1 = 2456165.5
+  date2 = 0.401182685
+  dl = 5.1
+  db = -0.9
+  let (tr_0, tr_1) = eceq06(date1, date2, dl, db)
+  dr = tr_0
+  dd = tr_1
+  vvd(dr, 5.533459733613627767, 1.0e-14, "eraEceq06", "dr")
+  vvd(dd, -1.246542932554480576, 1.0e-14, "eraEceq06", "dd")
+}
+
+///|
+test "ecm06" {
+  let mut date1 = 0.0
+  let mut date2 = 0.0
+  let rm = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  date1 = 2456165.5
+  date2 = 0.401182685
+  ecm06(date1, date2, rm)
+  vvd(rm[0][0], 0.9999952427708701137, 1.0e-14, "eraEcm06", "rm11")
+  vvd(rm[0][1], -0.2829062057663042347e-2, 1.0e-14, "eraEcm06", "rm12")
+  vvd(rm[0][2], -0.1229163741100017629e-2, 1.0e-14, "eraEcm06", "rm13")
+  vvd(rm[1][0], 0.3084546876908653562e-2, 1.0e-14, "eraEcm06", "rm21")
+  vvd(rm[1][1], 0.9174891871550392514, 1.0e-14, "eraEcm06", "rm22")
+  vvd(rm[1][2], 0.3977487611849338124, 1.0e-14, "eraEcm06", "rm23")
+  vvd(rm[2][0], 0.2488512951527405928e-5, 1.0e-14, "eraEcm06", "rm31")
+  vvd(rm[2][1], -0.3977506604161195467, 1.0e-14, "eraEcm06", "rm32")
+  vvd(rm[2][2], 0.9174935488232863071, 1.0e-14, "eraEcm06", "rm33")
+}
+
+///|
 test "eform" {
   let mut j = 0
   let mut a = 0.0
@@ -408,6 +530,25 @@ test "epv00" {
   vvd(pvb[1][1], -0.1246525461732861538e-1, 1.0e-15, "eraEpv00", "vb(y)")
   vvd(pvb[1][2], -0.5404773180966231279e-2, 1.0e-15, "eraEpv00", "vb(z)")
   viv(j, 0, "eraEpv00", "j")
+}
+
+///|
+test "eqec06" {
+  let mut date1 = 0.0
+  let mut date2 = 0.0
+  let mut dr = 0.0
+  let mut dd = 0.0
+  let mut dl = 0.0
+  let mut db = 0.0
+  date1 = 1234.5
+  date2 = 2440000.5
+  dr = 1.234
+  dd = 0.987
+  let (tr_0, tr_1) = eqec06(date1, date2, dr, dd)
+  dl = tr_0
+  db = tr_1
+  vvd(dl, 1.342509918994654619, 1.0e-14, "eraEqec06", "dl")
+  vvd(db, 0.5926215259704608132, 1.0e-14, "eraEqec06", "db")
 }
 
 ///|
@@ -668,6 +809,48 @@ test "fk5hz" {
   dh = tr_1
   vvd(rh, 1.767794191464423978, 1.0e-12, "eraFk5hz", "ra")
   vvd(dh, -0.2917516001679884419, 1.0e-12, "eraFk5hz", "dec")
+}
+
+///|
+test "fw2m" {
+  let mut gamb = 0.0
+  let mut phib = 0.0
+  let mut psi = 0.0
+  let mut eps = 0.0
+  let r = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  gamb = -0.2243387670997992368e-5
+  phib = 0.4091014602391312982
+  psi = -0.9501954178013015092e-3
+  eps = 0.4091014316587367472
+  fw2m(gamb, phib, psi, eps, r)
+  vvd(r[0][0], 0.9999995505176007047, 1.0e-12, "eraFw2m", "11")
+  vvd(r[0][1], 0.8695404617348192957e-3, 1.0e-12, "eraFw2m", "12")
+  vvd(r[0][2], 0.3779735201865582571e-3, 1.0e-12, "eraFw2m", "13")
+  vvd(r[1][0], -0.8695404723772016038e-3, 1.0e-12, "eraFw2m", "21")
+  vvd(r[1][1], 0.9999996219496027161, 1.0e-12, "eraFw2m", "22")
+  vvd(r[1][2], -0.1361752496887100026e-6, 1.0e-12, "eraFw2m", "23")
+  vvd(r[2][0], -0.3779734957034082790e-3, 1.0e-12, "eraFw2m", "31")
+  vvd(r[2][1], -0.1924880848087615651e-6, 1.0e-12, "eraFw2m", "32")
+  vvd(r[2][2], 0.9999999285679971958, 1.0e-12, "eraFw2m", "33")
+}
+
+///|
+test "fw2xy" {
+  let mut gamb = 0.0
+  let mut phib = 0.0
+  let mut psi = 0.0
+  let mut eps = 0.0
+  let mut x = 0.0
+  let mut y = 0.0
+  gamb = -0.2243387670997992368e-5
+  phib = 0.4091014602391312982
+  psi = -0.9501954178013015092e-3
+  eps = 0.4091014316587367472
+  let (tr_0, tr_1) = fw2xy(gamb, phib, psi, eps)
+  x = tr_0
+  y = tr_1
+  vvd(x, -0.3779734957034082790e-3, 1.0e-14, "eraFw2xy", "x")
+  vvd(y, -0.1924880848087615651e-6, 1.0e-14, "eraFw2xy", "y")
 }
 
 ///|
@@ -1074,6 +1257,113 @@ test "ldsun" {
 }
 
 ///|
+test "lteceq" {
+  let mut epj_ = 0.0
+  let mut dl = 0.0
+  let mut db = 0.0
+  let mut dr = 0.0
+  let mut dd = 0.0
+  epj_ = 2500.0
+  dl = 1.5
+  db = 0.6
+  let (tr_0, tr_1) = lteceq(epj_, dl, db)
+  dr = tr_0
+  dd = tr_1
+  vvd(dr, 1.275156021861921167, 1.0e-14, "eraLteceq", "dr")
+  vvd(dd, 0.9966573543519204791, 1.0e-14, "eraLteceq", "dd")
+}
+
+///|
+test "ltecm" {
+  let mut epj_ = 0.0
+  let rm = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  epj_ = -3000.0
+  ltecm(epj_, rm)
+  vvd(rm[0][0], 0.3564105644859788825, 1.0e-14, "eraLtecm", "rm11")
+  vvd(rm[0][1], 0.8530575738617682284, 1.0e-14, "eraLtecm", "rm12")
+  vvd(rm[0][2], 0.3811355207795060435, 1.0e-14, "eraLtecm", "rm13")
+  vvd(rm[1][0], -0.9343283469640709942, 1.0e-14, "eraLtecm", "rm21")
+  vvd(rm[1][1], 0.3247830597681745976, 1.0e-14, "eraLtecm", "rm22")
+  vvd(rm[1][2], 0.1467872751535940865, 1.0e-14, "eraLtecm", "rm23")
+  vvd(rm[2][0], 0.1431636191201167793e-2, 1.0e-14, "eraLtecm", "rm31")
+  vvd(rm[2][1], -0.4084222566960599342, 1.0e-14, "eraLtecm", "rm32")
+  vvd(rm[2][2], 0.9127919865189030899, 1.0e-14, "eraLtecm", "rm33")
+}
+
+///|
+test "lteqec" {
+  let mut epj_ = 0.0
+  let mut dr = 0.0
+  let mut dd = 0.0
+  let mut dl = 0.0
+  let mut db = 0.0
+  epj_ = -1500.0
+  dr = 1.234
+  dd = 0.987
+  let (tr_0, tr_1) = lteqec(epj_, dr, dd)
+  dl = tr_0
+  db = tr_1
+  vvd(dl, 0.5039483649047114859, 1.0e-14, "eraLteqec", "dl")
+  vvd(db, 0.5848534459726224882, 1.0e-14, "eraLteqec", "db")
+}
+
+///|
+test "ltp" {
+  let mut epj_ = 0.0
+  let rp = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  epj_ = 1666.666
+  ltp(epj_, rp)
+  vvd(rp[0][0], 0.9967044141159213819, 1.0e-14, "eraLtp", "rp11")
+  vvd(rp[0][1], 0.7437801893193210840e-1, 1.0e-14, "eraLtp", "rp12")
+  vvd(rp[0][2], 0.3237624409345603401e-1, 1.0e-14, "eraLtp", "rp13")
+  vvd(rp[1][0], -0.7437802731819618167e-1, 1.0e-14, "eraLtp", "rp21")
+  vvd(rp[1][1], 0.9972293894454533070, 1.0e-14, "eraLtp", "rp22")
+  vvd(rp[1][2], -0.1205768842723593346e-2, 1.0e-14, "eraLtp", "rp23")
+  vvd(rp[2][0], -0.3237622482766575399e-1, 1.0e-14, "eraLtp", "rp31")
+  vvd(rp[2][1], -0.1206286039697609008e-2, 1.0e-14, "eraLtp", "rp32")
+  vvd(rp[2][2], 0.9994750246704010914, 1.0e-14, "eraLtp", "rp33")
+}
+
+///|
+test "ltpb" {
+  let mut epj_ = 0.0
+  let rpb = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  epj_ = 1666.666
+  ltpb(epj_, rpb)
+  vvd(rpb[0][0], 0.9967044167723271851, 1.0e-14, "eraLtpb", "rpb11")
+  vvd(rpb[0][1], 0.7437794731203340345e-1, 1.0e-14, "eraLtpb", "rpb12")
+  vvd(rpb[0][2], 0.3237632684841625547e-1, 1.0e-14, "eraLtpb", "rpb13")
+  vvd(rpb[1][0], -0.7437795663437177152e-1, 1.0e-14, "eraLtpb", "rpb21")
+  vvd(rpb[1][1], 0.9972293947500013666, 1.0e-14, "eraLtpb", "rpb22")
+  vvd(rpb[1][2], -0.1205741865911243235e-2, 1.0e-14, "eraLtpb", "rpb23")
+  vvd(rpb[2][0], -0.3237630543224664992e-1, 1.0e-14, "eraLtpb", "rpb31")
+  vvd(rpb[2][1], -0.1206316791076485295e-2, 1.0e-14, "eraLtpb", "rpb32")
+  vvd(rpb[2][2], 0.9994750220222438819, 1.0e-14, "eraLtpb", "rpb33")
+}
+
+///|
+test "ltpecl" {
+  let mut epj_ = 0.0
+  let vec = FixedArray::make(3, 0.0)
+  epj_ = -1500.0
+  ltpecl(epj_, vec)
+  vvd(vec[0], 0.4768625676477096525e-3, 1.0e-14, "eraLtpecl", "vec1")
+  vvd(vec[1], -0.4052259533091875112, 1.0e-14, "eraLtpecl", "vec2")
+  vvd(vec[2], 0.9142164401096448012, 1.0e-14, "eraLtpecl", "vec3")
+}
+
+///|
+test "ltpequ" {
+  let mut epj_ = 0.0
+  let veq = FixedArray::make(3, 0.0)
+  epj_ = -2500.0
+  ltpequ(epj_, veq)
+  vvd(veq[0], -0.3586652560237326659, 1.0e-14, "eraLtpequ", "veq1")
+  vvd(veq[1], -0.1996978910771128475, 1.0e-14, "eraLtpequ", "veq2")
+  vvd(veq[2], 0.9118552442250819624, 1.0e-14, "eraLtpequ", "veq3")
+}
+
+///|
 test "moon98" {
   let pv = FixedArray::makei(2, fn(_) { FixedArray::make(3, 0.0) })
   moon98(2400000.5, 43999.9, pv)
@@ -1086,6 +1376,131 @@ test "moon98" {
 }
 
 ///|
+test "num00a" {
+  let rmatn = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  num00a(2400000.5, 53736.0, rmatn)
+  vvd(rmatn[0][0], 0.9999999999536227949, 1.0e-12, "eraNum00a", "11")
+  vvd(rmatn[0][1], 0.8836238544090873336e-5, 1.0e-12, "eraNum00a", "12")
+  vvd(rmatn[0][2], 0.3830835237722400669e-5, 1.0e-12, "eraNum00a", "13")
+  vvd(rmatn[1][0], -0.8836082880798569274e-5, 1.0e-12, "eraNum00a", "21")
+  vvd(rmatn[1][1], 0.9999999991354655028, 1.0e-12, "eraNum00a", "22")
+  vvd(rmatn[1][2], -0.4063240865362499850e-4, 1.0e-12, "eraNum00a", "23")
+  vvd(rmatn[2][0], -0.3831194272065995866e-5, 1.0e-12, "eraNum00a", "31")
+  vvd(rmatn[2][1], 0.4063237480216291775e-4, 1.0e-12, "eraNum00a", "32")
+  vvd(rmatn[2][2], 0.9999999991671660338, 1.0e-12, "eraNum00a", "33")
+}
+
+///|
+test "num00b" {
+  let rmatn = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  num00b(2400000.5, 53736.0, rmatn)
+  vvd(rmatn[0][0], 0.9999999999536069682, 1.0e-12, "eraNum00b", "11")
+  vvd(rmatn[0][1], 0.8837746144871248011e-5, 1.0e-12, "eraNum00b", "12")
+  vvd(rmatn[0][2], 0.3831488838252202945e-5, 1.0e-12, "eraNum00b", "13")
+  vvd(rmatn[1][0], -0.8837590456632304720e-5, 1.0e-12, "eraNum00b", "21")
+  vvd(rmatn[1][1], 0.9999999991354692733, 1.0e-12, "eraNum00b", "22")
+  vvd(rmatn[1][2], -0.4063198798559591654e-4, 1.0e-12, "eraNum00b", "23")
+  vvd(rmatn[2][0], -0.3831847930134941271e-5, 1.0e-12, "eraNum00b", "31")
+  vvd(rmatn[2][1], 0.4063195412258168380e-4, 1.0e-12, "eraNum00b", "32")
+  vvd(rmatn[2][2], 0.9999999991671806225, 1.0e-12, "eraNum00b", "33")
+}
+
+///|
+test "num06a" {
+  let rmatn = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  num06a(2400000.5, 53736.0, rmatn)
+  vvd(rmatn[0][0], 0.9999999999536227668, 1.0e-12, "eraNum06a", "11")
+  vvd(rmatn[0][1], 0.8836241998111535233e-5, 1.0e-12, "eraNum06a", "12")
+  vvd(rmatn[0][2], 0.3830834608415287707e-5, 1.0e-12, "eraNum06a", "13")
+  vvd(rmatn[1][0], -0.8836086334870740138e-5, 1.0e-12, "eraNum06a", "21")
+  vvd(rmatn[1][1], 0.9999999991354657474, 1.0e-12, "eraNum06a", "22")
+  vvd(rmatn[1][2], -0.4063240188248455065e-4, 1.0e-12, "eraNum06a", "23")
+  vvd(rmatn[2][0], -0.3831193642839398128e-5, 1.0e-12, "eraNum06a", "31")
+  vvd(rmatn[2][1], 0.4063236803101479770e-4, 1.0e-12, "eraNum06a", "32")
+  vvd(rmatn[2][2], 0.9999999991671663114, 1.0e-12, "eraNum06a", "33")
+}
+
+///|
+test "numat" {
+  let mut epsa = 0.0
+  let mut dpsi = 0.0
+  let mut deps = 0.0
+  let rmatn = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  epsa = 0.4090789763356509900
+  dpsi = -0.9630909107115582393e-5
+  deps = 0.4063239174001678826e-4
+  numat(epsa, dpsi, deps, rmatn)
+  vvd(rmatn[0][0], 0.9999999999536227949, 1.0e-12, "eraNumat", "11")
+  vvd(rmatn[0][1], 0.8836239320236250577e-5, 1.0e-12, "eraNumat", "12")
+  vvd(rmatn[0][2], 0.3830833447458251908e-5, 1.0e-12, "eraNumat", "13")
+  vvd(rmatn[1][0], -0.8836083657016688588e-5, 1.0e-12, "eraNumat", "21")
+  vvd(rmatn[1][1], 0.9999999991354654959, 1.0e-12, "eraNumat", "22")
+  vvd(rmatn[1][2], -0.4063240865361857698e-4, 1.0e-12, "eraNumat", "23")
+  vvd(rmatn[2][0], -0.3831192481833385226e-5, 1.0e-12, "eraNumat", "31")
+  vvd(rmatn[2][1], 0.4063237480216934159e-4, 1.0e-12, "eraNumat", "32")
+  vvd(rmatn[2][2], 0.9999999991671660407, 1.0e-12, "eraNumat", "33")
+}
+
+///|
+test "nut00a" {
+  let mut dpsi = 0.0
+  let mut deps = 0.0
+  let (tr_0, tr_1) = nut00a(2400000.5, 53736.0)
+  dpsi = tr_0
+  deps = tr_1
+  vvd(dpsi, -0.9630909107115518431e-5, 1.0e-13, "eraNut00a", "dpsi")
+  vvd(deps, 0.4063239174001678710e-4, 1.0e-13, "eraNut00a", "deps")
+}
+
+///|
+test "nut00b" {
+  let mut dpsi = 0.0
+  let mut deps = 0.0
+  let (tr_0, tr_1) = nut00b(2400000.5, 53736.0)
+  dpsi = tr_0
+  deps = tr_1
+  vvd(dpsi, -0.9632552291148362783e-5, 1.0e-13, "eraNut00b", "dpsi")
+  vvd(deps, 0.4063197106621159367e-4, 1.0e-13, "eraNut00b", "deps")
+}
+
+///|
+test "nut06a" {
+  let mut dpsi = 0.0
+  let mut deps = 0.0
+  let (tr_0, tr_1) = nut06a(2400000.5, 53736.0)
+  dpsi = tr_0
+  deps = tr_1
+  vvd(dpsi, -0.9630912025820308797e-5, 1.0e-13, "eraNut06a", "dpsi")
+  vvd(deps, 0.4063238496887249798e-4, 1.0e-13, "eraNut06a", "deps")
+}
+
+///|
+test "nut80" {
+  let mut dpsi = 0.0
+  let mut deps = 0.0
+  let (tr_0, tr_1) = nut80(2400000.5, 53736.0)
+  dpsi = tr_0
+  deps = tr_1
+  vvd(dpsi, -0.9643658353226563966e-5, 1.0e-13, "eraNut80", "dpsi")
+  vvd(deps, 0.4060051006879713322e-4, 1.0e-13, "eraNut80", "deps")
+}
+
+///|
+test "nutm80" {
+  let rmatn = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  nutm80(2400000.5, 53736.0, rmatn)
+  vvd(rmatn[0][0], 0.9999999999534999268, 1.0e-12, "eraNutm80", "11")
+  vvd(rmatn[0][1], 0.8847935789636432161e-5, 1.0e-12, "eraNutm80", "12")
+  vvd(rmatn[0][2], 0.3835906502164019142e-5, 1.0e-12, "eraNutm80", "13")
+  vvd(rmatn[1][0], -0.8847780042583435924e-5, 1.0e-12, "eraNutm80", "21")
+  vvd(rmatn[1][1], 0.9999999991366569963, 1.0e-12, "eraNutm80", "22")
+  vvd(rmatn[1][2], -0.4060052702727130809e-4, 1.0e-12, "eraNutm80", "23")
+  vvd(rmatn[2][0], -0.3836265729708478796e-5, 1.0e-12, "eraNutm80", "31")
+  vvd(rmatn[2][1], 0.4060049308612638555e-4, 1.0e-12, "eraNutm80", "32")
+  vvd(rmatn[2][2], 0.9999999991684415129, 1.0e-12, "eraNutm80", "33")
+}
+
+///|
 test "obl06" {
   vvd(obl06(2400000.5, 54388.0), 0.4090749229387258204, 1.0e-14, "eraObl06", "")
 }
@@ -1095,6 +1510,76 @@ test "obl80" {
   let mut eps0 = 0.0
   eps0 = obl80(2400000.5, 54388.0)
   vvd(eps0, 0.4090751347643816218, 1.0e-14, "eraObl80", "")
+}
+
+///|
+test "p06e" {
+  let mut eps0 = 0.0
+  let mut psia = 0.0
+  let mut oma = 0.0
+  let mut bpa = 0.0
+  let mut bqa = 0.0
+  let mut pia = 0.0
+  let mut bpia = 0.0
+  let mut epsa = 0.0
+  let mut chia = 0.0
+  let mut za = 0.0
+  let mut zetaa = 0.0
+  let mut thetaa = 0.0
+  let mut pa = 0.0
+  let mut gam = 0.0
+  let mut phi = 0.0
+  let mut psi = 0.0
+  let (
+    tr_0,
+    tr_1,
+    tr_2,
+    tr_3,
+    tr_4,
+    tr_5,
+    tr_6,
+    tr_7,
+    tr_8,
+    tr_9,
+    tr_10,
+    tr_11,
+    tr_12,
+    tr_13,
+    tr_14,
+    tr_15,
+  ) = p06e(2400000.5, 52541.0)
+  eps0 = tr_0
+  psia = tr_1
+  oma = tr_2
+  bpa = tr_3
+  bqa = tr_4
+  pia = tr_5
+  bpia = tr_6
+  epsa = tr_7
+  chia = tr_8
+  za = tr_9
+  zetaa = tr_10
+  thetaa = tr_11
+  pa = tr_12
+  gam = tr_13
+  phi = tr_14
+  psi = tr_15
+  vvd(eps0, 0.4090926006005828715, 1.0e-14, "eraP06e", "eps0")
+  vvd(psia, 0.6664369630191613431e-3, 1.0e-14, "eraP06e", "psia")
+  vvd(oma, 0.4090925973783255982, 1.0e-14, "eraP06e", "oma")
+  vvd(bpa, 0.5561149371265209445e-6, 1.0e-14, "eraP06e", "bpa")
+  vvd(bqa, -0.6191517193290621270e-5, 1.0e-14, "eraP06e", "bqa")
+  vvd(pia, 0.6216441751884382923e-5, 1.0e-14, "eraP06e", "pia")
+  vvd(bpia, 3.052014180023779882, 1.0e-14, "eraP06e", "bpia")
+  vvd(epsa, 0.4090864054922431688, 1.0e-14, "eraP06e", "epsa")
+  vvd(chia, 0.1387703379530915364e-5, 1.0e-14, "eraP06e", "chia")
+  vvd(za, 0.2921789846651790546e-3, 1.0e-14, "eraP06e", "za")
+  vvd(zetaa, 0.3178773290332009310e-3, 1.0e-14, "eraP06e", "zetaa")
+  vvd(thetaa, 0.2650932701657497181e-3, 1.0e-14, "eraP06e", "thetaa")
+  vvd(pa, 0.6651637681381016288e-3, 1.0e-14, "eraP06e", "pa")
+  vvd(gam, 0.1398077115963754987e-5, 1.0e-14, "eraP06e", "gam")
+  vvd(phi, 0.4090864090837462602, 1.0e-14, "eraP06e", "phi")
+  vvd(psi, 0.6664464807480920325e-3, 1.0e-14, "eraP06e", "psi")
 }
 
 ///|
@@ -1168,6 +1653,20 @@ test "pas" {
 }
 
 ///|
+test "pb06" {
+  let mut bzeta = 0.0
+  let mut bz = 0.0
+  let mut btheta = 0.0
+  let (tr_0, tr_1, tr_2) = pb06(2400000.5, 50123.9999)
+  bzeta = tr_0
+  bz = tr_1
+  btheta = tr_2
+  vvd(bzeta, -0.5092634016326478238e-3, 1.0e-12, "eraPb06", "bzeta")
+  vvd(bz, -0.3602772060566044413e-3, 1.0e-12, "eraPb06", "bz")
+  vvd(btheta, -0.3779735537167811177e-3, 1.0e-12, "eraPb06", "btheta")
+}
+
+///|
 test "pdp" {
   let a = FixedArray::make(3, 0.0)
   let b = FixedArray::make(3, 0.0)
@@ -1180,6 +1679,23 @@ test "pdp" {
   b[2] = 4.0
   adb = pdp(a, b)
   vvd(adb, 20.0, 1.0e-12, "eraPdp", "")
+}
+
+///|
+test "pfw06" {
+  let mut gamb = 0.0
+  let mut phib = 0.0
+  let mut psib = 0.0
+  let mut epsa = 0.0
+  let (tr_0, tr_1, tr_2, tr_3) = pfw06(2400000.5, 50123.9999)
+  gamb = tr_0
+  phib = tr_1
+  psib = tr_2
+  epsa = tr_3
+  vvd(gamb, -0.2243387670997995690e-5, 1.0e-16, "eraPfw06", "gamb")
+  vvd(phib, 0.4091014602391312808, 1.0e-12, "eraPfw06", "phib")
+  vvd(psib, -0.9501954178013031895e-3, 1.0e-14, "eraPfw06", "psib")
+  vvd(epsa, 0.4091014316587367491, 1.0e-12, "eraPfw06", "epsa")
 }
 
 ///|
@@ -1223,6 +1739,51 @@ test "pm" {
   p[2] = -2.5
   r = pm(p)
   vvd(r, 2.789265136196270604, 1.0e-12, "eraPm", "")
+}
+
+///|
+test "pmat00" {
+  let rbp = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  pmat00(2400000.5, 50123.9999, rbp)
+  vvd(rbp[0][0], 0.9999995505175087260, 1.0e-12, "eraPmat00", "11")
+  vvd(rbp[0][1], 0.8695405883617884705e-3, 1.0e-14, "eraPmat00", "12")
+  vvd(rbp[0][2], 0.3779734722239007105e-3, 1.0e-14, "eraPmat00", "13")
+  vvd(rbp[1][0], -0.8695405990410863719e-3, 1.0e-14, "eraPmat00", "21")
+  vvd(rbp[1][1], 0.9999996219494925900, 1.0e-12, "eraPmat00", "22")
+  vvd(rbp[1][2], -0.1360775820404982209e-6, 1.0e-14, "eraPmat00", "23")
+  vvd(rbp[2][0], -0.3779734476558184991e-3, 1.0e-14, "eraPmat00", "31")
+  vvd(rbp[2][1], -0.1925857585832024058e-6, 1.0e-14, "eraPmat00", "32")
+  vvd(rbp[2][2], 0.9999999285680153377, 1.0e-12, "eraPmat00", "33")
+}
+
+///|
+test "pmat06" {
+  let rbp = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  pmat06(2400000.5, 50123.9999, rbp)
+  vvd(rbp[0][0], 0.9999995505176007047, 1.0e-12, "eraPmat06", "11")
+  vvd(rbp[0][1], 0.8695404617348208406e-3, 1.0e-14, "eraPmat06", "12")
+  vvd(rbp[0][2], 0.3779735201865589104e-3, 1.0e-14, "eraPmat06", "13")
+  vvd(rbp[1][0], -0.8695404723772031414e-3, 1.0e-14, "eraPmat06", "21")
+  vvd(rbp[1][1], 0.9999996219496027161, 1.0e-12, "eraPmat06", "22")
+  vvd(rbp[1][2], -0.1361752497080270143e-6, 1.0e-14, "eraPmat06", "23")
+  vvd(rbp[2][0], -0.3779734957034089490e-3, 1.0e-14, "eraPmat06", "31")
+  vvd(rbp[2][1], -0.1924880847894457113e-6, 1.0e-14, "eraPmat06", "32")
+  vvd(rbp[2][2], 0.9999999285679971958, 1.0e-12, "eraPmat06", "33")
+}
+
+///|
+test "pmat76" {
+  let rmatp = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  pmat76(2400000.5, 50123.9999, rmatp)
+  vvd(rmatp[0][0], 0.9999995504328350733, 1.0e-12, "eraPmat76", "11")
+  vvd(rmatp[0][1], 0.8696632209480960785e-3, 1.0e-14, "eraPmat76", "12")
+  vvd(rmatp[0][2], 0.3779153474959888345e-3, 1.0e-14, "eraPmat76", "13")
+  vvd(rmatp[1][0], -0.8696632209485112192e-3, 1.0e-14, "eraPmat76", "21")
+  vvd(rmatp[1][1], 0.9999996218428560614, 1.0e-12, "eraPmat76", "22")
+  vvd(rmatp[1][2], -0.1643284776111886407e-6, 1.0e-14, "eraPmat76", "23")
+  vvd(rmatp[2][0], -0.3779153474950335077e-3, 1.0e-14, "eraPmat76", "31")
+  vvd(rmatp[2][1], -0.1643306746147366896e-6, 1.0e-14, "eraPmat76", "32")
+  vvd(rmatp[2][2], 0.9999999285899790119, 1.0e-12, "eraPmat76", "33")
 }
 
 ///|
@@ -1333,6 +1894,380 @@ test "pn" {
 }
 
 ///|
+test "pn00" {
+  let mut dpsi = 0.0
+  let mut deps = 0.0
+  let mut epsa = 0.0
+  let rb = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let rp = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let rbp = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let rn = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let rbpn = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  dpsi = -0.9632552291149335877e-5
+  deps = 0.4063197106621141414e-4
+  epsa = pn00(2400000.5, 53736.0, dpsi, deps, rb, rp, rbp, rn, rbpn)
+  vvd(epsa, 0.4090791789404229916, 1.0e-12, "eraPn00", "epsa")
+  vvd(rb[0][0], 0.9999999999999942498, 1.0e-12, "eraPn00", "rb11")
+  vvd(rb[0][1], -0.7078279744199196626e-7, 1.0e-18, "eraPn00", "rb12")
+  vvd(rb[0][2], 0.8056217146976134152e-7, 1.0e-18, "eraPn00", "rb13")
+  vvd(rb[1][0], 0.7078279477857337206e-7, 1.0e-18, "eraPn00", "rb21")
+  vvd(rb[1][1], 0.9999999999999969484, 1.0e-12, "eraPn00", "rb22")
+  vvd(rb[1][2], 0.3306041454222136517e-7, 1.0e-18, "eraPn00", "rb23")
+  vvd(rb[2][0], -0.8056217380986972157e-7, 1.0e-18, "eraPn00", "rb31")
+  vvd(rb[2][1], -0.3306040883980552500e-7, 1.0e-18, "eraPn00", "rb32")
+  vvd(rb[2][2], 0.9999999999999962084, 1.0e-12, "eraPn00", "rb33")
+  vvd(rp[0][0], 0.9999989300532289018, 1.0e-12, "eraPn00", "rp11")
+  vvd(rp[0][1], -0.1341647226791824349e-2, 1.0e-14, "eraPn00", "rp12")
+  vvd(rp[0][2], -0.5829880927190296547e-3, 1.0e-14, "eraPn00", "rp13")
+  vvd(rp[1][0], 0.1341647231069759008e-2, 1.0e-14, "eraPn00", "rp21")
+  vvd(rp[1][1], 0.9999990999908750433, 1.0e-12, "eraPn00", "rp22")
+  vvd(rp[1][2], -0.3837444441583715468e-6, 1.0e-14, "eraPn00", "rp23")
+  vvd(rp[2][0], 0.5829880828740957684e-3, 1.0e-14, "eraPn00", "rp31")
+  vvd(rp[2][1], -0.3984203267708834759e-6, 1.0e-14, "eraPn00", "rp32")
+  vvd(rp[2][2], 0.9999998300623538046, 1.0e-12, "eraPn00", "rp33")
+  vvd(rbp[0][0], 0.9999989300052243993, 1.0e-12, "eraPn00", "rbp11")
+  vvd(rbp[0][1], -0.1341717990239703727e-2, 1.0e-14, "eraPn00", "rbp12")
+  vvd(rbp[0][2], -0.5829075749891684053e-3, 1.0e-14, "eraPn00", "rbp13")
+  vvd(rbp[1][0], 0.1341718013831739992e-2, 1.0e-14, "eraPn00", "rbp21")
+  vvd(rbp[1][1], 0.9999990998959191343, 1.0e-12, "eraPn00", "rbp22")
+  vvd(rbp[1][2], -0.3505759733565421170e-6, 1.0e-14, "eraPn00", "rbp23")
+  vvd(rbp[2][0], 0.5829075206857717883e-3, 1.0e-14, "eraPn00", "rbp31")
+  vvd(rbp[2][1], -0.4315219955198608970e-6, 1.0e-14, "eraPn00", "rbp32")
+  vvd(rbp[2][2], 0.9999998301093036269, 1.0e-12, "eraPn00", "rbp33")
+  vvd(rn[0][0], 0.9999999999536069682, 1.0e-12, "eraPn00", "rn11")
+  vvd(rn[0][1], 0.8837746144872140812e-5, 1.0e-16, "eraPn00", "rn12")
+  vvd(rn[0][2], 0.3831488838252590008e-5, 1.0e-16, "eraPn00", "rn13")
+  vvd(rn[1][0], -0.8837590456633197506e-5, 1.0e-16, "eraPn00", "rn21")
+  vvd(rn[1][1], 0.9999999991354692733, 1.0e-12, "eraPn00", "rn22")
+  vvd(rn[1][2], -0.4063198798559573702e-4, 1.0e-16, "eraPn00", "rn23")
+  vvd(rn[2][0], -0.3831847930135328368e-5, 1.0e-16, "eraPn00", "rn31")
+  vvd(rn[2][1], 0.4063195412258150427e-4, 1.0e-16, "eraPn00", "rn32")
+  vvd(rn[2][2], 0.9999999991671806225, 1.0e-12, "eraPn00", "rn33")
+  vvd(rbpn[0][0], 0.9999989440499982806, 1.0e-12, "eraPn00", "rbpn11")
+  vvd(rbpn[0][1], -0.1332880253640848301e-2, 1.0e-14, "eraPn00", "rbpn12")
+  vvd(rbpn[0][2], -0.5790760898731087295e-3, 1.0e-14, "eraPn00", "rbpn13")
+  vvd(rbpn[1][0], 0.1332856746979948745e-2, 1.0e-14, "eraPn00", "rbpn21")
+  vvd(rbpn[1][1], 0.9999991109064768883, 1.0e-12, "eraPn00", "rbpn22")
+  vvd(rbpn[1][2], -0.4097740555723063806e-4, 1.0e-14, "eraPn00", "rbpn23")
+  vvd(rbpn[2][0], 0.5791301929950205000e-3, 1.0e-14, "eraPn00", "rbpn31")
+  vvd(rbpn[2][1], 0.4020553681373702931e-4, 1.0e-14, "eraPn00", "rbpn32")
+  vvd(rbpn[2][2], 0.9999998314958529887, 1.0e-12, "eraPn00", "rbpn33")
+}
+
+///|
+test "pn00a" {
+  let mut dpsi = 0.0
+  let mut deps = 0.0
+  let mut epsa = 0.0
+  let rb = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let rp = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let rbp = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let rn = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let rbpn = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let (tr_0, tr_1, tr_2) = pn00a(2400000.5, 53736.0, rb, rp, rbp, rn, rbpn)
+  dpsi = tr_0
+  deps = tr_1
+  epsa = tr_2
+  vvd(dpsi, -0.9630909107115518431e-5, 1.0e-12, "eraPn00a", "dpsi")
+  vvd(deps, 0.4063239174001678710e-4, 1.0e-12, "eraPn00a", "deps")
+  vvd(epsa, 0.4090791789404229916, 1.0e-12, "eraPn00a", "epsa")
+  vvd(rb[0][0], 0.9999999999999942498, 1.0e-12, "eraPn00a", "rb11")
+  vvd(rb[0][1], -0.7078279744199196626e-7, 1.0e-16, "eraPn00a", "rb12")
+  vvd(rb[0][2], 0.8056217146976134152e-7, 1.0e-16, "eraPn00a", "rb13")
+  vvd(rb[1][0], 0.7078279477857337206e-7, 1.0e-16, "eraPn00a", "rb21")
+  vvd(rb[1][1], 0.9999999999999969484, 1.0e-12, "eraPn00a", "rb22")
+  vvd(rb[1][2], 0.3306041454222136517e-7, 1.0e-16, "eraPn00a", "rb23")
+  vvd(rb[2][0], -0.8056217380986972157e-7, 1.0e-16, "eraPn00a", "rb31")
+  vvd(rb[2][1], -0.3306040883980552500e-7, 1.0e-16, "eraPn00a", "rb32")
+  vvd(rb[2][2], 0.9999999999999962084, 1.0e-12, "eraPn00a", "rb33")
+  vvd(rp[0][0], 0.9999989300532289018, 1.0e-12, "eraPn00a", "rp11")
+  vvd(rp[0][1], -0.1341647226791824349e-2, 1.0e-14, "eraPn00a", "rp12")
+  vvd(rp[0][2], -0.5829880927190296547e-3, 1.0e-14, "eraPn00a", "rp13")
+  vvd(rp[1][0], 0.1341647231069759008e-2, 1.0e-14, "eraPn00a", "rp21")
+  vvd(rp[1][1], 0.9999990999908750433, 1.0e-12, "eraPn00a", "rp22")
+  vvd(rp[1][2], -0.3837444441583715468e-6, 1.0e-14, "eraPn00a", "rp23")
+  vvd(rp[2][0], 0.5829880828740957684e-3, 1.0e-14, "eraPn00a", "rp31")
+  vvd(rp[2][1], -0.3984203267708834759e-6, 1.0e-14, "eraPn00a", "rp32")
+  vvd(rp[2][2], 0.9999998300623538046, 1.0e-12, "eraPn00a", "rp33")
+  vvd(rbp[0][0], 0.9999989300052243993, 1.0e-12, "eraPn00a", "rbp11")
+  vvd(rbp[0][1], -0.1341717990239703727e-2, 1.0e-14, "eraPn00a", "rbp12")
+  vvd(rbp[0][2], -0.5829075749891684053e-3, 1.0e-14, "eraPn00a", "rbp13")
+  vvd(rbp[1][0], 0.1341718013831739992e-2, 1.0e-14, "eraPn00a", "rbp21")
+  vvd(rbp[1][1], 0.9999990998959191343, 1.0e-12, "eraPn00a", "rbp22")
+  vvd(rbp[1][2], -0.3505759733565421170e-6, 1.0e-14, "eraPn00a", "rbp23")
+  vvd(rbp[2][0], 0.5829075206857717883e-3, 1.0e-14, "eraPn00a", "rbp31")
+  vvd(rbp[2][1], -0.4315219955198608970e-6, 1.0e-14, "eraPn00a", "rbp32")
+  vvd(rbp[2][2], 0.9999998301093036269, 1.0e-12, "eraPn00a", "rbp33")
+  vvd(rn[0][0], 0.9999999999536227949, 1.0e-12, "eraPn00a", "rn11")
+  vvd(rn[0][1], 0.8836238544090873336e-5, 1.0e-14, "eraPn00a", "rn12")
+  vvd(rn[0][2], 0.3830835237722400669e-5, 1.0e-14, "eraPn00a", "rn13")
+  vvd(rn[1][0], -0.8836082880798569274e-5, 1.0e-14, "eraPn00a", "rn21")
+  vvd(rn[1][1], 0.9999999991354655028, 1.0e-12, "eraPn00a", "rn22")
+  vvd(rn[1][2], -0.4063240865362499850e-4, 1.0e-14, "eraPn00a", "rn23")
+  vvd(rn[2][0], -0.3831194272065995866e-5, 1.0e-14, "eraPn00a", "rn31")
+  vvd(rn[2][1], 0.4063237480216291775e-4, 1.0e-14, "eraPn00a", "rn32")
+  vvd(rn[2][2], 0.9999999991671660338, 1.0e-12, "eraPn00a", "rn33")
+  vvd(rbpn[0][0], 0.9999989440476103435, 1.0e-12, "eraPn00a", "rbpn11")
+  vvd(rbpn[0][1], -0.1332881761240011763e-2, 1.0e-14, "eraPn00a", "rbpn12")
+  vvd(rbpn[0][2], -0.5790767434730085751e-3, 1.0e-14, "eraPn00a", "rbpn13")
+  vvd(rbpn[1][0], 0.1332858254308954658e-2, 1.0e-14, "eraPn00a", "rbpn21")
+  vvd(rbpn[1][1], 0.9999991109044505577, 1.0e-12, "eraPn00a", "rbpn22")
+  vvd(rbpn[1][2], -0.4097782710396580452e-4, 1.0e-14, "eraPn00a", "rbpn23")
+  vvd(rbpn[2][0], 0.5791308472168152904e-3, 1.0e-14, "eraPn00a", "rbpn31")
+  vvd(rbpn[2][1], 0.4020595661591500259e-4, 1.0e-14, "eraPn00a", "rbpn32")
+  vvd(rbpn[2][2], 0.9999998314954572304, 1.0e-12, "eraPn00a", "rbpn33")
+}
+
+///|
+test "pn00b" {
+  let mut dpsi = 0.0
+  let mut deps = 0.0
+  let mut epsa = 0.0
+  let rb = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let rp = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let rbp = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let rn = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let rbpn = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let (tr_0, tr_1, tr_2) = pn00b(2400000.5, 53736.0, rb, rp, rbp, rn, rbpn)
+  dpsi = tr_0
+  deps = tr_1
+  epsa = tr_2
+  vvd(dpsi, -0.9632552291148362783e-5, 1.0e-12, "eraPn00b", "dpsi")
+  vvd(deps, 0.4063197106621159367e-4, 1.0e-12, "eraPn00b", "deps")
+  vvd(epsa, 0.4090791789404229916, 1.0e-12, "eraPn00b", "epsa")
+  vvd(rb[0][0], 0.9999999999999942498, 1.0e-12, "eraPn00b", "rb11")
+  vvd(rb[0][1], -0.7078279744199196626e-7, 1.0e-16, "eraPn00b", "rb12")
+  vvd(rb[0][2], 0.8056217146976134152e-7, 1.0e-16, "eraPn00b", "rb13")
+  vvd(rb[1][0], 0.7078279477857337206e-7, 1.0e-16, "eraPn00b", "rb21")
+  vvd(rb[1][1], 0.9999999999999969484, 1.0e-12, "eraPn00b", "rb22")
+  vvd(rb[1][2], 0.3306041454222136517e-7, 1.0e-16, "eraPn00b", "rb23")
+  vvd(rb[2][0], -0.8056217380986972157e-7, 1.0e-16, "eraPn00b", "rb31")
+  vvd(rb[2][1], -0.3306040883980552500e-7, 1.0e-16, "eraPn00b", "rb32")
+  vvd(rb[2][2], 0.9999999999999962084, 1.0e-12, "eraPn00b", "rb33")
+  vvd(rp[0][0], 0.9999989300532289018, 1.0e-12, "eraPn00b", "rp11")
+  vvd(rp[0][1], -0.1341647226791824349e-2, 1.0e-14, "eraPn00b", "rp12")
+  vvd(rp[0][2], -0.5829880927190296547e-3, 1.0e-14, "eraPn00b", "rp13")
+  vvd(rp[1][0], 0.1341647231069759008e-2, 1.0e-14, "eraPn00b", "rp21")
+  vvd(rp[1][1], 0.9999990999908750433, 1.0e-12, "eraPn00b", "rp22")
+  vvd(rp[1][2], -0.3837444441583715468e-6, 1.0e-14, "eraPn00b", "rp23")
+  vvd(rp[2][0], 0.5829880828740957684e-3, 1.0e-14, "eraPn00b", "rp31")
+  vvd(rp[2][1], -0.3984203267708834759e-6, 1.0e-14, "eraPn00b", "rp32")
+  vvd(rp[2][2], 0.9999998300623538046, 1.0e-12, "eraPn00b", "rp33")
+  vvd(rbp[0][0], 0.9999989300052243993, 1.0e-12, "eraPn00b", "rbp11")
+  vvd(rbp[0][1], -0.1341717990239703727e-2, 1.0e-14, "eraPn00b", "rbp12")
+  vvd(rbp[0][2], -0.5829075749891684053e-3, 1.0e-14, "eraPn00b", "rbp13")
+  vvd(rbp[1][0], 0.1341718013831739992e-2, 1.0e-14, "eraPn00b", "rbp21")
+  vvd(rbp[1][1], 0.9999990998959191343, 1.0e-12, "eraPn00b", "rbp22")
+  vvd(rbp[1][2], -0.3505759733565421170e-6, 1.0e-14, "eraPn00b", "rbp23")
+  vvd(rbp[2][0], 0.5829075206857717883e-3, 1.0e-14, "eraPn00b", "rbp31")
+  vvd(rbp[2][1], -0.4315219955198608970e-6, 1.0e-14, "eraPn00b", "rbp32")
+  vvd(rbp[2][2], 0.9999998301093036269, 1.0e-12, "eraPn00b", "rbp33")
+  vvd(rn[0][0], 0.9999999999536069682, 1.0e-12, "eraPn00b", "rn11")
+  vvd(rn[0][1], 0.8837746144871248011e-5, 1.0e-14, "eraPn00b", "rn12")
+  vvd(rn[0][2], 0.3831488838252202945e-5, 1.0e-14, "eraPn00b", "rn13")
+  vvd(rn[1][0], -0.8837590456632304720e-5, 1.0e-14, "eraPn00b", "rn21")
+  vvd(rn[1][1], 0.9999999991354692733, 1.0e-12, "eraPn00b", "rn22")
+  vvd(rn[1][2], -0.4063198798559591654e-4, 1.0e-14, "eraPn00b", "rn23")
+  vvd(rn[2][0], -0.3831847930134941271e-5, 1.0e-14, "eraPn00b", "rn31")
+  vvd(rn[2][1], 0.4063195412258168380e-4, 1.0e-14, "eraPn00b", "rn32")
+  vvd(rn[2][2], 0.9999999991671806225, 1.0e-12, "eraPn00b", "rn33")
+  vvd(rbpn[0][0], 0.9999989440499982806, 1.0e-12, "eraPn00b", "rbpn11")
+  vvd(rbpn[0][1], -0.1332880253640849194e-2, 1.0e-14, "eraPn00b", "rbpn12")
+  vvd(rbpn[0][2], -0.5790760898731091166e-3, 1.0e-14, "eraPn00b", "rbpn13")
+  vvd(rbpn[1][0], 0.1332856746979949638e-2, 1.0e-14, "eraPn00b", "rbpn21")
+  vvd(rbpn[1][1], 0.9999991109064768883, 1.0e-12, "eraPn00b", "rbpn22")
+  vvd(rbpn[1][2], -0.4097740555723081811e-4, 1.0e-14, "eraPn00b", "rbpn23")
+  vvd(rbpn[2][0], 0.5791301929950208873e-3, 1.0e-14, "eraPn00b", "rbpn31")
+  vvd(rbpn[2][1], 0.4020553681373720832e-4, 1.0e-14, "eraPn00b", "rbpn32")
+  vvd(rbpn[2][2], 0.9999998314958529887, 1.0e-12, "eraPn00b", "rbpn33")
+}
+
+///|
+test "pn06" {
+  let mut dpsi = 0.0
+  let mut deps = 0.0
+  let mut epsa = 0.0
+  let rb = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let rp = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let rbp = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let rn = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let rbpn = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  dpsi = -0.9632552291149335877e-5
+  deps = 0.4063197106621141414e-4
+  epsa = pn06(2400000.5, 53736.0, dpsi, deps, rb, rp, rbp, rn, rbpn)
+  vvd(epsa, 0.4090789763356509926, 1.0e-12, "eraPn06", "epsa")
+  vvd(rb[0][0], 0.9999999999999942497, 1.0e-12, "eraPn06", "rb11")
+  vvd(rb[0][1], -0.7078368960971557145e-7, 1.0e-14, "eraPn06", "rb12")
+  vvd(rb[0][2], 0.8056213977613185606e-7, 1.0e-14, "eraPn06", "rb13")
+  vvd(rb[1][0], 0.7078368694637674333e-7, 1.0e-14, "eraPn06", "rb21")
+  vvd(rb[1][1], 0.9999999999999969484, 1.0e-12, "eraPn06", "rb22")
+  vvd(rb[1][2], 0.3305943742989134124e-7, 1.0e-14, "eraPn06", "rb23")
+  vvd(rb[2][0], -0.8056214211620056792e-7, 1.0e-14, "eraPn06", "rb31")
+  vvd(rb[2][1], -0.3305943172740586950e-7, 1.0e-14, "eraPn06", "rb32")
+  vvd(rb[2][2], 0.9999999999999962084, 1.0e-12, "eraPn06", "rb33")
+  vvd(rp[0][0], 0.9999989300536854831, 1.0e-12, "eraPn06", "rp11")
+  vvd(rp[0][1], -0.1341646886204443795e-2, 1.0e-14, "eraPn06", "rp12")
+  vvd(rp[0][2], -0.5829880933488627759e-3, 1.0e-14, "eraPn06", "rp13")
+  vvd(rp[1][0], 0.1341646890569782183e-2, 1.0e-14, "eraPn06", "rp21")
+  vvd(rp[1][1], 0.9999990999913319321, 1.0e-12, "eraPn06", "rp22")
+  vvd(rp[1][2], -0.3835944216374477457e-6, 1.0e-14, "eraPn06", "rp23")
+  vvd(rp[2][0], 0.5829880833027867368e-3, 1.0e-14, "eraPn06", "rp31")
+  vvd(rp[2][1], -0.3985701514686976112e-6, 1.0e-14, "eraPn06", "rp32")
+  vvd(rp[2][2], 0.9999998300623534950, 1.0e-12, "eraPn06", "rp33")
+  vvd(rbp[0][0], 0.9999989300056797893, 1.0e-12, "eraPn06", "rbp11")
+  vvd(rbp[0][1], -0.1341717650545059598e-2, 1.0e-14, "eraPn06", "rbp12")
+  vvd(rbp[0][2], -0.5829075756493728856e-3, 1.0e-14, "eraPn06", "rbp13")
+  vvd(rbp[1][0], 0.1341717674223918101e-2, 1.0e-14, "eraPn06", "rbp21")
+  vvd(rbp[1][1], 0.9999990998963748448, 1.0e-12, "eraPn06", "rbp22")
+  vvd(rbp[1][2], -0.3504269280170069029e-6, 1.0e-14, "eraPn06", "rbp23")
+  vvd(rbp[2][0], 0.5829075211461454599e-3, 1.0e-14, "eraPn06", "rbp31")
+  vvd(rbp[2][1], -0.4316708436255949093e-6, 1.0e-14, "eraPn06", "rbp32")
+  vvd(rbp[2][2], 0.9999998301093032943, 1.0e-12, "eraPn06", "rbp33")
+  vvd(rn[0][0], 0.9999999999536069682, 1.0e-12, "eraPn06", "rn11")
+  vvd(rn[0][1], 0.8837746921149881914e-5, 1.0e-14, "eraPn06", "rn12")
+  vvd(rn[0][2], 0.3831487047682968703e-5, 1.0e-14, "eraPn06", "rn13")
+  vvd(rn[1][0], -0.8837591232983692340e-5, 1.0e-14, "eraPn06", "rn21")
+  vvd(rn[1][1], 0.9999999991354692664, 1.0e-12, "eraPn06", "rn22")
+  vvd(rn[1][2], -0.4063198798558931215e-4, 1.0e-14, "eraPn06", "rn23")
+  vvd(rn[2][0], -0.3831846139597250235e-5, 1.0e-14, "eraPn06", "rn31")
+  vvd(rn[2][1], 0.4063195412258792914e-4, 1.0e-14, "eraPn06", "rn32")
+  vvd(rn[2][2], 0.9999999991671806293, 1.0e-12, "eraPn06", "rn33")
+  vvd(rbpn[0][0], 0.9999989440504506688, 1.0e-12, "eraPn06", "rbpn11")
+  vvd(rbpn[0][1], -0.1332879913170492655e-2, 1.0e-14, "eraPn06", "rbpn12")
+  vvd(rbpn[0][2], -0.5790760923225655753e-3, 1.0e-14, "eraPn06", "rbpn13")
+  vvd(rbpn[1][0], 0.1332856406595754748e-2, 1.0e-14, "eraPn06", "rbpn21")
+  vvd(rbpn[1][1], 0.9999991109069366795, 1.0e-12, "eraPn06", "rbpn22")
+  vvd(rbpn[1][2], -0.4097725651142641812e-4, 1.0e-14, "eraPn06", "rbpn23")
+  vvd(rbpn[2][0], 0.5791301952321296716e-3, 1.0e-14, "eraPn06", "rbpn31")
+  vvd(rbpn[2][1], 0.4020538796195230577e-4, 1.0e-14, "eraPn06", "rbpn32")
+  vvd(rbpn[2][2], 0.9999998314958576778, 1.0e-12, "eraPn06", "rbpn33")
+}
+
+///|
+test "pn06a" {
+  let mut dpsi = 0.0
+  let mut deps = 0.0
+  let mut epsa = 0.0
+  let rb = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let rp = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let rbp = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let rn = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let rbpn = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  let (tr_0, tr_1, tr_2) = pn06a(2400000.5, 53736.0, rb, rp, rbp, rn, rbpn)
+  dpsi = tr_0
+  deps = tr_1
+  epsa = tr_2
+  vvd(dpsi, -0.9630912025820308797e-5, 1.0e-12, "eraPn06a", "dpsi")
+  vvd(deps, 0.4063238496887249798e-4, 1.0e-12, "eraPn06a", "deps")
+  vvd(epsa, 0.4090789763356509926, 1.0e-12, "eraPn06a", "epsa")
+  vvd(rb[0][0], 0.9999999999999942497, 1.0e-12, "eraPn06a", "rb11")
+  vvd(rb[0][1], -0.7078368960971557145e-7, 1.0e-14, "eraPn06a", "rb12")
+  vvd(rb[0][2], 0.8056213977613185606e-7, 1.0e-14, "eraPn06a", "rb13")
+  vvd(rb[1][0], 0.7078368694637674333e-7, 1.0e-14, "eraPn06a", "rb21")
+  vvd(rb[1][1], 0.9999999999999969484, 1.0e-12, "eraPn06a", "rb22")
+  vvd(rb[1][2], 0.3305943742989134124e-7, 1.0e-14, "eraPn06a", "rb23")
+  vvd(rb[2][0], -0.8056214211620056792e-7, 1.0e-14, "eraPn06a", "rb31")
+  vvd(rb[2][1], -0.3305943172740586950e-7, 1.0e-14, "eraPn06a", "rb32")
+  vvd(rb[2][2], 0.9999999999999962084, 1.0e-12, "eraPn06a", "rb33")
+  vvd(rp[0][0], 0.9999989300536854831, 1.0e-12, "eraPn06a", "rp11")
+  vvd(rp[0][1], -0.1341646886204443795e-2, 1.0e-14, "eraPn06a", "rp12")
+  vvd(rp[0][2], -0.5829880933488627759e-3, 1.0e-14, "eraPn06a", "rp13")
+  vvd(rp[1][0], 0.1341646890569782183e-2, 1.0e-14, "eraPn06a", "rp21")
+  vvd(rp[1][1], 0.9999990999913319321, 1.0e-12, "eraPn06a", "rp22")
+  vvd(rp[1][2], -0.3835944216374477457e-6, 1.0e-14, "eraPn06a", "rp23")
+  vvd(rp[2][0], 0.5829880833027867368e-3, 1.0e-14, "eraPn06a", "rp31")
+  vvd(rp[2][1], -0.3985701514686976112e-6, 1.0e-14, "eraPn06a", "rp32")
+  vvd(rp[2][2], 0.9999998300623534950, 1.0e-12, "eraPn06a", "rp33")
+  vvd(rbp[0][0], 0.9999989300056797893, 1.0e-12, "eraPn06a", "rbp11")
+  vvd(rbp[0][1], -0.1341717650545059598e-2, 1.0e-14, "eraPn06a", "rbp12")
+  vvd(rbp[0][2], -0.5829075756493728856e-3, 1.0e-14, "eraPn06a", "rbp13")
+  vvd(rbp[1][0], 0.1341717674223918101e-2, 1.0e-14, "eraPn06a", "rbp21")
+  vvd(rbp[1][1], 0.9999990998963748448, 1.0e-12, "eraPn06a", "rbp22")
+  vvd(rbp[1][2], -0.3504269280170069029e-6, 1.0e-14, "eraPn06a", "rbp23")
+  vvd(rbp[2][0], 0.5829075211461454599e-3, 1.0e-14, "eraPn06a", "rbp31")
+  vvd(rbp[2][1], -0.4316708436255949093e-6, 1.0e-14, "eraPn06a", "rbp32")
+  vvd(rbp[2][2], 0.9999998301093032943, 1.0e-12, "eraPn06a", "rbp33")
+  vvd(rn[0][0], 0.9999999999536227668, 1.0e-12, "eraPn06a", "rn11")
+  vvd(rn[0][1], 0.8836241998111535233e-5, 1.0e-14, "eraPn06a", "rn12")
+  vvd(rn[0][2], 0.3830834608415287707e-5, 1.0e-14, "eraPn06a", "rn13")
+  vvd(rn[1][0], -0.8836086334870740138e-5, 1.0e-14, "eraPn06a", "rn21")
+  vvd(rn[1][1], 0.9999999991354657474, 1.0e-12, "eraPn06a", "rn22")
+  vvd(rn[1][2], -0.4063240188248455065e-4, 1.0e-14, "eraPn06a", "rn23")
+  vvd(rn[2][0], -0.3831193642839398128e-5, 1.0e-14, "eraPn06a", "rn31")
+  vvd(rn[2][1], 0.4063236803101479770e-4, 1.0e-14, "eraPn06a", "rn32")
+  vvd(rn[2][2], 0.9999999991671663114, 1.0e-12, "eraPn06a", "rn33")
+  vvd(rbpn[0][0], 0.9999989440480669738, 1.0e-12, "eraPn06a", "rbpn11")
+  vvd(rbpn[0][1], -0.1332881418091915973e-2, 1.0e-14, "eraPn06a", "rbpn12")
+  vvd(rbpn[0][2], -0.5790767447612042565e-3, 1.0e-14, "eraPn06a", "rbpn13")
+  vvd(rbpn[1][0], 0.1332857911250989133e-2, 1.0e-14, "eraPn06a", "rbpn21")
+  vvd(rbpn[1][1], 0.9999991109049141908, 1.0e-12, "eraPn06a", "rbpn22")
+  vvd(rbpn[1][2], -0.4097767128546784878e-4, 1.0e-14, "eraPn06a", "rbpn23")
+  vvd(rbpn[2][0], 0.5791308482835292617e-3, 1.0e-14, "eraPn06a", "rbpn31")
+  vvd(rbpn[2][1], 0.4020580099454020310e-4, 1.0e-14, "eraPn06a", "rbpn32")
+  vvd(rbpn[2][2], 0.9999998314954628695, 1.0e-12, "eraPn06a", "rbpn33")
+}
+
+///|
+test "pnm00a" {
+  let rbpn = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  pnm00a(2400000.5, 50123.9999, rbpn)
+  vvd(rbpn[0][0], 0.9999995832793134257, 1.0e-12, "eraPnm00a", "11")
+  vvd(rbpn[0][1], 0.8372384254137809439e-3, 1.0e-14, "eraPnm00a", "12")
+  vvd(rbpn[0][2], 0.3639684306407150645e-3, 1.0e-14, "eraPnm00a", "13")
+  vvd(rbpn[1][0], -0.8372535226570394543e-3, 1.0e-14, "eraPnm00a", "21")
+  vvd(rbpn[1][1], 0.9999996486491582471, 1.0e-12, "eraPnm00a", "22")
+  vvd(rbpn[1][2], 0.4132915262664072381e-4, 1.0e-14, "eraPnm00a", "23")
+  vvd(rbpn[2][0], -0.3639337004054317729e-3, 1.0e-14, "eraPnm00a", "31")
+  vvd(rbpn[2][1], -0.4163386925461775873e-4, 1.0e-14, "eraPnm00a", "32")
+  vvd(rbpn[2][2], 0.9999999329094390695, 1.0e-12, "eraPnm00a", "33")
+}
+
+///|
+test "pnm00b" {
+  let rbpn = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  pnm00b(2400000.5, 50123.9999, rbpn)
+  vvd(rbpn[0][0], 0.9999995832776208280, 1.0e-12, "eraPnm00b", "11")
+  vvd(rbpn[0][1], 0.8372401264429654837e-3, 1.0e-14, "eraPnm00b", "12")
+  vvd(rbpn[0][2], 0.3639691681450271771e-3, 1.0e-14, "eraPnm00b", "13")
+  vvd(rbpn[1][0], -0.8372552234147137424e-3, 1.0e-14, "eraPnm00b", "21")
+  vvd(rbpn[1][1], 0.9999996486477686123, 1.0e-12, "eraPnm00b", "22")
+  vvd(rbpn[1][2], 0.4132832190946052890e-4, 1.0e-14, "eraPnm00b", "23")
+  vvd(rbpn[2][0], -0.3639344385341866407e-3, 1.0e-14, "eraPnm00b", "31")
+  vvd(rbpn[2][1], -0.4163303977421522785e-4, 1.0e-14, "eraPnm00b", "32")
+  vvd(rbpn[2][2], 0.9999999329092049734, 1.0e-12, "eraPnm00b", "33")
+}
+
+///|
+test "pnm06a" {
+  let rbpn = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  pnm06a(2400000.5, 50123.9999, rbpn)
+  vvd(rbpn[0][0], 0.9999995832794205484, 1.0e-12, "eraPnm06a", "11")
+  vvd(rbpn[0][1], 0.8372382772630962111e-3, 1.0e-14, "eraPnm06a", "12")
+  vvd(rbpn[0][2], 0.3639684771140623099e-3, 1.0e-14, "eraPnm06a", "13")
+  vvd(rbpn[1][0], -0.8372533744743683605e-3, 1.0e-14, "eraPnm06a", "21")
+  vvd(rbpn[1][1], 0.9999996486492861646, 1.0e-12, "eraPnm06a", "22")
+  vvd(rbpn[1][2], 0.4132905944611019498e-4, 1.0e-14, "eraPnm06a", "23")
+  vvd(rbpn[2][0], -0.3639337469629464969e-3, 1.0e-14, "eraPnm06a", "31")
+  vvd(rbpn[2][1], -0.4163377605910663999e-4, 1.0e-14, "eraPnm06a", "32")
+  vvd(rbpn[2][2], 0.9999999329094260057, 1.0e-12, "eraPnm06a", "33")
+}
+
+///|
+test "pnm80" {
+  let rmatpn = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  pnm80(2400000.5, 50123.9999, rmatpn)
+  vvd(rmatpn[0][0], 0.9999995831934611169, 1.0e-12, "eraPnm80", "11")
+  vvd(rmatpn[0][1], 0.8373654045728124011e-3, 1.0e-14, "eraPnm80", "12")
+  vvd(rmatpn[0][2], 0.3639121916933106191e-3, 1.0e-14, "eraPnm80", "13")
+  vvd(rmatpn[1][0], -0.8373804896118301316e-3, 1.0e-14, "eraPnm80", "21")
+  vvd(rmatpn[1][1], 0.9999996485439674092, 1.0e-12, "eraPnm80", "22")
+  vvd(rmatpn[1][2], 0.4130202510421549752e-4, 1.0e-14, "eraPnm80", "23")
+  vvd(rmatpn[2][0], -0.3638774789072144473e-3, 1.0e-14, "eraPnm80", "31")
+  vvd(rmatpn[2][1], -0.4160674085851722359e-4, 1.0e-14, "eraPnm80", "32")
+  vvd(rmatpn[2][2], 0.9999999329310274805, 1.0e-12, "eraPnm80", "33")
+}
+
+///|
 test "ppp" {
   let a = FixedArray::make(3, 0.0)
   let b = FixedArray::make(3, 0.0)
@@ -1366,6 +2301,39 @@ test "ppsp" {
   vvd(apsb[0], 7.0, 1.0e-12, "eraPpsp", "0")
   vvd(apsb[1], 17.0, 1.0e-12, "eraPpsp", "1")
   vvd(apsb[2], 23.0, 1.0e-12, "eraPpsp", "2")
+}
+
+///|
+test "pr00" {
+  let mut dpsipr = 0.0
+  let mut depspr = 0.0
+  let (tr_0, tr_1) = pr00(2400000.5, 53736.0)
+  dpsipr = tr_0
+  depspr = tr_1
+  vvd(dpsipr, -0.8716465172668347629e-7, 1.0e-22, "eraPr00", "dpsipr")
+  vvd(depspr, -0.7342018386722813087e-8, 1.0e-22, "eraPr00", "depspr")
+}
+
+///|
+test "prec76" {
+  let mut ep01 = 0.0
+  let mut ep02 = 0.0
+  let mut ep11 = 0.0
+  let mut ep12 = 0.0
+  let mut zeta = 0.0
+  let mut z = 0.0
+  let mut theta = 0.0
+  ep01 = 2400000.5
+  ep02 = 33282.0
+  ep11 = 2400000.5
+  ep12 = 51544.0
+  let (tr_0, tr_1, tr_2) = prec76(ep01, ep02, ep11, ep12)
+  zeta = tr_0
+  z = tr_1
+  theta = tr_2
+  vvd(zeta, 0.5588961642000161243e-2, 1.0e-12, "eraPrec76", "zeta")
+  vvd(z, 0.5589922365870680624e-2, 1.0e-12, "eraPrec76", "z")
+  vvd(theta, 0.4858945471687296760e-2, 1.0e-12, "eraPrec76", "theta")
 }
 
 ///|
