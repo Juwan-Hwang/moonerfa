@@ -1,0 +1,6 @@
+import {
+  "Juwan-Hwang/moonerfa" @erfa,
+  "Juwan-Hwang/moonerfa/astro",
+}
+
+pkgtype(kind: "executable")

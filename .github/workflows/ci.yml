@@ -27,6 +27,8 @@ jobs:
         run: moon test --target wasm
       - name: Test (js)
         run: moon test --target js
+      - name: Run the example tour (js)
+        run: moon run src/examples/tour --target js
       - name: Test (native)
         run: moon test --target native
 

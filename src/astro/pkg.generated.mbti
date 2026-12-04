@@ -32,7 +32,8 @@ pub fn EarthLocation::to_geocentric(Self) -> (Double, Double, Double)
 
 pub(all) enum Frame {
   ICRS
-  FK5J2000
+  FK5(Double)
+  FK4
   Galactic
   AltAz(Time, EarthLocation, Observing)
 }

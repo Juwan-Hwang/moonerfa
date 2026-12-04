@@ -218,11 +218,13 @@ fn check_dir(
 
 # ---- SkyCoord: transforms between frames, separation, position angle ----
 from astropy.coordinates import Galactic, ICRS
-P = 100
-fr = {0: ICRS(), 1: FK5(equinox='J2000'), 2: Galactic()}
+P = 200
+from astropy.coordinates import FK4
+fr = {0: ICRS(), 1: FK5(equinox='J2000'), 2: Galactic(),
+      3: FK5(equinox='J2025.5'), 4: FK5(equinox='J1975'), 5: FK4(equinox='B1950', obstime='B1950')}  # explicit: a default FK4() would inherit the source frame's equinox
 vals = []
 for i in range(P):
-    fa, fb = int(rng.integers(0, 3)), int(rng.integers(0, 3))
+    fa, fb = int(rng.integers(0, 6)), int(rng.integers(0, 6))
     la, ba = rng.uniform(0, 2 * np.pi), np.arcsin(rng.uniform(-1, 1))
     lb, bb = rng.uniform(0, 2 * np.pi), np.arcsin(rng.uniform(-1, 1))
     a = SkyCoord(la * u.rad, ba * u.rad, frame=fr[fa])
@@ -233,14 +235,15 @@ for i in range(P):
     lon, lat = at.spherical.lon.rad, at.spherical.lat.rad
     vals += [b(x) for x in (fa, fb, la, ba, lb, bb, lon, lat, sep, pa)]
 out.append(f"""///|
-/// Per case: frame of a, frame of b (0 ICRS, 1 FK5 J2000, 2 Galactic), a's
+/// Per case: frame of a, frame of b (0 ICRS, 1 FK5 J2000, 2 Galactic,
+/// 3 FK5 J2025.5, 4 FK5 J1975, 5 FK4 B1950), a's
 /// lon, lat, b's lon, lat, then Astropy's a.transform_to(b's frame) lon, lat,
 /// a.separation(b) and a.position_angle(b) (radians).
 let skycoord_ref : FixedArray[UInt64] = {arr(vals)}
 
 ///|
 test "astropy SkyCoord" {{
-  let frames = [ICRS, FK5J2000, Galactic]
+  let frames = [ICRS, FK5(2000.0), Galactic, FK5(2025.5), FK5(1975.0), FK4]
   let r = skycoord_ref
   for o = 0; o < r.length(); o = o + 10 {{
     let v = fn(i) {{ r[o + i].reinterpret_as_double() }}
@@ -248,10 +251,13 @@ test "astropy SkyCoord" {{
     let fb = frames[v(1).to_int()]
     let a = SkyCoord::new(v(2), v(3), fa)
     let bc = SkyCoord::new(v(4), v(5), fb)
+    // FK4 goes through ERFA's eraFk45z/eraFk54z, which differ from Astropy's
+    // FK4 formulation by up to ~1.5 mas (measured); 1e-8 rad is ~2 mas.
+    let tol = if v(0) == 5.0 || v(1) == 5.0 {{ 1.0e-8 }} else {{ 1.0e-13 }}
     let at = a.transform_to(fb).unwrap()
-    check_dir("transform_to", Spherical::{{ lon: at.lon, lat: at.lat }}, v(6), v(7), 1.0e-13)
+    check_dir("transform_to \\{{v(0)}}->\\{{v(1)}}", Spherical::{{ lon: at.lon, lat: at.lat }}, v(6), v(7), tol)
     let sep = a.separation(bc).unwrap()
-    if !((sep - v(8)).abs() <= 1.0e-13) {{
+    if !((sep - v(8)).abs() <= tol) {{
       fail("separation: got \\{{sep}}, want \\{{v(8)}}")
     }}
     let pa = a.position_angle(bc).unwrap()
@@ -260,7 +266,7 @@ test "astropy SkyCoord" {{
       d = (d - 6.283185307179586).abs()
     }}
     // The position angle is ill-conditioned when the points nearly coincide.
-    if !(d <= 1.0e-12 / sep.max(1.0e-3)) {{
+    if !(d <= tol * 10.0 / sep.max(1.0e-3)) {{
       fail("position_angle: got \\{{pa}}, want \\{{v(9)}}")
     }}
   }}
