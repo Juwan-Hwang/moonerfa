@@ -224,6 +224,377 @@ test "apcg13" {
 }
 
 ///|
+test "apci" {
+  let mut date1 = 0.0
+  let mut date2 = 0.0
+  let ebpv = FixedArray::makei(2, fn(_) { FixedArray::make(3, 0.0) })
+  let ehp = FixedArray::make(3, 0.0)
+  let mut x = 0.0
+  let mut y = 0.0
+  let mut s = 0.0
+  let astrom = Astrom::new()
+  date1 = 2456165.5
+  date2 = 0.401182685
+  ebpv[0][0] = 0.901310875
+  ebpv[0][1] = -0.417402664
+  ebpv[0][2] = -0.180982288
+  ebpv[1][0] = 0.00742727954
+  ebpv[1][1] = 0.0140507459
+  ebpv[1][2] = 0.00609045792
+  ehp[0] = 0.903358544
+  ehp[1] = -0.415395237
+  ehp[2] = -0.180084014
+  x = 0.0013122272
+  y = -2.92808623e-5
+  s = 3.05749468e-8
+  apci(date1, date2, ebpv, ehp, x, y, s, astrom)
+  vvd(astrom.pmt, 12.65133794027378508, 1.0e-11, "eraApci", "pmt")
+  vvd(astrom.eb[0], 0.901310875, 1.0e-12, "eraApci", "eb(1)")
+  vvd(astrom.eb[1], -0.417402664, 1.0e-12, "eraApci", "eb(2)")
+  vvd(astrom.eb[2], -0.180982288, 1.0e-12, "eraApci", "eb(3)")
+  vvd(astrom.eh[0], 0.8940025429324143045, 1.0e-12, "eraApci", "eh(1)")
+  vvd(astrom.eh[1], -0.4110930268679817955, 1.0e-12, "eraApci", "eh(2)")
+  vvd(astrom.eh[2], -0.1782189004872870264, 1.0e-12, "eraApci", "eh(3)")
+  vvd(astrom.em, 1.010465295811013146, 1.0e-12, "eraApci", "em")
+  vvd(astrom.v[0], 0.4289638913597693554e-4, 1.0e-16, "eraApci", "v(1)")
+  vvd(astrom.v[1], 0.8115034051581320575e-4, 1.0e-16, "eraApci", "v(2)")
+  vvd(astrom.v[2], 0.3517555136380563427e-4, 1.0e-16, "eraApci", "v(3)")
+  vvd(astrom.bm1, 0.9999999951686012981, 1.0e-12, "eraApci", "bm1")
+  vvd(astrom.bpn[0][0], 0.9999991390295159156, 1.0e-12, "eraApci", "bpn(1,1)")
+  vvd(
+    astrom.bpn[1][0],
+    0.4978650072505016932e-7,
+    1.0e-12,
+    "eraApci",
+    "bpn(2,1)",
+  )
+  vvd(
+    astrom.bpn[2][0],
+    0.1312227200000000000e-2,
+    1.0e-12,
+    "eraApci",
+    "bpn(3,1)",
+  )
+  vvd(
+    astrom.bpn[0][1],
+    -0.1136336653771609630e-7,
+    1.0e-12,
+    "eraApci",
+    "bpn(1,2)",
+  )
+  vvd(astrom.bpn[1][1], 0.9999999995713154868, 1.0e-12, "eraApci", "bpn(2,2)")
+  vvd(
+    astrom.bpn[2][1],
+    -0.2928086230000000000e-4,
+    1.0e-12,
+    "eraApci",
+    "bpn(3,2)",
+  )
+  vvd(
+    astrom.bpn[0][2],
+    -0.1312227200895260194e-2,
+    1.0e-12,
+    "eraApci",
+    "bpn(1,3)",
+  )
+  vvd(
+    astrom.bpn[1][2],
+    0.2928082217872315680e-4,
+    1.0e-12,
+    "eraApci",
+    "bpn(2,3)",
+  )
+  vvd(astrom.bpn[2][2], 0.9999991386008323373, 1.0e-12, "eraApci", "bpn(3,3)")
+}
+
+///|
+test "apci13" {
+  let mut date1 = 0.0
+  let mut date2 = 0.0
+  let mut eo = 0.0
+  let astrom = Astrom::new()
+  date1 = 2456165.5
+  date2 = 0.401182685
+  eo = apci13(date1, date2, astrom)
+  vvd(astrom.pmt, 12.65133794027378508, 1.0e-11, "eraApci13", "pmt")
+  vvd(astrom.eb[0], 0.9013108747340644755, 1.0e-12, "eraApci13", "eb(1)")
+  vvd(astrom.eb[1], -0.4174026640406119957, 1.0e-12, "eraApci13", "eb(2)")
+  vvd(astrom.eb[2], -0.1809822877867817771, 1.0e-12, "eraApci13", "eb(3)")
+  vvd(astrom.eh[0], 0.8940025429255499549, 1.0e-12, "eraApci13", "eh(1)")
+  vvd(astrom.eh[1], -0.4110930268331896318, 1.0e-12, "eraApci13", "eh(2)")
+  vvd(astrom.eh[2], -0.1782189006019749850, 1.0e-12, "eraApci13", "eh(3)")
+  vvd(astrom.em, 1.010465295964664178, 1.0e-12, "eraApci13", "em")
+  vvd(astrom.v[0], 0.4289638912941341125e-4, 1.0e-16, "eraApci13", "v(1)")
+  vvd(astrom.v[1], 0.8115034032405042132e-4, 1.0e-16, "eraApci13", "v(2)")
+  vvd(astrom.v[2], 0.3517555135536470279e-4, 1.0e-16, "eraApci13", "v(3)")
+  vvd(astrom.bm1, 0.9999999951686013142, 1.0e-12, "eraApci13", "bm1")
+  vvd(astrom.bpn[0][0], 0.9999992060376761710, 1.0e-12, "eraApci13", "bpn(1,1)")
+  vvd(
+    astrom.bpn[1][0],
+    0.4124244860106037157e-7,
+    1.0e-12,
+    "eraApci13",
+    "bpn(2,1)",
+  )
+  vvd(
+    astrom.bpn[2][0],
+    0.1260128571051709670e-2,
+    1.0e-12,
+    "eraApci13",
+    "bpn(3,1)",
+  )
+  vvd(
+    astrom.bpn[0][1],
+    -0.1282291987222130690e-7,
+    1.0e-12,
+    "eraApci13",
+    "bpn(1,2)",
+  )
+  vvd(astrom.bpn[1][1], 0.9999999997456835325, 1.0e-12, "eraApci13", "bpn(2,2)")
+  vvd(
+    astrom.bpn[2][1],
+    -0.2255288829420524935e-4,
+    1.0e-12,
+    "eraApci13",
+    "bpn(3,2)",
+  )
+  vvd(
+    astrom.bpn[0][2],
+    -0.1260128571661374559e-2,
+    1.0e-12,
+    "eraApci13",
+    "bpn(1,3)",
+  )
+  vvd(
+    astrom.bpn[1][2],
+    0.2255285422953395494e-4,
+    1.0e-12,
+    "eraApci13",
+    "bpn(2,3)",
+  )
+  vvd(astrom.bpn[2][2], 0.9999992057833604343, 1.0e-12, "eraApci13", "bpn(3,3)")
+  vvd(eo, -0.2900618712657375647e-2, 1.0e-12, "eraApci13", "eo")
+}
+
+///|
+test "apco" {
+  let mut date1 = 0.0
+  let mut date2 = 0.0
+  let ebpv = FixedArray::makei(2, fn(_) { FixedArray::make(3, 0.0) })
+  let ehp = FixedArray::make(3, 0.0)
+  let mut x = 0.0
+  let mut y = 0.0
+  let mut s = 0.0
+  let mut theta = 0.0
+  let mut elong = 0.0
+  let mut phi = 0.0
+  let mut hm = 0.0
+  let mut xp = 0.0
+  let mut yp = 0.0
+  let mut sp = 0.0
+  let mut refa = 0.0
+  let mut refb = 0.0
+  let astrom = Astrom::new()
+  date1 = 2456384.5
+  date2 = 0.970031644
+  ebpv[0][0] = -0.974170438
+  ebpv[0][1] = -0.211520082
+  ebpv[0][2] = -0.0917583024
+  ebpv[1][0] = 0.00364365824
+  ebpv[1][1] = -0.0154287319
+  ebpv[1][2] = -0.00668922024
+  ehp[0] = -0.973458265
+  ehp[1] = -0.209215307
+  ehp[2] = -0.0906996477
+  x = 0.0013122272
+  y = -2.92808623e-5
+  s = 3.05749468e-8
+  theta = 3.14540971
+  elong = -0.527800806
+  phi = -1.2345856
+  hm = 2738.0
+  xp = 2.47230737e-7
+  yp = 1.82640464e-6
+  sp = -3.01974337e-11
+  refa = 0.000201418779
+  refb = -2.36140831e-7
+  apco(
+    date1, date2, ebpv, ehp, x, y, s, theta, elong, phi, hm, xp, yp, sp, refa, refb,
+    astrom,
+  )
+  vvd(astrom.pmt, 13.25248468622587269, 1.0e-11, "eraApco", "pmt")
+  vvd(astrom.eb[0], -0.9741827110630322720, 1.0e-12, "eraApco", "eb(1)")
+  vvd(astrom.eb[1], -0.2115130190135344832, 1.0e-12, "eraApco", "eb(2)")
+  vvd(astrom.eb[2], -0.09179840186949532298, 1.0e-12, "eraApco", "eb(3)")
+  vvd(astrom.eh[0], -0.9736425571689739035, 1.0e-12, "eraApco", "eh(1)")
+  vvd(astrom.eh[1], -0.2092452125849330936, 1.0e-12, "eraApco", "eh(2)")
+  vvd(astrom.eh[2], -0.09075578152243272599, 1.0e-12, "eraApco", "eh(3)")
+  vvd(astrom.em, 0.9998233241709957653, 1.0e-12, "eraApco", "em")
+  vvd(astrom.v[0], 0.2078704992916728762e-4, 1.0e-16, "eraApco", "v(1)")
+  vvd(astrom.v[1], -0.8955360107151952319e-4, 1.0e-16, "eraApco", "v(2)")
+  vvd(astrom.v[2], -0.3863338994288951082e-4, 1.0e-16, "eraApco", "v(3)")
+  vvd(astrom.bm1, 0.9999999950277561236, 1.0e-12, "eraApco", "bm1")
+  vvd(astrom.bpn[0][0], 0.9999991390295159156, 1.0e-12, "eraApco", "bpn(1,1)")
+  vvd(
+    astrom.bpn[1][0],
+    0.4978650072505016932e-7,
+    1.0e-12,
+    "eraApco",
+    "bpn(2,1)",
+  )
+  vvd(
+    astrom.bpn[2][0],
+    0.1312227200000000000e-2,
+    1.0e-12,
+    "eraApco",
+    "bpn(3,1)",
+  )
+  vvd(
+    astrom.bpn[0][1],
+    -0.1136336653771609630e-7,
+    1.0e-12,
+    "eraApco",
+    "bpn(1,2)",
+  )
+  vvd(astrom.bpn[1][1], 0.9999999995713154868, 1.0e-12, "eraApco", "bpn(2,2)")
+  vvd(
+    astrom.bpn[2][1],
+    -0.2928086230000000000e-4,
+    1.0e-12,
+    "eraApco",
+    "bpn(3,2)",
+  )
+  vvd(
+    astrom.bpn[0][2],
+    -0.1312227200895260194e-2,
+    1.0e-12,
+    "eraApco",
+    "bpn(1,3)",
+  )
+  vvd(
+    astrom.bpn[1][2],
+    0.2928082217872315680e-4,
+    1.0e-12,
+    "eraApco",
+    "bpn(2,3)",
+  )
+  vvd(astrom.bpn[2][2], 0.9999991386008323373, 1.0e-12, "eraApco", "bpn(3,3)")
+  vvd(astrom.along, -0.5278008060295995734, 1.0e-12, "eraApco", "along")
+  vvd(astrom.xpl, 0.1133427418130752958e-5, 1.0e-17, "eraApco", "xpl")
+  vvd(astrom.ypl, 0.1453347595780646207e-5, 1.0e-17, "eraApco", "ypl")
+  vvd(astrom.sphi, -0.9440115679003211329, 1.0e-12, "eraApco", "sphi")
+  vvd(astrom.cphi, 0.3299123514971474711, 1.0e-12, "eraApco", "cphi")
+  vvd(astrom.diurab, 0.0, 0.0, "eraApco", "diurab")
+  vvd(astrom.eral, 2.617608903970400427, 1.0e-12, "eraApco", "eral")
+  vvd(astrom.refa, 0.2014187790000000000e-3, 1.0e-15, "eraApco", "refa")
+  vvd(astrom.refb, -0.2361408310000000000e-6, 1.0e-18, "eraApco", "refb")
+}
+
+///|
+test "apco13" {
+  let mut utc1 = 0.0
+  let mut utc2 = 0.0
+  let mut dut1 = 0.0
+  let mut elong = 0.0
+  let mut phi = 0.0
+  let mut hm = 0.0
+  let mut xp = 0.0
+  let mut yp = 0.0
+  let mut phpa = 0.0
+  let mut tc = 0.0
+  let mut rh = 0.0
+  let mut wl = 0.0
+  let mut eo = 0.0
+  let astrom = Astrom::new()
+  let mut j = 0
+  utc1 = 2456384.5
+  utc2 = 0.969254051
+  dut1 = 0.1550675
+  elong = -0.527800806
+  phi = -1.2345856
+  hm = 2738.0
+  xp = 2.47230737e-7
+  yp = 1.82640464e-6
+  phpa = 731.0
+  tc = 12.8
+  rh = 0.59
+  wl = 0.55
+  let (tr_0, tr_1) = apco13(
+    utc1, utc2, dut1, elong, phi, hm, xp, yp, phpa, tc, rh, wl, astrom,
+  )
+  j = tr_0
+  eo = tr_1
+  vvd(astrom.pmt, 13.25248468622475727, 1.0e-11, "eraApco13", "pmt")
+  vvd(astrom.eb[0], -0.9741827107320875162, 1.0e-12, "eraApco13", "eb(1)")
+  vvd(astrom.eb[1], -0.2115130190489716682, 1.0e-12, "eraApco13", "eb(2)")
+  vvd(astrom.eb[2], -0.09179840189496755339, 1.0e-12, "eraApco13", "eb(3)")
+  vvd(astrom.eh[0], -0.9736425572586935247, 1.0e-12, "eraApco13", "eh(1)")
+  vvd(astrom.eh[1], -0.2092452121603336166, 1.0e-12, "eraApco13", "eh(2)")
+  vvd(astrom.eh[2], -0.09075578153885665295, 1.0e-12, "eraApco13", "eh(3)")
+  vvd(astrom.em, 0.9998233240913898141, 1.0e-12, "eraApco13", "em")
+  vvd(astrom.v[0], 0.2078704994520489246e-4, 1.0e-16, "eraApco13", "v(1)")
+  vvd(astrom.v[1], -0.8955360133238868938e-4, 1.0e-16, "eraApco13", "v(2)")
+  vvd(astrom.v[2], -0.3863338993055887398e-4, 1.0e-16, "eraApco13", "v(3)")
+  vvd(astrom.bm1, 0.9999999950277561004, 1.0e-12, "eraApco13", "bm1")
+  vvd(astrom.bpn[0][0], 0.9999991390295147999, 1.0e-12, "eraApco13", "bpn(1,1)")
+  vvd(
+    astrom.bpn[1][0],
+    0.4978650075315529277e-7,
+    1.0e-12,
+    "eraApco13",
+    "bpn(2,1)",
+  )
+  vvd(
+    astrom.bpn[2][0],
+    0.001312227200850293372,
+    1.0e-12,
+    "eraApco13",
+    "bpn(3,1)",
+  )
+  vvd(
+    astrom.bpn[0][1],
+    -0.1136336652812486604e-7,
+    1.0e-12,
+    "eraApco13",
+    "bpn(1,2)",
+  )
+  vvd(astrom.bpn[1][1], 0.9999999995713154865, 1.0e-12, "eraApco13", "bpn(2,2)")
+  vvd(
+    astrom.bpn[2][1],
+    -0.2928086230975367296e-4,
+    1.0e-12,
+    "eraApco13",
+    "bpn(3,2)",
+  )
+  vvd(
+    astrom.bpn[0][2],
+    -0.001312227201745553566,
+    1.0e-12,
+    "eraApco13",
+    "bpn(1,3)",
+  )
+  vvd(
+    astrom.bpn[1][2],
+    0.2928082218847679162e-4,
+    1.0e-12,
+    "eraApco13",
+    "bpn(2,3)",
+  )
+  vvd(astrom.bpn[2][2], 0.9999991386008312212, 1.0e-12, "eraApco13", "bpn(3,3)")
+  vvd(astrom.along, -0.5278008060295995733, 1.0e-12, "eraApco13", "along")
+  vvd(astrom.xpl, 0.1133427418130752958e-5, 1.0e-17, "eraApco13", "xpl")
+  vvd(astrom.ypl, 0.1453347595780646207e-5, 1.0e-17, "eraApco13", "ypl")
+  vvd(astrom.sphi, -0.9440115679003211329, 1.0e-12, "eraApco13", "sphi")
+  vvd(astrom.cphi, 0.3299123514971474711, 1.0e-12, "eraApco13", "cphi")
+  vvd(astrom.diurab, 0.0, 0.0, "eraApco13", "diurab")
+  vvd(astrom.eral, 2.617608909189664000, 1.0e-12, "eraApco13", "eral")
+  vvd(astrom.refa, 0.2014187785940396921e-3, 1.0e-15, "eraApco13", "refa")
+  vvd(astrom.refb, -0.2361408314943696227e-6, 1.0e-18, "eraApco13", "refb")
+  vvd(eo, -0.003020548354802412839, 1.0e-14, "eraApco13", "eo")
+  viv(j, 0, "eraApco13", "j")
+}
+
+///|
 test "apcs" {
   let mut date1 = 0.0
   let mut date2 = 0.0
@@ -330,6 +701,724 @@ test "aper13" {
   ut12 = 0.401182685
   aper13(ut11, ut12, astrom)
   vvd(astrom.eral, 3.316236661789694933, 1.0e-12, "eraAper13", "pmt")
+}
+
+///|
+test "apio" {
+  let mut sp = 0.0
+  let mut theta = 0.0
+  let mut elong = 0.0
+  let mut phi = 0.0
+  let mut hm = 0.0
+  let mut xp = 0.0
+  let mut yp = 0.0
+  let mut refa = 0.0
+  let mut refb = 0.0
+  let astrom = Astrom::new()
+  sp = -3.01974337e-11
+  theta = 3.14540971
+  elong = -0.527800806
+  phi = -1.2345856
+  hm = 2738.0
+  xp = 2.47230737e-7
+  yp = 1.82640464e-6
+  refa = 0.000201418779
+  refb = -2.36140831e-7
+  apio(sp, theta, elong, phi, hm, xp, yp, refa, refb, astrom)
+  vvd(astrom.along, -0.5278008060295995734, 1.0e-12, "eraApio", "along")
+  vvd(astrom.xpl, 0.1133427418130752958e-5, 1.0e-17, "eraApio", "xpl")
+  vvd(astrom.ypl, 0.1453347595780646207e-5, 1.0e-17, "eraApio", "ypl")
+  vvd(astrom.sphi, -0.9440115679003211329, 1.0e-12, "eraApio", "sphi")
+  vvd(astrom.cphi, 0.3299123514971474711, 1.0e-12, "eraApio", "cphi")
+  vvd(astrom.diurab, 0.5135843661699913529e-6, 1.0e-12, "eraApio", "diurab")
+  vvd(astrom.eral, 2.617608903970400427, 1.0e-12, "eraApio", "eral")
+  vvd(astrom.refa, 0.2014187790000000000e-3, 1.0e-15, "eraApio", "refa")
+  vvd(astrom.refb, -0.2361408310000000000e-6, 1.0e-18, "eraApio", "refb")
+}
+
+///|
+test "apio13" {
+  let mut utc1 = 0.0
+  let mut utc2 = 0.0
+  let mut dut1 = 0.0
+  let mut elong = 0.0
+  let mut phi = 0.0
+  let mut hm = 0.0
+  let mut xp = 0.0
+  let mut yp = 0.0
+  let mut phpa = 0.0
+  let mut tc = 0.0
+  let mut rh = 0.0
+  let mut wl = 0.0
+  let mut j = 0
+  let astrom = Astrom::new()
+  utc1 = 2456384.5
+  utc2 = 0.969254051
+  dut1 = 0.1550675
+  elong = -0.527800806
+  phi = -1.2345856
+  hm = 2738.0
+  xp = 2.47230737e-7
+  yp = 1.82640464e-6
+  phpa = 731.0
+  tc = 12.8
+  rh = 0.59
+  wl = 0.55
+  j = apio13(utc1, utc2, dut1, elong, phi, hm, xp, yp, phpa, tc, rh, wl, astrom)
+  vvd(astrom.along, -0.5278008060295995733, 1.0e-12, "eraApio13", "along")
+  vvd(astrom.xpl, 0.1133427418130752958e-5, 1.0e-17, "eraApio13", "xpl")
+  vvd(astrom.ypl, 0.1453347595780646207e-5, 1.0e-17, "eraApio13", "ypl")
+  vvd(astrom.sphi, -0.9440115679003211329, 1.0e-12, "eraApio13", "sphi")
+  vvd(astrom.cphi, 0.3299123514971474711, 1.0e-12, "eraApio13", "cphi")
+  vvd(astrom.diurab, 0.5135843661699913529e-6, 1.0e-12, "eraApio13", "diurab")
+  vvd(astrom.eral, 2.617608909189664000, 1.0e-12, "eraApio13", "eral")
+  vvd(astrom.refa, 0.2014187785940396921e-3, 1.0e-15, "eraApio13", "refa")
+  vvd(astrom.refb, -0.2361408314943696227e-6, 1.0e-18, "eraApio13", "refb")
+  viv(j, 0, "eraApio13", "j")
+}
+
+///|
+test "atcc13" {
+  let mut rc = 0.0
+  let mut dc = 0.0
+  let mut pr = 0.0
+  let mut pd = 0.0
+  let mut px = 0.0
+  let mut rv = 0.0
+  let mut date1 = 0.0
+  let mut date2 = 0.0
+  let mut ra = 0.0
+  let mut da = 0.0
+  rc = 2.71
+  dc = 0.174
+  pr = 1.0e-5
+  pd = 5.0e-6
+  px = 0.1
+  rv = 55.0
+  date1 = 2456165.5
+  date2 = 0.401182685
+  let (tr_0, tr_1) = atcc13(rc, dc, pr, pd, px, rv, date1, date2)
+  ra = tr_0
+  da = tr_1
+  vvd(ra, 2.710126504531372384, 1.0e-12, "eraAtcc13", "ra")
+  vvd(da, 0.1740632537628350152, 1.0e-12, "eraAtcc13", "da")
+}
+
+///|
+test "atccq" {
+  let mut date1 = 0.0
+  let mut date2 = 0.0
+  let mut eo = 0.0
+  let mut rc = 0.0
+  let mut dc = 0.0
+  let mut pr = 0.0
+  let mut pd = 0.0
+  let mut px = 0.0
+  let mut rv = 0.0
+  let mut ra = 0.0
+  let mut da = 0.0
+  let astrom = Astrom::new()
+  date1 = 2456165.5
+  date2 = 0.401182685
+  eo = apci13(date1, date2, astrom)
+  rc = 2.71
+  dc = 0.174
+  pr = 1.0e-5
+  pd = 5.0e-6
+  px = 0.1
+  rv = 55.0
+  let (tr_0, tr_1) = atccq(rc, dc, pr, pd, px, rv, astrom)
+  ra = tr_0
+  da = tr_1
+  vvd(ra, 2.710126504531372384, 1.0e-12, "eraAtccq", "ra")
+  vvd(da, 0.1740632537628350152, 1.0e-12, "eraAtccq", "da")
+}
+
+///|
+test "atci13" {
+  let mut rc = 0.0
+  let mut dc = 0.0
+  let mut pr = 0.0
+  let mut pd = 0.0
+  let mut px = 0.0
+  let mut rv = 0.0
+  let mut date1 = 0.0
+  let mut date2 = 0.0
+  let mut ri = 0.0
+  let mut di = 0.0
+  let mut eo = 0.0
+  rc = 2.71
+  dc = 0.174
+  pr = 1.0e-5
+  pd = 5.0e-6
+  px = 0.1
+  rv = 55.0
+  date1 = 2456165.5
+  date2 = 0.401182685
+  let (tr_0, tr_1, tr_2) = atci13(rc, dc, pr, pd, px, rv, date1, date2)
+  ri = tr_0
+  di = tr_1
+  eo = tr_2
+  vvd(ri, 2.710121572968696744, 1.0e-12, "eraAtci13", "ri")
+  vvd(di, 0.1729371367219539137, 1.0e-12, "eraAtci13", "di")
+  vvd(eo, -0.002900618712657375647, 1.0e-14, "eraAtci13", "eo")
+}
+
+///|
+test "atciq" {
+  let mut date1 = 0.0
+  let mut date2 = 0.0
+  let mut eo = 0.0
+  let mut rc = 0.0
+  let mut dc = 0.0
+  let mut pr = 0.0
+  let mut pd = 0.0
+  let mut px = 0.0
+  let mut rv = 0.0
+  let mut ri = 0.0
+  let mut di = 0.0
+  let astrom = Astrom::new()
+  date1 = 2456165.5
+  date2 = 0.401182685
+  eo = apci13(date1, date2, astrom)
+  rc = 2.71
+  dc = 0.174
+  pr = 1.0e-5
+  pd = 5.0e-6
+  px = 0.1
+  rv = 55.0
+  let (tr_0, tr_1) = atciq(rc, dc, pr, pd, px, rv, astrom)
+  ri = tr_0
+  di = tr_1
+  vvd(ri, 2.710121572968696744, 1.0e-12, "eraAtciq", "ri")
+  vvd(di, 0.1729371367219539137, 1.0e-12, "eraAtciq", "di")
+}
+
+///|
+test "atciqn" {
+  let b = FixedArray::makei(3, fn(_) { LdBody::new() })
+  let mut date1 = 0.0
+  let mut date2 = 0.0
+  let mut eo = 0.0
+  let mut rc = 0.0
+  let mut dc = 0.0
+  let mut pr = 0.0
+  let mut pd = 0.0
+  let mut px = 0.0
+  let mut rv = 0.0
+  let mut ri = 0.0
+  let mut di = 0.0
+  let astrom = Astrom::new()
+  date1 = 2456165.5
+  date2 = 0.401182685
+  eo = apci13(date1, date2, astrom)
+  rc = 2.71
+  dc = 0.174
+  pr = 1.0e-5
+  pd = 5.0e-6
+  px = 0.1
+  rv = 55.0
+  b[0].bm = 0.00028574
+  b[0].dl = 3.0e-10
+  b[0].pv[0][0] = -7.81014427
+  b[0].pv[0][1] = -5.60956681
+  b[0].pv[0][2] = -1.98079819
+  b[0].pv[1][0] = 0.0030723249
+  b[0].pv[1][1] = -0.00406995477
+  b[0].pv[1][2] = -0.00181335842
+  b[1].bm = 0.00095435
+  b[1].dl = 3.0e-9
+  b[1].pv[0][0] = 0.738098796
+  b[1].pv[0][1] = 4.63658692
+  b[1].pv[0][2] = 1.9693136
+  b[1].pv[1][0] = -0.00755816922
+  b[1].pv[1][1] = 0.00126913722
+  b[1].pv[1][2] = 0.000727999001
+  b[2].bm = 1.0
+  b[2].dl = 6.0e-6
+  b[2].pv[0][0] = -0.000712174377
+  b[2].pv[0][1] = -0.00230478303
+  b[2].pv[0][2] = -0.00105865966
+  b[2].pv[1][0] = 6.29235213e-6
+  b[2].pv[1][1] = -3.30888387e-7
+  b[2].pv[1][2] = -2.96486623e-7
+  let (tr_0, tr_1) = atciqn(rc, dc, pr, pd, px, rv, astrom, 3, b)
+  ri = tr_0
+  di = tr_1
+  vvd(ri, 2.710122008104983335, 1.0e-12, "eraAtciqn", "ri")
+  vvd(di, 0.1729371916492767821, 1.0e-12, "eraAtciqn", "di")
+}
+
+///|
+test "atciqz" {
+  let mut date1 = 0.0
+  let mut date2 = 0.0
+  let mut eo = 0.0
+  let mut rc = 0.0
+  let mut dc = 0.0
+  let mut ri = 0.0
+  let mut di = 0.0
+  let astrom = Astrom::new()
+  date1 = 2456165.5
+  date2 = 0.401182685
+  eo = apci13(date1, date2, astrom)
+  rc = 2.71
+  dc = 0.174
+  let (tr_0, tr_1) = atciqz(rc, dc, astrom)
+  ri = tr_0
+  di = tr_1
+  vvd(ri, 2.709994899247256984, 1.0e-12, "eraAtciqz", "ri")
+  vvd(di, 0.1728740720984931891, 1.0e-12, "eraAtciqz", "di")
+}
+
+///|
+test "atco13" {
+  let mut rc = 0.0
+  let mut dc = 0.0
+  let mut pr = 0.0
+  let mut pd = 0.0
+  let mut px = 0.0
+  let mut rv = 0.0
+  let mut utc1 = 0.0
+  let mut utc2 = 0.0
+  let mut dut1 = 0.0
+  let mut elong = 0.0
+  let mut phi = 0.0
+  let mut hm = 0.0
+  let mut xp = 0.0
+  let mut yp = 0.0
+  let mut phpa = 0.0
+  let mut tc = 0.0
+  let mut rh = 0.0
+  let mut wl = 0.0
+  let mut aob = 0.0
+  let mut zob = 0.0
+  let mut hob = 0.0
+  let mut dob = 0.0
+  let mut rob = 0.0
+  let mut eo = 0.0
+  let mut j = 0
+  rc = 2.71
+  dc = 0.174
+  pr = 1.0e-5
+  pd = 5.0e-6
+  px = 0.1
+  rv = 55.0
+  utc1 = 2456384.5
+  utc2 = 0.969254051
+  dut1 = 0.1550675
+  elong = -0.527800806
+  phi = -1.2345856
+  hm = 2738.0
+  xp = 2.47230737e-7
+  yp = 1.82640464e-6
+  phpa = 731.0
+  tc = 12.8
+  rh = 0.59
+  wl = 0.55
+  let (tr_0, tr_1, tr_2, tr_3, tr_4, tr_5, tr_6) = atco13(
+    rc, dc, pr, pd, px, rv, utc1, utc2, dut1, elong, phi, hm, xp, yp, phpa, tc, rh,
+    wl,
+  )
+  j = tr_0
+  aob = tr_1
+  zob = tr_2
+  hob = tr_3
+  dob = tr_4
+  rob = tr_5
+  eo = tr_6
+  vvd(aob, 0.9251774485485515207e-1, 1.0e-12, "eraAtco13", "aob")
+  vvd(zob, 1.407661405256499357, 1.0e-12, "eraAtco13", "zob")
+  vvd(hob, -0.9265154431529724692e-1, 1.0e-12, "eraAtco13", "hob")
+  vvd(dob, 0.1716626560072526200, 1.0e-12, "eraAtco13", "dob")
+  vvd(rob, 2.710260453504961012, 1.0e-12, "eraAtco13", "rob")
+  vvd(eo, -0.003020548354802412839, 1.0e-14, "eraAtco13", "eo")
+  viv(j, 0, "eraAtco13", "j")
+}
+
+///|
+test "atic13" {
+  let mut ri = 0.0
+  let mut di = 0.0
+  let mut date1 = 0.0
+  let mut date2 = 0.0
+  let mut rc = 0.0
+  let mut dc = 0.0
+  let mut eo = 0.0
+  ri = 2.710121572969038991
+  di = 0.1729371367218230438
+  date1 = 2456165.5
+  date2 = 0.401182685
+  let (tr_0, tr_1, tr_2) = atic13(ri, di, date1, date2)
+  rc = tr_0
+  dc = tr_1
+  eo = tr_2
+  vvd(rc, 2.710126504531716819, 1.0e-12, "eraAtic13", "rc")
+  vvd(dc, 0.1740632537627034482, 1.0e-12, "eraAtic13", "dc")
+  vvd(eo, -0.002900618712657375647, 1.0e-14, "eraAtic13", "eo")
+}
+
+///|
+test "aticq" {
+  let mut date1 = 0.0
+  let mut date2 = 0.0
+  let mut eo = 0.0
+  let mut ri = 0.0
+  let mut di = 0.0
+  let mut rc = 0.0
+  let mut dc = 0.0
+  let astrom = Astrom::new()
+  date1 = 2456165.5
+  date2 = 0.401182685
+  eo = apci13(date1, date2, astrom)
+  ri = 2.710121572969038991
+  di = 0.1729371367218230438
+  let (tr_0, tr_1) = aticq(ri, di, astrom)
+  rc = tr_0
+  dc = tr_1
+  vvd(rc, 2.710126504531716819, 1.0e-12, "eraAticq", "rc")
+  vvd(dc, 0.1740632537627034482, 1.0e-12, "eraAticq", "dc")
+}
+
+///|
+test "aticqn" {
+  let mut date1 = 0.0
+  let mut date2 = 0.0
+  let mut eo = 0.0
+  let mut ri = 0.0
+  let mut di = 0.0
+  let mut rc = 0.0
+  let mut dc = 0.0
+  let b = FixedArray::makei(3, fn(_) { LdBody::new() })
+  let astrom = Astrom::new()
+  date1 = 2456165.5
+  date2 = 0.401182685
+  eo = apci13(date1, date2, astrom)
+  ri = 2.709994899247599271
+  di = 0.1728740720983623469
+  b[0].bm = 0.00028574
+  b[0].dl = 3.0e-10
+  b[0].pv[0][0] = -7.81014427
+  b[0].pv[0][1] = -5.60956681
+  b[0].pv[0][2] = -1.98079819
+  b[0].pv[1][0] = 0.0030723249
+  b[0].pv[1][1] = -0.00406995477
+  b[0].pv[1][2] = -0.00181335842
+  b[1].bm = 0.00095435
+  b[1].dl = 3.0e-9
+  b[1].pv[0][0] = 0.738098796
+  b[1].pv[0][1] = 4.63658692
+  b[1].pv[0][2] = 1.9693136
+  b[1].pv[1][0] = -0.00755816922
+  b[1].pv[1][1] = 0.00126913722
+  b[1].pv[1][2] = 0.000727999001
+  b[2].bm = 1.0
+  b[2].dl = 6.0e-6
+  b[2].pv[0][0] = -0.000712174377
+  b[2].pv[0][1] = -0.00230478303
+  b[2].pv[0][2] = -0.00105865966
+  b[2].pv[1][0] = 6.29235213e-6
+  b[2].pv[1][1] = -3.30888387e-7
+  b[2].pv[1][2] = -2.96486623e-7
+  let (tr_0, tr_1) = aticqn(ri, di, astrom, 3, b)
+  rc = tr_0
+  dc = tr_1
+  vvd(rc, 2.709999575033027333, 1.0e-12, "eraAtciqn", "rc")
+  vvd(dc, 0.1739999656316469990, 1.0e-12, "eraAtciqn", "dc")
+}
+
+///|
+test "atio13" {
+  let mut ri = 0.0
+  let mut di = 0.0
+  let mut utc1 = 0.0
+  let mut utc2 = 0.0
+  let mut dut1 = 0.0
+  let mut elong = 0.0
+  let mut phi = 0.0
+  let mut hm = 0.0
+  let mut xp = 0.0
+  let mut yp = 0.0
+  let mut phpa = 0.0
+  let mut tc = 0.0
+  let mut rh = 0.0
+  let mut wl = 0.0
+  let mut aob = 0.0
+  let mut zob = 0.0
+  let mut hob = 0.0
+  let mut dob = 0.0
+  let mut rob = 0.0
+  let mut j = 0
+  ri = 2.710121572969038991
+  di = 0.1729371367218230438
+  utc1 = 2456384.5
+  utc2 = 0.969254051
+  dut1 = 0.1550675
+  elong = -0.527800806
+  phi = -1.2345856
+  hm = 2738.0
+  xp = 2.47230737e-7
+  yp = 1.82640464e-6
+  phpa = 731.0
+  tc = 12.8
+  rh = 0.59
+  wl = 0.55
+  let (tr_0, tr_1, tr_2, tr_3, tr_4, tr_5) = atio13(
+    ri, di, utc1, utc2, dut1, elong, phi, hm, xp, yp, phpa, tc, rh, wl,
+  )
+  j = tr_0
+  aob = tr_1
+  zob = tr_2
+  hob = tr_3
+  dob = tr_4
+  rob = tr_5
+  vvd(aob, 0.9233952224895122499e-1, 1.0e-12, "eraAtio13", "aob")
+  vvd(zob, 1.407758704513549991, 1.0e-12, "eraAtio13", "zob")
+  vvd(hob, -0.9247619879881698140e-1, 1.0e-12, "eraAtio13", "hob")
+  vvd(dob, 0.1717653435756234676, 1.0e-12, "eraAtio13", "dob")
+  vvd(rob, 2.710085107988480746, 1.0e-12, "eraAtio13", "rob")
+  viv(j, 0, "eraAtio13", "j")
+}
+
+///|
+test "atioq" {
+  let mut utc1 = 0.0
+  let mut utc2 = 0.0
+  let mut dut1 = 0.0
+  let mut elong = 0.0
+  let mut phi = 0.0
+  let mut hm = 0.0
+  let mut xp = 0.0
+  let mut yp = 0.0
+  let mut phpa = 0.0
+  let mut tc = 0.0
+  let mut rh = 0.0
+  let mut wl = 0.0
+  let mut ri = 0.0
+  let mut di = 0.0
+  let mut aob = 0.0
+  let mut zob = 0.0
+  let mut hob = 0.0
+  let mut dob = 0.0
+  let mut rob = 0.0
+  let astrom = Astrom::new()
+  utc1 = 2456384.5
+  utc2 = 0.969254051
+  dut1 = 0.1550675
+  elong = -0.527800806
+  phi = -1.2345856
+  hm = 2738.0
+  xp = 2.47230737e-7
+  yp = 1.82640464e-6
+  phpa = 731.0
+  tc = 12.8
+  rh = 0.59
+  wl = 0.55
+  let _ = apio13(
+    utc1, utc2, dut1, elong, phi, hm, xp, yp, phpa, tc, rh, wl, astrom,
+  )
+  ri = 2.710121572969038991
+  di = 0.1729371367218230438
+  let (tr_0, tr_1, tr_2, tr_3, tr_4) = atioq(ri, di, astrom)
+  aob = tr_0
+  zob = tr_1
+  hob = tr_2
+  dob = tr_3
+  rob = tr_4
+  vvd(aob, 0.9233952224895122499e-1, 1.0e-12, "eraAtioq", "aob")
+  vvd(zob, 1.407758704513549991, 1.0e-12, "eraAtioq", "zob")
+  vvd(hob, -0.9247619879881698140e-1, 1.0e-12, "eraAtioq", "hob")
+  vvd(dob, 0.1717653435756234676, 1.0e-12, "eraAtioq", "dob")
+  vvd(rob, 2.710085107988480746, 1.0e-12, "eraAtioq", "rob")
+}
+
+///|
+test "atoc13" {
+  let mut utc1 = 0.0
+  let mut utc2 = 0.0
+  let mut dut1 = 0.0
+  let mut elong = 0.0
+  let mut phi = 0.0
+  let mut hm = 0.0
+  let mut xp = 0.0
+  let mut yp = 0.0
+  let mut phpa = 0.0
+  let mut tc = 0.0
+  let mut rh = 0.0
+  let mut wl = 0.0
+  let mut ob1 = 0.0
+  let mut ob2 = 0.0
+  let mut rc = 0.0
+  let mut dc = 0.0
+  let mut j = 0
+  utc1 = 2456384.5
+  utc2 = 0.969254051
+  dut1 = 0.1550675
+  elong = -0.527800806
+  phi = -1.2345856
+  hm = 2738.0
+  xp = 2.47230737e-7
+  yp = 1.82640464e-6
+  phpa = 731.0
+  tc = 12.8
+  rh = 0.59
+  wl = 0.55
+  ob1 = 2.710085107986886201
+  ob2 = 0.1717653435758265198
+  let (tr_0, tr_1, tr_2) = atoc13(
+    "R", ob1, ob2, utc1, utc2, dut1, elong, phi, hm, xp, yp, phpa, tc, rh, wl,
+  )
+  j = tr_0
+  rc = tr_1
+  dc = tr_2
+  vvd(rc, 2.709956744659136129, 1.0e-12, "eraAtoc13", "R/rc")
+  vvd(dc, 0.1741696500898471362, 1.0e-12, "eraAtoc13", "R/dc")
+  viv(j, 0, "eraAtoc13", "R/j")
+  ob1 = -0.09247619879782006106
+  ob2 = 0.1717653435758265198
+  let (tr_0, tr_1, tr_2) = atoc13(
+    "H", ob1, ob2, utc1, utc2, dut1, elong, phi, hm, xp, yp, phpa, tc, rh, wl,
+  )
+  j = tr_0
+  rc = tr_1
+  dc = tr_2
+  vvd(rc, 2.709956744659734086, 1.0e-12, "eraAtoc13", "H/rc")
+  vvd(dc, 0.1741696500898471362, 1.0e-12, "eraAtoc13", "H/dc")
+  viv(j, 0, "eraAtoc13", "H/j")
+  ob1 = 0.09233952224794989993
+  ob2 = 1.407758704513722461
+  let (tr_0, tr_1, tr_2) = atoc13(
+    "A", ob1, ob2, utc1, utc2, dut1, elong, phi, hm, xp, yp, phpa, tc, rh, wl,
+  )
+  j = tr_0
+  rc = tr_1
+  dc = tr_2
+  vvd(rc, 2.709956744659734086, 1.0e-12, "eraAtoc13", "A/rc")
+  vvd(dc, 0.1741696500898471366, 1.0e-12, "eraAtoc13", "A/dc")
+  viv(j, 0, "eraAtoc13", "A/j")
+}
+
+///|
+test "atoi13" {
+  let mut utc1 = 0.0
+  let mut utc2 = 0.0
+  let mut dut1 = 0.0
+  let mut elong = 0.0
+  let mut phi = 0.0
+  let mut hm = 0.0
+  let mut xp = 0.0
+  let mut yp = 0.0
+  let mut phpa = 0.0
+  let mut tc = 0.0
+  let mut rh = 0.0
+  let mut wl = 0.0
+  let mut ob1 = 0.0
+  let mut ob2 = 0.0
+  let mut ri = 0.0
+  let mut di = 0.0
+  let mut j = 0
+  utc1 = 2456384.5
+  utc2 = 0.969254051
+  dut1 = 0.1550675
+  elong = -0.527800806
+  phi = -1.2345856
+  hm = 2738.0
+  xp = 2.47230737e-7
+  yp = 1.82640464e-6
+  phpa = 731.0
+  tc = 12.8
+  rh = 0.59
+  wl = 0.55
+  ob1 = 2.710085107986886201
+  ob2 = 0.1717653435758265198
+  let (tr_0, tr_1, tr_2) = atoi13(
+    "R", ob1, ob2, utc1, utc2, dut1, elong, phi, hm, xp, yp, phpa, tc, rh, wl,
+  )
+  j = tr_0
+  ri = tr_1
+  di = tr_2
+  vvd(ri, 2.710121574447540810, 1.0e-12, "eraAtoi13", "R/ri")
+  vvd(di, 0.1729371839116608778, 1.0e-12, "eraAtoi13", "R/di")
+  viv(j, 0, "eraAtoi13", "R/J")
+  ob1 = -0.09247619879782006106
+  ob2 = 0.1717653435758265198
+  let (tr_0, tr_1, tr_2) = atoi13(
+    "H", ob1, ob2, utc1, utc2, dut1, elong, phi, hm, xp, yp, phpa, tc, rh, wl,
+  )
+  j = tr_0
+  ri = tr_1
+  di = tr_2
+  vvd(ri, 2.710121574448138676, 1.0e-12, "eraAtoi13", "H/ri")
+  vvd(di, 0.1729371839116608778, 1.0e-12, "eraAtoi13", "H/di")
+  viv(j, 0, "eraAtoi13", "H/J")
+  ob1 = 0.09233952224794989993
+  ob2 = 1.407758704513722461
+  let (tr_0, tr_1, tr_2) = atoi13(
+    "A", ob1, ob2, utc1, utc2, dut1, elong, phi, hm, xp, yp, phpa, tc, rh, wl,
+  )
+  j = tr_0
+  ri = tr_1
+  di = tr_2
+  vvd(ri, 2.710121574448138676, 1.0e-12, "eraAtoi13", "A/ri")
+  vvd(di, 0.1729371839116608781, 1.0e-12, "eraAtoi13", "A/di")
+  viv(j, 0, "eraAtoi13", "A/J")
+}
+
+///|
+test "atoiq" {
+  let mut utc1 = 0.0
+  let mut utc2 = 0.0
+  let mut dut1 = 0.0
+  let mut elong = 0.0
+  let mut phi = 0.0
+  let mut hm = 0.0
+  let mut xp = 0.0
+  let mut yp = 0.0
+  let mut phpa = 0.0
+  let mut tc = 0.0
+  let mut rh = 0.0
+  let mut wl = 0.0
+  let mut ob1 = 0.0
+  let mut ob2 = 0.0
+  let mut ri = 0.0
+  let mut di = 0.0
+  let astrom = Astrom::new()
+  utc1 = 2456384.5
+  utc2 = 0.969254051
+  dut1 = 0.1550675
+  elong = -0.527800806
+  phi = -1.2345856
+  hm = 2738.0
+  xp = 2.47230737e-7
+  yp = 1.82640464e-6
+  phpa = 731.0
+  tc = 12.8
+  rh = 0.59
+  wl = 0.55
+  let _ = apio13(
+    utc1, utc2, dut1, elong, phi, hm, xp, yp, phpa, tc, rh, wl, astrom,
+  )
+  ob1 = 2.710085107986886201
+  ob2 = 0.1717653435758265198
+  let (tr_0, tr_1) = atoiq("R", ob1, ob2, astrom)
+  ri = tr_0
+  di = tr_1
+  vvd(ri, 2.710121574447540810, 1.0e-12, "eraAtoiq", "R/ri")
+  vvd(di, 0.17293718391166087785, 1.0e-12, "eraAtoiq", "R/di")
+  ob1 = -0.09247619879782006106
+  ob2 = 0.1717653435758265198
+  let (tr_0, tr_1) = atoiq("H", ob1, ob2, astrom)
+  ri = tr_0
+  di = tr_1
+  vvd(ri, 2.710121574448138676, 1.0e-12, "eraAtoiq", "H/ri")
+  vvd(di, 0.1729371839116608778, 1.0e-12, "eraAtoiq", "H/di")
+  ob1 = 0.09233952224794989993
+  ob2 = 1.407758704513722461
+  let (tr_0, tr_1) = atoiq("A", ob1, ob2, astrom)
+  ri = tr_0
+  di = tr_1
+  vvd(ri, 2.710121574448138676, 1.0e-12, "eraAtoiq", "A/ri")
+  vvd(di, 0.1729371839116608781, 1.0e-12, "eraAtoiq", "A/di")
 }
 
 ///|
@@ -715,6 +1804,37 @@ test "c2teqx" {
   vvd(rc2t[2][0], 0.5773474014081539467e-3, 1.0e-12, "eraC2teqx", "31")
   vvd(rc2t[2][1], 0.3961832391768640871e-4, 1.0e-12, "eraC2teqx", "32")
   vvd(rc2t[2][2], 0.9999998325501691969, 1.0e-12, "eraC2teqx", "33")
+}
+
+///|
+test "c2tpe" {
+  let mut tta = 0.0
+  let mut ttb = 0.0
+  let mut uta = 0.0
+  let mut utb = 0.0
+  let mut dpsi = 0.0
+  let mut deps = 0.0
+  let mut xp = 0.0
+  let mut yp = 0.0
+  let rc2t = FixedArray::makei(3, fn(_) { FixedArray::make(3, 0.0) })
+  tta = 2400000.5
+  uta = 2400000.5
+  ttb = 53736.0
+  utb = 53736.0
+  deps = 0.4090789763356509900
+  dpsi = -0.9630909107115582393e-5
+  xp = 2.55060238e-7
+  yp = 1.860359247e-6
+  c2tpe(tta, ttb, uta, utb, dpsi, deps, xp, yp, rc2t)
+  vvd(rc2t[0][0], -0.1813677995763029394, 1.0e-12, "eraC2tpe", "11")
+  vvd(rc2t[0][1], 0.9023482206891683275, 1.0e-12, "eraC2tpe", "12")
+  vvd(rc2t[0][2], -0.3909902938641085751, 1.0e-12, "eraC2tpe", "13")
+  vvd(rc2t[1][0], -0.9834147641476804807, 1.0e-12, "eraC2tpe", "21")
+  vvd(rc2t[1][1], -0.1659883635434995121, 1.0e-12, "eraC2tpe", "22")
+  vvd(rc2t[1][2], 0.7309763898042819705e-1, 1.0e-12, "eraC2tpe", "23")
+  vvd(rc2t[2][0], 0.1059685430673215247e-2, 1.0e-12, "eraC2tpe", "31")
+  vvd(rc2t[2][1], 0.3977631855605078674, 1.0e-12, "eraC2tpe", "32")
+  vvd(rc2t[2][2], 0.9174875068792735362, 1.0e-12, "eraC2tpe", "33")
 }
 
 ///|
@@ -3142,6 +4262,32 @@ test "pvstar" {
   vvd(px, 0.74723, 1.0e-12, "eraPvstar", "px")
   vvd(rv, -21.60000010107306010, 1.0e-11, "eraPvstar", "rv")
   viv(j, 0, "eraPvstar", "j")
+}
+
+///|
+test "pvtob" {
+  let mut elong = 0.0
+  let mut phi = 0.0
+  let mut hm = 0.0
+  let mut xp = 0.0
+  let mut yp = 0.0
+  let mut sp = 0.0
+  let mut theta = 0.0
+  let pv = FixedArray::makei(2, fn(_) { FixedArray::make(3, 0.0) })
+  elong = 2.0
+  phi = 0.5
+  hm = 3000.0
+  xp = 1.0e-6
+  yp = -0.5e-6
+  sp = 1.0e-8
+  theta = 5.0
+  pvtob(elong, phi, hm, xp, yp, sp, theta, pv)
+  vvd(pv[0][0], 4225081.367071159207, 1.0e-5, "eraPvtob", "p(1)")
+  vvd(pv[0][1], 3681943.215856198144, 1.0e-5, "eraPvtob", "p(2)")
+  vvd(pv[0][2], 3041149.399241260785, 1.0e-5, "eraPvtob", "p(3)")
+  vvd(pv[1][0], -268.4915389365998787, 1.0e-9, "eraPvtob", "v(1)")
+  vvd(pv[1][1], 308.0977983288903123, 1.0e-9, "eraPvtob", "v(2)")
+  vvd(pv[1][2], 0.0, 0.0, "eraPvtob", "v(3)")
 }
 
 ///|
