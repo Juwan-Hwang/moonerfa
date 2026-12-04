@@ -808,7 +808,7 @@ test "atcc13" {
 test "atccq" {
   let mut date1 = 0.0
   let mut date2 = 0.0
-  let mut eo = 0.0
+  let mut _eo = 0.0
   let mut rc = 0.0
   let mut dc = 0.0
   let mut pr = 0.0
@@ -820,7 +820,7 @@ test "atccq" {
   let astrom = Astrom::new()
   date1 = 2456165.5
   date2 = 0.401182685
-  eo = apci13(date1, date2, astrom)
+  _eo = apci13(date1, date2, astrom)
   rc = 2.71
   dc = 0.174
   pr = 1.0e-5
@@ -868,7 +868,7 @@ test "atci13" {
 test "atciq" {
   let mut date1 = 0.0
   let mut date2 = 0.0
-  let mut eo = 0.0
+  let mut _eo = 0.0
   let mut rc = 0.0
   let mut dc = 0.0
   let mut pr = 0.0
@@ -880,7 +880,7 @@ test "atciq" {
   let astrom = Astrom::new()
   date1 = 2456165.5
   date2 = 0.401182685
-  eo = apci13(date1, date2, astrom)
+  _eo = apci13(date1, date2, astrom)
   rc = 2.71
   dc = 0.174
   pr = 1.0e-5
@@ -899,7 +899,7 @@ test "atciqn" {
   let b = FixedArray::makei(3, fn(_) { LdBody::new() })
   let mut date1 = 0.0
   let mut date2 = 0.0
-  let mut eo = 0.0
+  let mut _eo = 0.0
   let mut rc = 0.0
   let mut dc = 0.0
   let mut pr = 0.0
@@ -911,7 +911,7 @@ test "atciqn" {
   let astrom = Astrom::new()
   date1 = 2456165.5
   date2 = 0.401182685
-  eo = apci13(date1, date2, astrom)
+  _eo = apci13(date1, date2, astrom)
   rc = 2.71
   dc = 0.174
   pr = 1.0e-5
@@ -953,7 +953,7 @@ test "atciqn" {
 test "atciqz" {
   let mut date1 = 0.0
   let mut date2 = 0.0
-  let mut eo = 0.0
+  let mut _eo = 0.0
   let mut rc = 0.0
   let mut dc = 0.0
   let mut ri = 0.0
@@ -961,7 +961,7 @@ test "atciqz" {
   let astrom = Astrom::new()
   date1 = 2456165.5
   date2 = 0.401182685
-  eo = apci13(date1, date2, astrom)
+  _eo = apci13(date1, date2, astrom)
   rc = 2.71
   dc = 0.174
   let (tr_0, tr_1) = atciqz(rc, dc, astrom)
@@ -1062,7 +1062,7 @@ test "atic13" {
 test "aticq" {
   let mut date1 = 0.0
   let mut date2 = 0.0
-  let mut eo = 0.0
+  let mut _eo = 0.0
   let mut ri = 0.0
   let mut di = 0.0
   let mut rc = 0.0
@@ -1070,7 +1070,7 @@ test "aticq" {
   let astrom = Astrom::new()
   date1 = 2456165.5
   date2 = 0.401182685
-  eo = apci13(date1, date2, astrom)
+  _eo = apci13(date1, date2, astrom)
   ri = 2.710121572969038991
   di = 0.1729371367218230438
   let (tr_0, tr_1) = aticq(ri, di, astrom)
@@ -1084,7 +1084,7 @@ test "aticq" {
 test "aticqn" {
   let mut date1 = 0.0
   let mut date2 = 0.0
-  let mut eo = 0.0
+  let mut _eo = 0.0
   let mut ri = 0.0
   let mut di = 0.0
   let mut rc = 0.0
@@ -1093,7 +1093,7 @@ test "aticqn" {
   let astrom = Astrom::new()
   date1 = 2456165.5
   date2 = 0.401182685
-  eo = apci13(date1, date2, astrom)
+  _eo = apci13(date1, date2, astrom)
   ri = 2.709994899247599271
   di = 0.1728740720983623469
   b[0].bm = 0.00028574

@@ -210,6 +210,12 @@ def translate(name):
         mm = re.match(r'let mut (\w+) = ', l)
         if mm and not any(re.match(re.escape(mm.group(1)) + r' = ', l2) for l2 in lines[k+1:]):
             lines[k] = 'let ' + l[len('let mut '):]
+    # A local that is only declared and assigned (an output the C test never
+    # checks) gets a leading '_' so MoonBit does not warn it is unused.
+    for v in list(vars_):
+        uses = [l for l in lines if re.search(r'\b' + v + r'\b', l)]
+        if uses and all(re.match(r'(let mut |let )?' + v + r'\s*=', l.strip()) for l in uses):
+            lines = [re.sub(r'\b' + v + r'\b', '_' + v, l) for l in lines]
     out = [f'///|', f'test "{name}" {{']
     out += ['  ' + l for l in lines]
     out.append('}')
