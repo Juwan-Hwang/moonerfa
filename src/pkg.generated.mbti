@@ -60,9 +60,13 @@ pub const WGS72 : Int32 = 3
 
 pub const WGS84 : Int32 = 1
 
-pub fn a2af(Int32, Double) -> (Char, FixedArray[Int32])
+pub fn a2af(Int32, Double, FixedArray[Int32]) -> Char
 
-pub fn a2tf(Int32, Double) -> (Char, FixedArray[Int32])
+pub fn a2tf(Int32, Double, FixedArray[Int32]) -> Char
+
+pub fn ab(FixedArray[Double], FixedArray[Double], Double, Double, FixedArray[Double]) -> Unit
+
+pub fn ae2hd(Double, Double, Double) -> (Double, Double)
 
 pub fn af2a(Char, Int32, Int32, Double) -> (Int32, Double)
 
@@ -70,13 +74,109 @@ pub fn anp(Double) -> Double
 
 pub fn anpm(Double) -> Double
 
+pub fn apcg(Double, Double, FixedArray[FixedArray[Double]], FixedArray[Double], Astrom) -> Unit
+
+pub fn apcg13(Double, Double, Astrom) -> Unit
+
+pub fn apci(Double, Double, FixedArray[FixedArray[Double]], FixedArray[Double], Double, Double, Double, Astrom) -> Unit
+
+pub fn apci13(Double, Double, Astrom) -> Double
+
+pub fn apco(Double, Double, FixedArray[FixedArray[Double]], FixedArray[Double], Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Astrom) -> Unit
+
+pub fn apco13(Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Astrom) -> (Int32, Double)
+
+pub fn apcs(Double, Double, FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]], FixedArray[Double], Astrom) -> Unit
+
+pub fn apcs13(Double, Double, FixedArray[FixedArray[Double]], Astrom) -> Unit
+
+pub fn aper(Double, Astrom) -> Unit
+
+pub fn aper13(Double, Double, Astrom) -> Unit
+
+pub fn apio(Double, Double, Double, Double, Double, Double, Double, Double, Double, Astrom) -> Unit
+
+pub fn apio13(Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Astrom) -> Int32
+
+pub fn atcc13(Double, Double, Double, Double, Double, Double, Double, Double) -> (Double, Double)
+
+pub fn atccq(Double, Double, Double, Double, Double, Double, Astrom) -> (Double, Double)
+
+pub fn atci13(Double, Double, Double, Double, Double, Double, Double, Double) -> (Double, Double, Double)
+
+pub fn atciq(Double, Double, Double, Double, Double, Double, Astrom) -> (Double, Double)
+
+pub fn atciqn(Double, Double, Double, Double, Double, Double, Astrom, Int32, FixedArray[LdBody]) -> (Double, Double)
+
+pub fn atciqz(Double, Double, Astrom) -> (Double, Double)
+
+pub fn atco13(Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) -> (Int32, Double, Double, Double, Double, Double, Double)
+
+pub fn atic13(Double, Double, Double, Double) -> (Double, Double, Double)
+
+pub fn aticq(Double, Double, Astrom) -> (Double, Double)
+
+pub fn aticqn(Double, Double, Astrom, Int32, FixedArray[LdBody]) -> (Double, Double)
+
+pub fn atio13(Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) -> (Int32, Double, Double, Double, Double, Double)
+
+pub fn atioq(Double, Double, Astrom) -> (Double, Double, Double, Double, Double)
+
+pub fn atoc13(String, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) -> (Int32, Double, Double)
+
+pub fn atoi13(String, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) -> (Int32, Double, Double)
+
+pub fn atoiq(String, Double, Double, Astrom) -> (Double, Double)
+
 pub let ault : Double
+
+pub fn bi00() -> (Double, Double, Double)
+
+pub fn bp00(Double, Double, FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn bp06(Double, Double, FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn bpn2xy(FixedArray[FixedArray[Double]]) -> (Double, Double)
+
+pub fn c2i00a(Double, Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn c2i00b(Double, Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn c2i06a(Double, Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn c2ibpn(Double, Double, FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn c2ixy(Double, Double, Double, Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn c2ixys(Double, Double, Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn c2s(FixedArray[Double]) -> (Double, Double)
+
+pub fn c2t00a(Double, Double, Double, Double, Double, Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn c2t00b(Double, Double, Double, Double, Double, Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn c2t06a(Double, Double, Double, Double, Double, Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn c2tcio(FixedArray[FixedArray[Double]], Double, FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn c2teqx(FixedArray[FixedArray[Double]], Double, FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn c2tpe(Double, Double, Double, Double, Double, Double, Double, Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn c2txy(Double, Double, Double, Double, Double, Double, Double, Double, FixedArray[FixedArray[Double]]) -> Unit
 
 pub fn cal2jd(Int32, Int32, Int32) -> (Int32, Double, Double)
 
-pub fn d2dtf(String, Int32, Double, Double) -> (Int32, Int32, Int32, Int32, FixedArray[Int32])
+pub fn cp(FixedArray[Double], FixedArray[Double]) -> Unit
 
-pub fn d2tf(Int32, Double) -> (Char, FixedArray[Int32])
+pub fn cpv(FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn cr(FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn d2dtf(String, Int32, Double, Double, FixedArray[Int32]) -> (Int32, Int32, Int32, Int32)
+
+pub fn d2tf(Int32, Double, FixedArray[Int32]) -> Char
 
 pub fn dat(Int32, Int32, Int32, Double) -> (Int32, Double)
 
@@ -88,6 +188,26 @@ pub fn dtdb(Double, Double, Double, Double, Double, Double) -> Double
 
 pub fn dtf2d(String, Int32, Int32, Int32, Int32, Int32, Double) -> (Int32, Double, Double)
 
+pub fn eceq06(Double, Double, Double, Double) -> (Double, Double)
+
+pub fn ecm06(Double, Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn ee00(Double, Double, Double, Double) -> Double
+
+pub fn ee00a(Double, Double) -> Double
+
+pub fn ee00b(Double, Double) -> Double
+
+pub fn ee06a(Double, Double) -> Double
+
+pub fn eect00(Double, Double) -> Double
+
+pub fn eform(Int32) -> (Int32, Double, Double)
+
+pub fn eo06a(Double, Double) -> Double
+
+pub fn eors(FixedArray[FixedArray[Double]], Double) -> Double
+
 pub fn epb(Double, Double) -> Double
 
 pub fn epb2jd(Double) -> (Double, Double)
@@ -96,13 +216,291 @@ pub fn epj(Double, Double) -> Double
 
 pub fn epj2jd(Double) -> (Double, Double)
 
+pub fn epv00(Double, Double, FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]]) -> Int32
+
+pub fn eqec06(Double, Double, Double, Double) -> (Double, Double)
+
+pub fn eqeq94(Double, Double) -> Double
+
+pub fn era00(Double, Double) -> Double
+
+pub fn fad03(Double) -> Double
+
+pub fn fae03(Double) -> Double
+
+pub fn faf03(Double) -> Double
+
+pub fn faju03(Double) -> Double
+
+pub fn fal03(Double) -> Double
+
+pub fn falp03(Double) -> Double
+
+pub fn fama03(Double) -> Double
+
+pub fn fame03(Double) -> Double
+
+pub fn fane03(Double) -> Double
+
+pub fn faom03(Double) -> Double
+
+pub fn fapa03(Double) -> Double
+
+pub fn fasa03(Double) -> Double
+
+pub fn faur03(Double) -> Double
+
+pub fn fave03(Double) -> Double
+
+pub fn fk425(Double, Double, Double, Double, Double, Double) -> (Double, Double, Double, Double, Double, Double)
+
+pub fn fk45z(Double, Double, Double) -> (Double, Double)
+
+pub fn fk524(Double, Double, Double, Double, Double, Double) -> (Double, Double, Double, Double, Double, Double)
+
+pub fn fk52h(Double, Double, Double, Double, Double, Double) -> (Double, Double, Double, Double, Double, Double)
+
+pub fn fk54z(Double, Double, Double) -> (Double, Double, Double, Double)
+
+pub fn fk5hip(FixedArray[FixedArray[Double]], FixedArray[Double]) -> Unit
+
+pub fn fk5hz(Double, Double, Double, Double) -> (Double, Double)
+
+pub fn fw2m(Double, Double, Double, Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn fw2xy(Double, Double, Double, Double) -> (Double, Double)
+
+pub fn g2icrs(Double, Double) -> (Double, Double)
+
+pub fn gc2gd(Int32, FixedArray[Double]) -> (Int32, Double, Double, Double)
+
+pub fn gc2gde(Double, Double, FixedArray[Double]) -> (Int32, Double, Double, Double)
+
+pub fn gd2gc(Int32, Double, Double, Double, FixedArray[Double]) -> Int32
+
+pub fn gd2gce(Double, Double, Double, Double, Double, FixedArray[Double]) -> Int32
+
 pub fn get_leap_seconds() -> Array[LeapSecond]
+
+pub fn gmst00(Double, Double, Double, Double) -> Double
+
+pub fn gmst06(Double, Double, Double, Double) -> Double
+
+pub fn gmst82(Double, Double) -> Double
+
+pub fn gst00a(Double, Double, Double, Double) -> Double
+
+pub fn gst00b(Double, Double) -> Double
+
+pub fn gst06(Double, Double, Double, Double, FixedArray[FixedArray[Double]]) -> Double
+
+pub fn gst06a(Double, Double, Double, Double) -> Double
+
+pub fn gst94(Double, Double) -> Double
+
+pub fn h2fk5(Double, Double, Double, Double, Double, Double) -> (Double, Double, Double, Double, Double, Double)
+
+pub fn hd2ae(Double, Double, Double) -> (Double, Double)
+
+pub fn hd2pa(Double, Double, Double) -> Double
+
+pub fn hfk5z(Double, Double, Double, Double) -> (Double, Double, Double, Double)
+
+pub fn icrs2g(Double, Double) -> (Double, Double)
+
+pub fn ir(FixedArray[FixedArray[Double]]) -> Unit
 
 pub fn jd2cal(Double, Double) -> (Int32, Int32, Int32, Int32, Double)
 
-pub fn jdcalf(Int32, Double, Double) -> (Int32, FixedArray[Int32])
+pub fn jdcalf(Int32, Double, Double, FixedArray[Int32]) -> Int32
+
+pub fn ld(Double, FixedArray[Double], FixedArray[Double], FixedArray[Double], Double, Double, FixedArray[Double]) -> Unit
+
+pub fn ldn(Int32, FixedArray[LdBody], FixedArray[Double], FixedArray[Double], FixedArray[Double]) -> Unit
+
+pub fn ldsun(FixedArray[Double], FixedArray[Double], Double, FixedArray[Double]) -> Unit
+
+pub fn lteceq(Double, Double, Double) -> (Double, Double)
+
+pub fn ltecm(Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn lteqec(Double, Double, Double) -> (Double, Double)
+
+pub fn ltp(Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn ltpb(Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn ltpecl(Double, FixedArray[Double]) -> Unit
+
+pub fn ltpequ(Double, FixedArray[Double]) -> Unit
+
+pub fn moon98(Double, Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn new_p() -> FixedArray[Double]
+
+pub fn new_pv() -> FixedArray[FixedArray[Double]]
+
+pub fn new_r() -> FixedArray[FixedArray[Double]]
+
+pub fn num00a(Double, Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn num00b(Double, Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn num06a(Double, Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn numat(Double, Double, Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn nut00a(Double, Double) -> (Double, Double)
+
+pub fn nut00b(Double, Double) -> (Double, Double)
+
+pub fn nut06a(Double, Double) -> (Double, Double)
+
+pub fn nut80(Double, Double) -> (Double, Double)
+
+pub fn nutm80(Double, Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn obl06(Double, Double) -> Double
+
+pub fn obl80(Double, Double) -> Double
+
+pub fn p06e(Double, Double) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)
+
+pub fn p2pv(FixedArray[Double], FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn p2s(FixedArray[Double]) -> (Double, Double, Double)
+
+pub fn pap(FixedArray[Double], FixedArray[Double]) -> Double
+
+pub fn pas(Double, Double, Double, Double) -> Double
+
+pub fn pb06(Double, Double) -> (Double, Double, Double)
+
+pub fn pdp(FixedArray[Double], FixedArray[Double]) -> Double
+
+pub fn pfw06(Double, Double) -> (Double, Double, Double, Double)
+
+pub fn plan94(Double, Double, Int32, FixedArray[FixedArray[Double]]) -> Int32
+
+pub fn pm(FixedArray[Double]) -> Double
+
+pub fn pmat00(Double, Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn pmat06(Double, Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn pmat76(Double, Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn pmp(FixedArray[Double], FixedArray[Double], FixedArray[Double]) -> Unit
+
+pub fn pmpx(Double, Double, Double, Double, Double, Double, Double, FixedArray[Double], FixedArray[Double]) -> Unit
+
+pub fn pmsafe(Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) -> (Int32, Double, Double, Double, Double, Double, Double)
+
+pub fn pn(FixedArray[Double], FixedArray[Double]) -> Double
+
+pub fn pn00(Double, Double, Double, Double, FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]]) -> Double
+
+pub fn pn00a(Double, Double, FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]]) -> (Double, Double, Double)
+
+pub fn pn00b(Double, Double, FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]]) -> (Double, Double, Double)
+
+pub fn pn06(Double, Double, Double, Double, FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]]) -> Double
+
+pub fn pn06a(Double, Double, FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]]) -> (Double, Double, Double)
+
+pub fn pnm00a(Double, Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn pnm00b(Double, Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn pnm06a(Double, Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn pnm80(Double, Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn pom00(Double, Double, Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn ppp(FixedArray[Double], FixedArray[Double], FixedArray[Double]) -> Unit
+
+pub fn ppsp(FixedArray[Double], Double, FixedArray[Double], FixedArray[Double]) -> Unit
+
+pub fn pr00(Double, Double) -> (Double, Double)
+
+pub fn prec76(Double, Double, Double, Double) -> (Double, Double, Double)
+
+pub fn pv2p(FixedArray[FixedArray[Double]], FixedArray[Double]) -> Unit
+
+pub fn pv2s(FixedArray[FixedArray[Double]]) -> (Double, Double, Double, Double, Double, Double)
+
+pub fn pvdpv(FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]], FixedArray[Double]) -> Unit
+
+pub fn pvm(FixedArray[FixedArray[Double]]) -> (Double, Double)
+
+pub fn pvmpv(FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn pvppv(FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn pvstar(FixedArray[FixedArray[Double]]) -> (Int32, Double, Double, Double, Double, Double, Double)
+
+pub fn pvtob(Double, Double, Double, Double, Double, Double, Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn pvu(Double, FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn pvup(Double, FixedArray[FixedArray[Double]], FixedArray[Double]) -> Unit
+
+pub fn pvxpv(FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn pxp(FixedArray[Double], FixedArray[Double], FixedArray[Double]) -> Unit
+
+pub fn refco(Double, Double, Double, Double) -> (Double, Double)
+
+pub fn rm2v(FixedArray[FixedArray[Double]], FixedArray[Double]) -> Unit
+
+pub fn rv2m(FixedArray[Double], FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn rx(Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn rxp(FixedArray[FixedArray[Double]], FixedArray[Double], FixedArray[Double]) -> Unit
+
+pub fn rxpv(FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn rxr(FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn ry(Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn rz(Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn s00(Double, Double, Double, Double) -> Double
+
+pub fn s00a(Double, Double) -> Double
+
+pub fn s00b(Double, Double) -> Double
+
+pub fn s06(Double, Double, Double, Double) -> Double
+
+pub fn s06a(Double, Double) -> Double
+
+pub fn s2c(Double, Double, FixedArray[Double]) -> Unit
+
+pub fn s2p(Double, Double, Double, FixedArray[Double]) -> Unit
+
+pub fn s2pv(Double, Double, Double, Double, Double, Double, FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn s2xpv(Double, Double, FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn sepp(FixedArray[Double], FixedArray[Double]) -> Double
+
+pub fn seps(Double, Double, Double, Double) -> Double
 
 pub fn set_leap_seconds(Array[LeapSecond]) -> Unit
+
+pub fn sp00(Double, Double) -> Double
+
+pub fn starpm(Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) -> (Int32, Double, Double, Double, Double, Double, Double)
+
+pub fn starpv(Double, Double, Double, Double, Double, Double, FixedArray[FixedArray[Double]]) -> Int32
+
+pub fn sxp(Double, FixedArray[Double], FixedArray[Double]) -> Unit
+
+pub fn sxpv(Double, FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]]) -> Unit
 
 pub fn taitt(Double, Double) -> (Int32, Double, Double)
 
@@ -122,6 +520,24 @@ pub fn tf2a(Char, Int32, Int32, Double) -> (Int32, Double)
 
 pub fn tf2d(Char, Int32, Int32, Double) -> (Int32, Double)
 
+pub fn tpors(Double, Double, Double, Double) -> (Int32, Double, Double, Double, Double)
+
+pub fn tporv(Double, Double, FixedArray[Double], FixedArray[Double], FixedArray[Double]) -> Int32
+
+pub fn tpsts(Double, Double, Double, Double) -> (Double, Double)
+
+pub fn tpstv(Double, Double, FixedArray[Double], FixedArray[Double]) -> Unit
+
+pub fn tpxes(Double, Double, Double, Double) -> (Int32, Double, Double)
+
+pub fn tpxev(FixedArray[Double], FixedArray[Double]) -> (Int32, Double, Double)
+
+pub fn tr(FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn trxp(FixedArray[FixedArray[Double]], FixedArray[Double], FixedArray[Double]) -> Unit
+
+pub fn trxpv(FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]], FixedArray[FixedArray[Double]]) -> Unit
+
 pub fn tttai(Double, Double) -> (Int32, Double, Double)
 
 pub fn tttcg(Double, Double) -> (Int32, Double, Double)
@@ -140,9 +556,51 @@ pub fn utctai(Double, Double) -> (Int32, Double, Double)
 
 pub fn utcut1(Double, Double, Double) -> (Int32, Double, Double)
 
+pub fn xy06(Double, Double) -> (Double, Double)
+
+pub fn xys00a(Double, Double) -> (Double, Double, Double)
+
+pub fn xys00b(Double, Double) -> (Double, Double, Double)
+
+pub fn xys06a(Double, Double) -> (Double, Double, Double)
+
+pub fn zp(FixedArray[Double]) -> Unit
+
+pub fn zpv(FixedArray[FixedArray[Double]]) -> Unit
+
+pub fn zr(FixedArray[FixedArray[Double]]) -> Unit
+
 // Errors
 
 // Types and methods
+pub(all) struct Astrom {
+  mut pmt : Double
+  eb : FixedArray[Double]
+  eh : FixedArray[Double]
+  mut em : Double
+  v : FixedArray[Double]
+  mut bm1 : Double
+  bpn : FixedArray[FixedArray[Double]]
+  mut along : Double
+  mut phi : Double
+  mut xpl : Double
+  mut ypl : Double
+  mut sphi : Double
+  mut cphi : Double
+  mut diurab : Double
+  mut eral : Double
+  mut refa : Double
+  mut refb : Double
+}
+pub fn Astrom::new() -> Self
+
+pub(all) struct LdBody {
+  mut bm : Double
+  mut dl : Double
+  pv : FixedArray[FixedArray[Double]]
+}
+pub fn LdBody::new() -> Self
+
 #derive(Eq, @debug.Debug)
 pub(all) struct LeapSecond {
   iyear : Int32

@@ -1,0 +1,84 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "Juwan-Hwang/moonerfa/astro"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn altaz_to_icrs(Spherical, Time, EarthLocation, obs? : Observing) -> Result[Spherical, String]
+
+pub fn fk5_to_icrs(Spherical) -> Spherical
+
+pub fn galactic_to_icrs(Spherical) -> Spherical
+
+pub fn icrs_to_altaz(Spherical, Time, EarthLocation, obs? : Observing) -> Result[Spherical, String]
+
+pub fn icrs_to_fk5(Spherical) -> Spherical
+
+pub fn icrs_to_galactic(Spherical) -> Spherical
+
+// Errors
+
+// Types and methods
+#derive(@debug.Debug)
+pub struct EarthLocation {
+  lon : Double
+  lat : Double
+  height : Double
+}
+pub fn EarthLocation::from_geodetic_deg(Double, Double, Double) -> Self
+pub fn EarthLocation::to_geocentric(Self) -> (Double, Double, Double)
+
+#derive(@debug.Debug)
+pub struct Observing {
+  xp : Double
+  yp : Double
+  pressure : Double
+  temperature : Double
+  humidity : Double
+  wavelength : Double
+}
+pub fn Observing::default() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Scale {
+  TAI
+  TT
+  UTC
+  UT1
+  TDB
+  TCG
+  TCB
+}
+pub impl Show for Scale
+
+#derive(@debug.Debug)
+pub struct Spherical {
+  lon : Double
+  lat : Double
+}
+pub fn Spherical::from_deg(Double, Double) -> Self
+pub fn Spherical::to_deg(Self) -> (Double, Double)
+
+#derive(@debug.Debug)
+pub struct Time {
+  jd1 : Double
+  jd2 : Double
+  scale : Scale
+  dut1 : Double
+}
+pub fn Time::from_calendar(Int32, Int32, Int32, Int32, Int32, Double, Scale, dut1? : Double) -> Result[Self, String]
+pub fn Time::from_iso(String, Scale, dut1? : Double) -> Result[Self, String]
+pub fn Time::from_jd(Double, Double, Scale, dut1? : Double) -> Self
+pub fn Time::from_mjd(Double, Scale, dut1? : Double) -> Self
+pub fn Time::iso(Self, precision? : Int32, sep? : String) -> Result[String, String]
+pub fn Time::jd(Self) -> Double
+pub fn Time::jd_pair(Self) -> (Double, Double)
+pub fn Time::mjd(Self) -> Double
+pub fn Time::to(Self, Scale) -> Result[Self, String]
+pub fn Time::to_calendar(Self, precision? : Int32) -> Result[(Int32, Int32, Int32, Int32, Int32, Int32, Int32), String]
+
+// Type aliases
+
+// Traits
