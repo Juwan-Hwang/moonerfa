@@ -71,19 +71,28 @@ vega.separation(@astro.SkyCoord::from_deg(297.6958, 8.8683, @astro.ICRS)) // ~34
 ## Example
 
 `src/examples/tour/main.mbt` walks through the low-level routines, `Time`,
-`SkyCoord` across frames and an observed place. CI runs it on every push:
+`SkyCoord` across frames and an observed place:
 
 ```
 moon run src/examples/tour --target js
 ```
 
 ```
+Leap second 2016-12-31 23:59:60.5 UTC is TT JD 2457754.50079495
+Earth rotation angle then: 100.618032 deg
 2024-08-12 12:00:00 UTC = 2024-08-12 12:01:09.184 TT
-Vega in FK5(J2025): 279.4446241043413, 38.806293490234935
-Vega in FK4(B1950): 278.814686975031, 38.740025442927156
-Vega to Altair: 34.19521577766953 deg
-From Tokyo at 21:00 JST: azimuth 337.3570827150178 deg, altitude 86.61047101663323 deg
+                        = 2024-08-12 12:01:09.183 TDB
+Vega in FK5(J2000): 279.234705, 38.783706
+Vega in FK5(J2025): 279.444624, 38.806293
+Vega in FK4(B1950): 278.814687, 38.740025
+Vega in Galactic: 67.448209, 19.237282
+Vega to Altair: 34.195216 deg
+From Tokyo at 21:00 JST: azimuth 337.357083 deg, altitude 86.610471 deg
 ```
+
+The values are printed rounded, so the output is the same everywhere; CI runs
+the example on all four backends on Linux, macOS and Windows and compares it
+with `src/examples/tour/expected.txt`.
 
 ## Sky demo
 
