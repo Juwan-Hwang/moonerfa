@@ -109,6 +109,27 @@ refraction, light deflection ignored, fixed planet magnitudes. Against Astropy
 8.0.3 the Sun, planets and Sirius agree within 1″ and the Moon within 15″
 (checked in `src/sky/sky_wbtest.mbt`).
 
+## Installation
+
+Requires the MoonBit toolchain with moonc 1.0.0-rc3 or later
+(`curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash`). In your module:
+
+```
+moon add Juwan-Hwang/moonerfa
+```
+
+then import the packages you need in `moon.pkg`:
+
+```
+import {
+  "Juwan-Hwang/moonerfa",        // the ERFA routines, as @moonerfa
+  "Juwan-Hwang/moonerfa/astro",  // Time, SkyCoord, EarthLocation, as @astro
+}
+```
+
+To work on the library itself: `git clone https://github.com/Juwan-Hwang/moonerfa`,
+then `moon test --target all` and `moon run src/examples/tour`.
+
 ## Quick start
 
 ```moonbit

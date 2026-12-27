@@ -21,6 +21,12 @@ jobs:
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> $GITHUB_PATH
+      - name: Toolchain version
+        run: moon version --all
+      - name: Check (all backends, warnings are errors)
+        run: moon check --deny-warn --target all
+      - name: Build (all backends)
+        run: moon build --target all
       - name: Test (wasm-gc)
         run: moon test --target wasm-gc
       - name: Test (wasm)
@@ -48,6 +54,12 @@ jobs:
           Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
           irm https://cli.moonbitlang.com/install/powershell.ps1 | iex
           "$env:USERPROFILE\.moon\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
+      - name: Toolchain version
+        run: moon version --all
+      - name: Check (all backends, warnings are errors)
+        run: moon check --deny-warn --target all
+      - name: Build (all backends)
+        run: moon build --target all
       - name: Test (wasm-gc)
         run: moon test --target wasm-gc
       - name: Test (wasm)
